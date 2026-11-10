@@ -1,7 +1,7 @@
 Package: scimagR
 Title: Spinal Cord Injury Imaging Pipeline for MRI and CT Analysis
 Version: 0.2.0
-Authors@R: person("R.", "Heller", role = c("aut", "cre"),
+Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"),
                    email = "raban.heller@uni-ulm.de")
 Description: An end-to-end pipeline for longitudinal magnetic resonance
     imaging (MRI) and computed tomography (CT) analysis in spinal cord injury
