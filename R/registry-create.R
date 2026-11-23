@@ -4,6 +4,15 @@
 #' it into a proper imaging registry with computed fields (days_post_trauma,
 #' phase classification), and optionally saves to CSV.
 #'
+#' The DICOM modality code `"MR"` is recoded to the registry code `"MRT"`
+#' used by [validate_registry()] and the plotting palettes; `"CT"` and
+#' `"CT+MRT"` are kept.
+#'
+#' Trauma and surgery dates are matched to the patients by name, comparing
+#' `pat_id` as text, so numeric patient IDs (e.g. folders named `1`, `2`,
+#' ...) get their own dates. A CSV is read with `pat_id` and `session` as
+#' text.
+#'
 #' @param dicom_meta Data frame or character path to DICOM metadata CSV.
 #' @param trauma_dates Named vector: names = pat_id, values = trauma date
 #'   (Date or character coercible to Date).
@@ -17,7 +26,7 @@
 #'   pat_id = c("SCI001", "SCI001", "SCI002"),
 #'   session = c("ses-01", "ses-02", "ses-01"),
 #'   study_date = c("2024-01-20", "2024-03-15", "2024-02-25"),
-#'   modality = c("MRT", "MRT", "CT"),
+#'   modality = c("MR", "MR", "CT"),
 #'   series_description = c("T2w_sag", "T2w_sag", "CT_cervical"),
 #'   field_strength = c(3, 3, NA)
 #' )
@@ -32,7 +41,7 @@ create_registry <- function(dicom_meta,
   rlang::check_required(trauma_dates)
 
   if (is.character(dicom_meta) && length(dicom_meta) == 1) {
-    dicom_meta <- readr::read_csv(dicom_meta, show_col_types = FALSE)
+    dicom_meta <- read_id_csv(dicom_meta)
   }
   dicom_meta <- tibble::as_tibble(dicom_meta)
 
@@ -44,10 +53,27 @@ create_registry <- function(dicom_meta,
 
   trauma_dates <- as.Date(trauma_dates)
 
+  # Look dates up by name: indexing a named vector with a numeric patient ID
+  # would pick dates by position and silently give patients wrong dates.
+  no_date <- setdiff(
+    unique(as.character(dicom_meta$pat_id)), names(trauma_dates)
+  )
+  if (length(no_date) > 0) {
+    cli::cli_warn(
+      paste(
+        "No trauma date for {.val {no_date}};",
+        "their days_post_trauma and phase are NA."
+      )
+    )
+  }
+
   registry <- dicom_meta |>
     dplyr::mutate(
+      modality = dplyr::if_else(
+        .data$modality %in% "MR", "MRT", as.character(.data$modality)
+      ),
       study_date = as.Date(.data$study_date),
-      trauma_date = trauma_dates[.data$pat_id],
+      trauma_date = trauma_dates[as.character(.data$pat_id)],
       days_post_trauma = as.integer(
         difftime(.data$study_date, .data$trauma_date, units = "days")
       ),
@@ -58,7 +84,7 @@ create_registry <- function(dicom_meta,
     op_dates <- as.Date(op_dates)
     registry <- registry |>
       dplyr::mutate(
-        op_date = op_dates[.data$pat_id],
+        op_date = op_dates[as.character(.data$pat_id)],
         days_post_op = as.integer(
           difftime(.data$study_date, .data$op_date, units = "days")
         )
@@ -79,9 +105,9 @@ create_registry <- function(dicom_meta,
 
 #' Validate an Imaging Registry
 #'
-#' Checks: required columns present, no duplicate pat_id x session,
-#' dates are valid, days_post_trauma >= 0, artifact_grade in 0--4,
-#' modality in allowed values.
+#' Checks: required columns present, no duplicate `pat_id` x `session`,
+#' dates are valid, `days_post_trauma` >= 0, `artifact_grade` in 0--4,
+#' `modality` in allowed values (`"CT"`, `"MRT"`, `"CT+MRT"`).
 #'
 #' @param registry Data frame or character path to CSV.
 #' @param strict Logical. Stop on errors (`TRUE`) or warn (`FALSE`).
@@ -95,7 +121,7 @@ create_registry <- function(dicom_meta,
 #' reg
 validate_registry <- function(registry, strict = TRUE) {
   if (is.character(registry) && length(registry) == 1) {
-    registry <- readr::read_csv(registry, show_col_types = FALSE)
+    registry <- read_id_csv(registry)
   }
   registry <- tibble::as_tibble(registry)
 
@@ -104,7 +130,9 @@ validate_registry <- function(registry, strict = TRUE) {
   required_cols <- c("pat_id", "session", "study_date", "modality")
   missing_cols <- setdiff(required_cols, names(registry))
   if (length(missing_cols) > 0) {
-    issues <- c(issues, glue::glue("Missing required columns: {paste(missing_cols, collapse = ', ')}"))
+    issues <- c(issues, glue::glue(
+      "Missing required columns: {paste(missing_cols, collapse = ', ')}"
+    ))
   }
 
   if (all(c("pat_id", "session") %in% names(registry))) {
@@ -123,7 +151,9 @@ validate_registry <- function(registry, strict = TRUE) {
   if ("days_post_trauma" %in% names(registry)) {
     neg <- !is.na(registry$days_post_trauma) & registry$days_post_trauma < 0
     if (any(neg)) {
-      issues <- c(issues, glue::glue("{sum(neg)} records have negative days_post_trauma"))
+      issues <- c(issues, glue::glue(
+        "{sum(neg)} records have negative days_post_trauma"
+      ))
     }
   }
 
@@ -131,7 +161,9 @@ validate_registry <- function(registry, strict = TRUE) {
     invalid <- !is.na(registry$artifact_grade) &
       (registry$artifact_grade < 0 | registry$artifact_grade > 4)
     if (any(invalid)) {
-      issues <- c(issues, glue::glue("{sum(invalid)} records have artifact_grade outside 0-4"))
+      issues <- c(issues, glue::glue(
+        "{sum(invalid)} records have artifact_grade outside 0-4"
+      ))
     }
   }
 
@@ -162,4 +194,18 @@ validate_registry <- function(registry, strict = TRUE) {
   }
 
   invisible(registry)
+}
+
+# Read a metadata or registry CSV with the patient and session ID columns
+# as text, so that IDs such as "12" stay IDs instead of becoming numbers.
+read_id_csv <- function(path) {
+  header <- names(readr::read_csv(path, n_max = 0, show_col_types = FALSE))
+  id_cols <- intersect(c("pat_id", "session"), header)
+  id_types <- stats::setNames(
+    rep(list(readr::col_character()), length(id_cols)), id_cols
+  )
+  col_types <- do.call(
+    readr::cols, c(id_types, list(.default = readr::col_guess()))
+  )
+  readr::read_csv(path, col_types = col_types)
 }
