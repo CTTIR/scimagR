@@ -28,9 +28,7 @@ Useful links:
 ## Author
 
 **Maintainer**: R. Heller <raban.heller@uni-ulm.de>
-()
 
 Authors:
 
 - R. Heller <raban.heller@uni-ulm.de>
- 
