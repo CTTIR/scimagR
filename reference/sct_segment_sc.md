@@ -71,8 +71,8 @@ t2w <- file.path(dir, "sub-01_T2w.nii.gz")
 file.create(t2w, file.path(dir, "sub-01_T2w_seg.nii.gz"))
 #> [1] TRUE TRUE
 sct_segment_sc(t2w)
-#> ℹ Output exists, skipping: /tmp/RtmpirzYcr/sct-seg-example/sub-01_T2w_seg.nii.gz
-#> [1] "/tmp/RtmpirzYcr/sct-seg-example/sub-01_T2w_seg.nii.gz"
+#> ℹ Output exists, skipping: /tmp/Rtmpf3Oh5i/sct-seg-example/sub-01_T2w_seg.nii.gz
+#> [1] "/tmp/Rtmpf3Oh5i/sct-seg-example/sub-01_T2w_seg.nii.gz"
 unlink(dir, recursive = TRUE)
 
 # \donttest{
