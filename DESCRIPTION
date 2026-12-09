@@ -3,7 +3,7 @@ Title: Spinal Cord Injury Imaging Pipeline for MRI and CT Analysis
 Version: 0.2.0
 Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"),
                    email = "raban.heller@uni-ulm.de",
-      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"))
+      comment = c(affiliation = "Ulm University"))
 Description: An end-to-end pipeline for longitudinal magnetic resonance
     imaging (MRI) and computed tomography (CT) analysis in spinal cord injury
     (SCI) research. Provides R wrappers for the 'Spinal Cord Toolbox' (SCT;
