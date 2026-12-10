@@ -53,7 +53,7 @@ sci_create_project(proj, open = FALSE)
 #> ── Creating SCI project: SCI Imaging Analysis ──────────────────────────────────
 #> ✔ Directory structure created.
 #> ✔ Templates created.
-#> ✔ Project created at /tmp/RtmpE0assm/status-study
+#> ✔ Project created at /tmp/Rtmp2gihTz/status-study
 #> ℹ Next steps:
 #>   1. Place DICOM files in data/raw/dicom/
 #>   2. Fill in data/metadata/imaging_registry.csv

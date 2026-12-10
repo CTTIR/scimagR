@@ -95,8 +95,8 @@ for (f in c(t2w, seg, file.path(
   RNifti::writeNifti(image, f)
 }
 sct_label_vertebrae(t2w, seg)
-#> ℹ Output exists, validated: /tmp/RtmpE0assm/sct-label-example/sub-01_T2w_seg_labeled.nii.gz
-#> [1] "/tmp/RtmpE0assm/sct-label-example/sub-01_T2w_seg_labeled.nii.gz"
+#> ℹ Output exists, validated: /tmp/Rtmp2gihTz/sct-label-example/sub-01_T2w_seg_labeled.nii.gz
+#> [1] "/tmp/Rtmp2gihTz/sct-label-example/sub-01_T2w_seg_labeled.nii.gz"
 unlink(dir, recursive = TRUE)
 
 # \donttest{

@@ -415,11 +415,13 @@ reconstruction**](https://cttir.github.io/scimagR/articles/figure-code.html#thre
 The guide explains the projection, shading and physical scale bars.
 
 The interactive view uses the same unsmoothed meshes and physical aspect
-ratio. Drag to rotate, use the scroll wheel or toolbar to zoom, and
-click the **Cord** or **Lesion** legend entry to hide or restore a
-layer. Hover reports RAS coordinates; the toolbar provides a camera
-reset. The static view and table remain available when JavaScript, WebGL
-or the optional `plotly` dependency is unavailable.
+ratio. Drag to rotate, use the visible toolbar to zoom or reset the
+camera, and click the **Cord** or **Lesion** legend entry to hide or
+restore a layer. Hover reports RAS coordinates. The scroll wheel moves
+the page so both ends of the figure remain reachable. Figures fit the
+space below the navigation, including on shorter screens. The static
+view and table remain available when JavaScript, WebGL or the optional
+`plotly` dependency is unavailable.
 
 ``` r
 

@@ -3,6 +3,36 @@
 .contents table { display: block; max-width: 100%; overflow-x: auto; }
 /* pkgdown supplies its own page logo; retain the README picture on GitHub. */
 .page-header .cttir-readme-logo { display: none; }
+/* A whole figure must fit below the fixed navigation, including short windows. */
+:root {
+  --scimagr-figure-height: calc(100vh - var(--themakr-navbar-offset, 96px) - 2rem);
+}
+@supports (height: 100dvh) {
+  :root {
+    --scimagr-figure-height: calc(100dvh - var(--themakr-navbar-offset, 96px) - 2rem);
+  }
+}
+main img.r-plt,
+main .r-plt img,
+main .figure img,
+main .float img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--scimagr-figure-height);
+  object-fit: contain;
+}
+.html-widget {
+  height: min(540px, var(--scimagr-figure-height)) !important;
+}
+/* pkgdown's generic dark-mode inversion changes scientific colour mappings. */
+html[data-bs-theme="dark"] main .html-widget,
+html[data-bs-theme="dark"] main .r-plt,
+html[data-bs-theme="dark"] main .r-plt img,
+html[data-bs-theme="dark"] main .r-plt.img img,
+html[data-bs-theme="dark"] main .figure img,
+html[data-bs-theme="dark"] main .float img { filter: none; }
 /* Preserve the scientific colour mapping in light and dark site modes. */
 main img[src*="showcase/"] {
   background: #fafafa;
