@@ -1,7 +1,7 @@
 test_that("hard interruption leaves recoverable publication state", {
   skip_on_os("windows")
   for (interrupt_after in c("backup", "first-output", "commit", "changed-output")) {
-    d <- withr::local_tempdir()
+    d <- normalizePath(withr::local_tempdir(), winslash = "/", mustWork = TRUE)
     old <- file.path(d, c("one.txt", "two.txt"))
     staged <- file.path(d, c("staged-one.txt", "staged-two.txt"))
     retry <- file.path(d, c("retry-one.txt", "retry-two.txt"))

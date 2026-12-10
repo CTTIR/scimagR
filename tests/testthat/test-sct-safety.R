@@ -257,6 +257,35 @@ test_that("hard interruption restores the whole cached SCI pair before reuse", {
   }
 })
 
+test_that("owner inspection leaves a live process running and recognizes its exit", {
+  d <- withr::local_tempdir()
+  script <- file.path(d, "inspect-owner.R")
+  result <- file.path(d, "owner.rds")
+  args <- file.path(d, "args.rds")
+  saveRDS(list(
+    libs = .libPaths(), project = normalizePath(test_path("..", "..")),
+    result = result
+  ), args)
+  writeLines(c(
+    "args <- readRDS(commandArgs(TRUE)[1L])",
+    ".libPaths(args$libs)",
+    'if (file.exists(file.path(args$project, "R", "sct-utils.R"))) {',
+    "  pkgload::load_all(args$project, quiet = TRUE)",
+    "} else { library(scimagR) }",
+    'owner <- list(hostname = unname(Sys.info()[["nodename"]]), pid = Sys.getpid())',
+    "stopifnot(scimagR:::sct_transaction_alive(owner))",
+    "saveRDS(owner, args$result)"
+  ), script)
+  withr::local_envvar(R_TESTS = "")
+  log <- file.path(d, "inspect.log")
+  status <- system2(real_rscript(), c("--vanilla", shQuote(script), shQuote(args)),
+    stdout = log, stderr = log
+  )
+  expect_equal(status, 0L, info = paste(readLines(log), collapse = "\n"))
+  expect_true(file.exists(result))
+  if (file.exists(result)) expect_false(sct_transaction_alive(readRDS(result)))
+})
+
 test_that("live publication cannot be recovered or read as a cache", {
   d <- withr::local_tempdir()
   from <- touch(file.path(d, c("from-a.nii.gz", "from-b.nii.gz")))

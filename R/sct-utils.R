@@ -431,18 +431,23 @@ sct_transaction_alive <- function(transaction) {
   if (length(pid) != 1L || is.na(pid) || pid < 1L) {
     return(TRUE)
   }
-  # A killed asynchronous child can remain a zombie briefly before reaping.
-  stat <- paste0("/proc/", pid, "/stat")
-  if (file.exists(stat)) {
-    value <- tryCatch(readLines(stat, warn = FALSE), error = function(e) "")
-    state <- sub("^.*\\) ([A-Z]).*$", "\\1", value)
-    if (length(state) == 1L && state == "Z") {
-      return(FALSE)
-    }
-  }
-  isTRUE(suppressWarnings(tryCatch(tools::pskill(pid, signal = 0L),
-    error = function(e) TRUE
-  )))
+  # Only inspect the process table. A signal-zero probe can terminate the
+  # target on Windows. Treat incomplete inspection as a live owner.
+  tryCatch(
+    {
+      pids <- ps::ps_pids()
+      if (!Sys.getpid() %in% pids) {
+        return(TRUE)
+      }
+      if (!pid %in% pids) {
+        return(FALSE)
+      }
+      # A terminated POSIX child can remain visible until its parent reaps it.
+      !identical(ps::ps_status(ps::ps_handle(pid)), "zombie")
+    },
+    error = function(e) TRUE,
+    warning = function(w) TRUE
+  )
 }
 
 sct_transaction_cleanup <- function(transaction, backup) {

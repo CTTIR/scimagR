@@ -18,9 +18,9 @@ This is a new submission of `scimagR` (version 0.3.0).
 
 * checking CRAN incoming feasibility ... NOTE
   New submission
-* The pre-publication check also identified seven URLs for new guides and
-  source files that become available when this update is published.
-  Their availability is checked separately after publication.
+* The earlier pre-publication check identified seven URLs for new guides and
+  source files. All seven now resolve, and the final check's incoming NOTE
+  contains only "New submission".
 
 ## Notes for CRAN
 

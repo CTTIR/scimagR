@@ -77,7 +77,10 @@ sci_reconstruct_surface <- function(path, level = 0.5, max_voxels = 5e7, max_tri
     misc3d::computeContour3d,
     warning = function(w) {
       if (!nzchar(Sys.getenv("DISPLAY")) &&
-        identical(conditionMessage(w), "no DISPLAY variable so Tk is not available")) {
+        conditionMessage(w) %in% c(
+          "no DISPLAY variable so Tk is not available",
+          "no display name and no $DISPLAY environment variable"
+        )) {
         invokeRestart("muffleWarning")
       }
     }
