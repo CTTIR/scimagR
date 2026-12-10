@@ -1,9 +1,16 @@
 # Articles
 
-### All vignettes
+### Learn scimagR
 
-- [Getting Started with
-  scimagR](https://cttir.github.io/scimagR/articles/getting-started.md):
+- [Getting started: from registry to a reproducible
+  figure](https://cttir.github.io/scimagR/articles/getting-started.md):
+- [Deep dive: image workflows, recovery and scientific
+  interpretation](https://cttir.github.io/scimagR/articles/deep-dive.md):
+
+### Workflows and interfaces
+
+- [Execute and resume an MRI
+  workflow](https://cttir.github.io/scimagR/articles/executable-workflow.md):
 - [Pipeline
   Walkthrough](https://cttir.github.io/scimagR/articles/pipeline-walkthrough.md):
 - [SCT

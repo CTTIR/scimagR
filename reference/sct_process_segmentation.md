@@ -13,7 +13,7 @@ lists them), `perlevel = TRUE` to get one row per level, or
 ``` r
 sct_process_segmentation(
   sc_seg,
-  vert_labels,
+  vert_labels = NULL,
   output_dir = NULL,
   perslice = FALSE,
   verbose = TRUE,
@@ -33,6 +33,8 @@ sct_process_segmentation(
   Character. Path to the vertebral level file, i.e. the labelled
   segmentation returned by
   [`sct_label_vertebrae()`](https://cttir.github.io/scimagR/reference/sct_label_vertebrae.md).
+  Default `NULL` for whole-cord or per-slice metrics without level
+  assignment.
 
 - output_dir:
 
@@ -67,22 +69,28 @@ Character. Path to output CSV (`<sc_seg>_csa.csv`), or `NA` on failure
 
 ``` r
 # Inputs are checked before SCT is called:
-try(sct_process_segmentation("missing_seg.nii.gz",
-                             "missing_seg_labeled.nii.gz"))
-#> Error in sct_process_segmentation("missing_seg.nii.gz", "missing_seg_labeled.nii.gz") : 
+try(sct_process_segmentation(
+  "missing_seg.nii.gz",
+  "missing_seg_labeled.nii.gz"
+))
+#> Error in sct_require_image(sc_seg, "SC segmentation", mask = TRUE) : 
 #>   SC segmentation not found: missing_seg.nii.gz
 
 # \donttest{
 # With SCT installed: CSA per vertebral level of the PAM50 template cord.
 sct <- check_sct(verbose = FALSE)
 if (sct$available) {
-  pam50 <- file.path(dirname(dirname(sct$path)), "data", "PAM50",
-                     "template")
+  pam50 <- file.path(
+    dirname(dirname(sct$path)), "data", "PAM50",
+    "template"
+  )
   cord <- file.path(pam50, "PAM50_cord.nii.gz")
   levels <- file.path(pam50, "PAM50_levels.nii.gz")
   if (file.exists(cord) && file.exists(levels)) {
-    csv <- sct_process_segmentation(cord, levels, output_dir = tempdir(),
-                                    vert = 2:4, perlevel = TRUE)
+    csv <- sct_process_segmentation(cord, levels,
+      output_dir = tempdir(),
+      vert = 2:4, perlevel = TRUE
+    )
     if (!is.na(csv)) utils::read.csv(csv, check.names = FALSE)
   }
 }

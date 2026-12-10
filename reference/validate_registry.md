@@ -2,7 +2,11 @@
 
 Checks: required columns present, no duplicate `pat_id` x `session`,
 dates are valid, `days_post_trauma` \>= 0, `artifact_grade` in 0–4,
-`modality` in allowed values (`"CT"`, `"MRT"`, `"CT+MRT"`).
+`modality` in allowed values (`"CT"`, `"MRT"`, `"CT+MRT"`). Patient and
+session IDs must be nonmissing path-safe components. Observed dates must
+be valid ISO dates, artefact grades whole numbers, and intervals finite
+whole days. Supplied interval and phase columns must agree with the
+corresponding dates and days. Missing dates/measurements remain allowed.
 
 ## Usage
 
@@ -28,7 +32,8 @@ Invisibly returns the validated registry tibble.
 
 ``` r
 reg_file <- system.file("extdata", "example_registry.csv",
-                        package = "scimagR")
+  package = "scimagR"
+)
 reg <- validate_registry(reg_file)
 #> ✔ Registry validation passed.
 reg

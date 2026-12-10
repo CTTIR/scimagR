@@ -39,7 +39,10 @@ sct_segment_lesion(
 
 - overwrite:
 
-  Logical. Re-run if output exists? Default `FALSE` (idempotent).
+  Logical. Re-run if output exists? Default `FALSE` (valid existing
+  masks are reused; use
+  [`sci_process_images()`](https://cttir.github.io/scimagR/reference/sci_process_images.md)
+  for content-aware checkpointing).
 
 - verbose:
 
@@ -48,7 +51,7 @@ sct_segment_lesion(
 - qc_dir:
 
   Character. If provided, `sct_deepseg` also writes its HTML QC report
-  to this directory.
+  to this directory after validating the masks.
 
 ## Value
 
@@ -67,16 +70,26 @@ Lecture Notes in Computer Science, pp. 198–209.
 ## Examples
 
 ``` r
-# Without the Spinal Cord Toolbox: an existing lesion mask is returned as
-# is (here an empty placeholder file).
+# Both existing masks are checked before reuse; an empty lesion is valid.
 dir <- file.path(tempdir(), "sct-lesion-example")
 dir.create(dir, showWarnings = FALSE)
 t2w <- file.path(dir, "sub-01_T2w.nii.gz")
-file.create(t2w, file.path(dir, "sub-01_T2w_lesion_seg.nii.gz"))
-#> [1] TRUE TRUE
+image <- RNifti::asNifti(array(1, c(5, 6, 7)))
+RNifti::pixunits(image) <- "mm"
+RNifti::writeNifti(image, t2w)
+empty <- image
+empty[] <- 0
+RNifti::writeNifti(
+  empty,
+  file.path(dir, "sub-01_T2w_lesion_seg.nii.gz")
+)
+RNifti::writeNifti(
+  image,
+  file.path(dir, "sub-01_T2w_sc_seg.nii.gz")
+)
 sct_segment_lesion(t2w)
-#> ℹ Output exists, skipping: /tmp/Rtmpf3Oh5i/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz
-#> [1] "/tmp/Rtmpf3Oh5i/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz"
+#> ℹ Output exists, validated: /tmp/RtmpIF4wtM/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz
+#> [1] "/tmp/RtmpIF4wtM/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz"
 unlink(dir, recursive = TRUE)
 
 # \donttest{

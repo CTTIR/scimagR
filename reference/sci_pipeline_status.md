@@ -1,10 +1,14 @@
 # Get Pipeline Status
 
 Scans `data/nifti/<pat_id>/<session>/` of the project and reports which
-processing outputs exist for each patient and session. A step counts as
-done when its file is present:
+readable processing outputs exist for each patient and session. These
+observations do not establish provenance or human approval. For
+validated resumable execution, use
+[`sci_process_images()`](https://cttir.github.io/scimagR/reference/sci_process_images.md).
+Empty or corrupt files are not counted:
 
-- `converted`: any `.nii` or `.nii.gz` file;
+- `converted`: a readable `.nii` or `.nii.gz` image other than known
+  masks;
 
 - `sc_seg`: a spinal cord mask, `*_seg.nii(.gz)` other than a lesion
   mask;
@@ -16,10 +20,10 @@ done when its file is present:
   `*_labeled.nii(.gz)` or `*_labeled_discs.nii(.gz)` (the earlier naming
   `*_labels-disc.nii(.gz)` is also recognised);
 
-- `qc_done`: a `qc/` folder in the session folder;
+- `qc_done`: a nonempty `qc/index.html` report in the session folder;
 
-- `params_extracted`: a `.csv` file or an `*_analysis.xls(x)`
-  spreadsheet from
+- `params_extracted`: a readable `*_csa.csv` with area measurements or
+  an `*_analysis.xls(x)` spreadsheet from
   [`sct_analyze_lesion()`](https://cttir.github.io/scimagR/reference/sct_analyze_lesion.md).
 
 ## Usage
@@ -49,7 +53,7 @@ sci_create_project(proj, open = FALSE)
 #> ── Creating SCI project: SCI Imaging Analysis ──────────────────────────────────
 #> ✔ Directory structure created.
 #> ✔ Templates created.
-#> ✔ Project created at /tmp/Rtmpf3Oh5i/status-study
+#> ✔ Project created at /tmp/RtmpIF4wtM/status-study
 #> ℹ Next steps:
 #>   1. Place DICOM files in data/raw/dicom/
 #>   2. Fill in data/metadata/imaging_registry.csv

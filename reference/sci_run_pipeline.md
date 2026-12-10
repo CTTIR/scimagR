@@ -82,7 +82,9 @@ requested step is reported as `"pending"` (step 2 as `"skipped"` unless
 `anonymize = TRUE`), whatever its state on disk. Run the function named
 in each row to perform the step, and use
 [`sci_pipeline_status()`](https://cttir.github.io/scimagR/reference/sci_pipeline_status.md)
-to see which outputs exist.
+to see which outputs exist. For actual execution with checked
+checkpoints, use
+[`sci_process_images()`](https://cttir.github.io/scimagR/reference/sci_process_images.md).
 
 ## Examples
 
@@ -93,7 +95,7 @@ sci_create_project(proj, open = FALSE)
 #> ── Creating SCI project: SCI Imaging Analysis ──────────────────────────────────
 #> ✔ Directory structure created.
 #> ✔ Templates created.
-#> ✔ Project created at /tmp/Rtmpf3Oh5i/pipeline-study
+#> ✔ Project created at /tmp/RtmpIF4wtM/pipeline-study
 #> ℹ Next steps:
 #>   1. Place DICOM files in data/raw/dicom/
 #>   2. Fill in data/metadata/imaging_registry.csv

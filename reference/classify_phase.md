@@ -24,7 +24,8 @@ classify_phase(days)
 - days:
 
   Numeric vector. Days since trauma. Negative values (an imaging date
-  before the trauma date) give `NA` with a warning.
+  before the trauma date) give `NA` with a warning. Infinite observed
+  values are rejected.
 
 ## Value
 

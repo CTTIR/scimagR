@@ -4,14 +4,8 @@
 
 [![R-CMD-check](https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/CTTIR/scimagR/actions/workflows/pkgdown.yaml/badge.svg)](https://cttir.github.io/scimagR/)
-[![CRAN
-status](https://www.r-pkg.org/badges/version/scimagR)](https://CRAN.R-project.org/package=scimagR)
 [![Codecov test
 coverage](https://codecov.io/gh/CTTIR/scimagR/branch/main/graph/badge.svg)](https://app.codecov.io/gh/CTTIR/scimagR?branch=main)
-[![CRAN
-downloads](https://cranlogs.r-pkg.org/badges/scimagR)](https://cran.r-project.org/package=scimagR)
-[![CRAN downloads
-total](https://cranlogs.r-pkg.org/badges/grand-total/scimagR)](https://cran.r-project.org/package=scimagR)
 [![Licence:
 MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Lifecycle:
@@ -30,7 +24,7 @@ wrappers handle:
   tasks; the wrappers read the version from `sct_version` and use the
   matching form
 - Input validation
-- Idempotent execution (skip if the output exists)
+- Reuse of existing outputs after content and geometry validation
 - Structured error reporting: a failed command gives a warning with the
   end of its error output, and the wrapper returns `NA`; so does a
   command that exits normally without writing the expected file
@@ -149,18 +143,22 @@ sct_generate_qc(
 )
 ```
 
-## Idempotent Execution
+## Reusing Validated Outputs
 
-All SCT wrappers that write images are idempotent by default. If the
-output file already exists, the function returns the existing path
-without re-running:
+Image-writing SCT wrappers validate existing outputs before returning
+their paths without re-running. A paired SCI cord/lesion output must be
+complete; an empty or malformed file is not accepted merely because its
+name exists. For input, tool and model provenance checks as well, use
+the manifest-driven
+[`sci_process_images()`](https://cttir.github.io/scimagR/reference/sci_process_images.md)
+workflow.
 
 ``` r
 
 # First call: runs segmentation
 sct_segment_sc("sub-01_T2w.nii.gz")
 
-# Second call: skips, returns existing path
+# Second call: validates and reuses the existing output
 sct_segment_sc("sub-01_T2w.nii.gz")
 
 # Force re-run:

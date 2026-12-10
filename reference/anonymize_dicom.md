@@ -13,7 +13,8 @@ anonymize_dicom(
   dicom_dir,
   mapping_csv,
   prefix = "SCI",
-  python = Sys.getenv("PYTHON_BIN", "python3")
+  python = Sys.getenv("PYTHON_BIN", "python3"),
+  output_dir = NULL
 )
 ```
 
@@ -35,6 +36,12 @@ anonymize_dicom(
 
   Character. Python executable. Default uses `PYTHON_BIN` environment
   variable or `"python3"`.
+
+- output_dir:
+
+  Optional separate directory for rewritten copies. The source tree is
+  preserved when supplied; existing copy destinations are rejected.
+  `NULL` retains the historical in-place behavior.
 
 ## Value
 
@@ -58,6 +65,18 @@ a minimal de-identification, not the DICOM PS3.15 Basic Application
 Level Confidentiality Profile; check it against your data protection
 requirements before sharing data.
 
+Listed tags are processed recursively in DICOM sequences. Existing
+mapping entries are retained and new IDs are allocated without
+renumbering. Inputs are checked before rewriting; any failure stops with
+an error. Each image is saved atomically, and a JSON receipt is written
+next to `mapping_csv`. An interrupted in-place batch can still be
+partial; use `output_dir` to preserve all source files. A mapping lock
+left by a terminated process must be inspected before retrying. Keep the
+mapping and receipt outside both trees. Known sidecars (such as JSON,
+text and image previews) are ignored and listed in the receipt; copy
+mode writes DICOM files only. Sidecar contents are not de-identified.
+Unreadable expected DICOM files and symlinks are rejected.
+
 ## Examples
 
 ``` r
@@ -68,7 +87,8 @@ if (check_pydicom(verbose = FALSE)$available) {
   work <- file.path(tempdir(), "anon-example")
   dir.create(work, showWarnings = FALSE)
   file.copy(system.file("extdata", "dicom", package = "scimagR"), work,
-            recursive = TRUE)
+    recursive = TRUE
+  )
   mapping <- file.path(tempdir(), "secure", "id_mapping.csv")
   anonymize_dicom(file.path(work, "dicom"), mapping)
   utils::read.csv(mapping)

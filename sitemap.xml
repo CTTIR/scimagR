@@ -2,6 +2,8 @@
 <url><loc>https://cttir.github.io/scimagR/404.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/LICENSE-text.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/LICENSE.html</loc></url>
+<url><loc>https://cttir.github.io/scimagR/articles/deep-dive.html</loc></url>
+<url><loc>https://cttir.github.io/scimagR/articles/executable-workflow.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/articles/getting-started.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/articles/index.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/articles/pipeline-walkthrough.html</loc></url>
@@ -35,6 +37,7 @@
 <url><loc>https://cttir.github.io/scimagR/reference/plot_coverage.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/plot_forest.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/plot_spaghetti.html</loc></url>
+<url><loc>https://cttir.github.io/scimagR/reference/plot_spinal_3d.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/plot_violin_box.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/save_fig.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/save_rds.html</loc></url>
@@ -44,6 +47,8 @@
 <url><loc>https://cttir.github.io/scimagR/reference/scale_phase.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/sci_create_project.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/sci_pipeline_status.html</loc></url>
+<url><loc>https://cttir.github.io/scimagR/reference/sci_process_images.html</loc></url>
+<url><loc>https://cttir.github.io/scimagR/reference/sci_reconstruct_surface.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/sci_run_pipeline.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/scimagR-package.html</loc></url>
 <url><loc>https://cttir.github.io/scimagR/reference/sct_analyze_lesion.html</loc></url>

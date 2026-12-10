@@ -44,7 +44,9 @@ and the plotting palettes; `"CT"` and `"CT+MRT"` are kept.
 Trauma and surgery dates are matched to the patients by name, comparing
 `pat_id` as text, so numeric patient IDs (e.g. folders named `1`, `2`,
 ...) get their own dates. A CSV is read with `pat_id` and `session` as
-text.
+text. Date maps must have unique, nonempty patient names. Dates must be
+`Date` values or valid ISO `YYYY-MM-DD` strings; missing dates remain
+missing.
 
 ## Examples
 

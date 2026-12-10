@@ -67,17 +67,21 @@ needs the `plane` of the report.
 
 ``` r
 # Inputs are checked before SCT is called:
-try(sct_generate_qc("missing_T2w.nii.gz", "missing_seg.nii.gz",
-                    file.path(tempdir(), "qc")))
-#> Error in sct_generate_qc("missing_T2w.nii.gz", "missing_seg.nii.gz", file.path(tempdir(),  : 
+try(sct_generate_qc(
+  "missing_T2w.nii.gz", "missing_seg.nii.gz",
+  file.path(tempdir(), "qc")
+))
+#> Error in sct_require_image(input) : 
 #>   Input file not found: missing_T2w.nii.gz
 
 # \donttest{
 # With SCT installed: QC report of the PAM50 template cord mask.
 sct <- check_sct(verbose = FALSE)
 if (sct$available) {
-  pam50 <- file.path(dirname(dirname(sct$path)), "data", "PAM50",
-                     "template")
+  pam50 <- file.path(
+    dirname(dirname(sct$path)), "data", "PAM50",
+    "template"
+  )
   t2w <- file.path(pam50, "PAM50_t2.nii.gz")
   seg <- file.path(pam50, "PAM50_cord.nii.gz")
   if (file.exists(t2w) && file.exists(seg)) {

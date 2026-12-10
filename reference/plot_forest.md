@@ -14,6 +14,8 @@ plot_forest(estimates_df, xlab = "Estimate", title = NULL, vline = 0)
 - estimates_df:
 
   Data frame with columns: `model`, `estimate`, `ci_lower`, `ci_upper`.
+  Model labels must be unique and nonmissing; estimates and interval
+  bounds must be finite, with lower \<= upper.
 
 - xlab:
 

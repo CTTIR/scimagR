@@ -10,7 +10,8 @@ convert_batch(
   dicom_root,
   nifti_root,
   compress = TRUE,
-  verbose = TRUE
+  verbose = TRUE,
+  overwrite = FALSE
 )
 ```
 
@@ -36,6 +37,10 @@ convert_batch(
 
   Logical. Print progress. Default `TRUE`.
 
+- overwrite:
+
+  Replace conflicting conversion outputs. Default `FALSE`.
+
 ## Value
 
 Tibble with columns: `pat_id`, `session`, `status`, `n_files`.
@@ -54,7 +59,7 @@ convert_batch(reg[1, ],
   nifti_root = file.path(tempdir(), "nifti")
 )
 #> Warning: Conversion failed for SCI001/ses-01: DICOM directory not found:
-#> /tmp/Rtmpf3Oh5i/dicom/SCI001/ses-01
+#> /tmp/RtmpIF4wtM/dicom/SCI001/ses-01
 #> Batch conversion: 0 succeeded, 1 failed.
 #> # A tibble: 1 × 4
 #>   pat_id session status n_files

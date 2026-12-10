@@ -42,10 +42,13 @@ Character. Full path to saved file (invisible).
 ## Examples
 
 ``` r
-p <- ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) + ggplot2::geom_point()
-out <- save_fig(p, "test_plot.png", tempdir(), width = 3, height = 2,
-                dpi = 72)
-#> ✔ Figure saved: /tmp/Rtmpf3Oh5i/test_plot.png
+p <- ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) +
+  ggplot2::geom_point()
+out <- save_fig(p, "test_plot.png", tempdir(),
+  width = 3, height = 2,
+  dpi = 72
+)
+#> ✔ Figure saved: /tmp/RtmpIF4wtM/test_plot.png
 file.exists(out)
 #> [1] TRUE
 unlink(out)

@@ -1,0 +1,5 @@
+/* Match the standalone vignette layout in vignettes/showcase.css. */
+.html-widget { width: 100% !important; max-width: 100% !important; }
+.contents table { display: block; max-width: 100%; overflow-x: auto; }
+/* pkgdown supplies its own page logo; retain the README picture on GitHub. */
+.page-header .cttir-readme-logo { display: none; }

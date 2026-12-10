@@ -9,11 +9,11 @@ Leener et al. (2017)
 NIfTI conversion helpers built on 'pydicom' and 'dcm2niix', SCI-specific
 clinical metrics (maximum spinal cord compression, compression ratio,
 tissue bridge quantification), implant artefact grading, quality-control
-logs and a planner that lists the processing steps with the function
-performing each. Integrates with 'workflowr' for reproducible,
-publication-ready neuroimaging analyses. All external tools are
-optional; the metrics, registry, quality-control and plotting functions
-work without them.
+logs, a processing planner and an executable MRI workflow with
+validated, content-based checkpoints. Integrates with 'workflowr' for
+reproducible, publication-ready neuroimaging analyses. All external
+tools are optional; the metrics, registry, quality-control and plotting
+functions work without them.
 
 ## See also
 

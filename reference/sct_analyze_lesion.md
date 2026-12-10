@@ -41,7 +41,7 @@ failure (non-zero exit status, or no spreadsheet written).
 ``` r
 # Inputs are checked before SCT is called:
 try(sct_analyze_lesion("missing_lesion_seg.nii.gz", "missing_seg.nii.gz"))
-#> Error in sct_analyze_lesion("missing_lesion_seg.nii.gz", "missing_seg.nii.gz") : 
+#> Error in sct_require_image(lesion_seg, "Lesion segmentation", mask = TRUE,  : 
 #>   Lesion segmentation not found: missing_lesion_seg.nii.gz
 
 # \donttest{
@@ -50,7 +50,7 @@ try(sct_analyze_lesion("missing_lesion_seg.nii.gz", "missing_seg.nii.gz"))
 lesion <- "sub-01_T2w_lesion_seg.nii.gz"
 cord <- "sub-01_T2w_sc_seg.nii.gz"
 if (check_sct(verbose = FALSE)$available &&
-    file.exists(lesion) && file.exists(cord)) {
+  file.exists(lesion) && file.exists(cord)) {
   sct_analyze_lesion(lesion, cord, output_dir = tempdir())
 }
 # }

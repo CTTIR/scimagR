@@ -1,8 +1,9 @@
 # Extract DICOM Header Metadata
 
-Walks a DICOM directory tree and extracts key header fields (StudyDate,
-Modality, SeriesDescription, MagneticFieldStrength, etc.) from the first
-DICOM file per session, using the bundled Python script and 'pydicom'.
+Walks a DICOM directory tree and checks header fields (StudyDate,
+Modality, SeriesDescription, MagneticFieldStrength, etc.) across the
+DICOM files in each session, using the bundled Python script and
+'pydicom'.
 
 ## Usage
 
@@ -10,7 +11,8 @@ DICOM file per session, using the bundled Python script and 'pydicom'.
 extract_dicom_metadata(
   dicom_dir,
   output_csv,
-  python = Sys.getenv("PYTHON_BIN", "python3")
+  python = Sys.getenv("PYTHON_BIN", "python3"),
+  per_series = FALSE
 )
 ```
 
@@ -30,13 +32,26 @@ extract_dicom_metadata(
   Character. Python executable. Default uses `PYTHON_BIN` environment
   variable or `"python3"`.
 
+- per_series:
+
+  Return one row per DICOM series instead of per session. Default
+  `FALSE`. Mixed dates or modalities within a session require this
+  explicit mode. Aggregate series before calling
+  [`create_registry()`](https://cttir.github.io/scimagR/reference/create_registry.md).
+
 ## Value
 
 Character. Path to output CSV (invisible). The CSV has one row per
 session with the columns `pat_id`, `session`, `dcm_path`, `study_date`,
 `modality`, `series_description`, `field_strength`, `manufacturer`,
-`scanner_model`, `slice_thickness`, `pixel_spacing`, `rows`, `columns`
-and `institution`.
+`scanner_model`, `slice_thickness`, `pixel_spacing`, `rows`, `columns`,
+`institution`, `series_uid`, `study_uid`, `n_instances`, `n_series` and
+`mixed_fields`. Varying descriptions are joined; other varying optional
+fields are blank and named in `mixed_fields`. Different dates or
+modalities require explicit series mode. Invalid or missing sessions
+cause an error and preserve the previous output. A JSON receipt
+accompanies the CSV. Metadata and receipts may still identify subjects
+through folder paths and free text; keep them secure.
 
 ## Details
 
@@ -57,8 +72,10 @@ maps `"MR"` to the registry code `"MRT"`.
 # 8 x 8 pixel slices of one made-up patient with two sessions.
 if (check_pydicom(verbose = FALSE)$available) {
   dicom_root <- system.file("extdata", "dicom", package = "scimagR")
-  csv <- extract_dicom_metadata(dicom_root,
-                                file.path(tempdir(), "dicom_metadata.csv"))
+  csv <- extract_dicom_metadata(
+    dicom_root,
+    file.path(tempdir(), "dicom_metadata.csv")
+  )
   meta <- utils::read.csv(csv)
   meta[, c("pat_id", "session", "study_date", "modality")]
 }

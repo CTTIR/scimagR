@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Getting Started with scimagR • scimagR</title>
+<title>Getting started: from registry to a reproducible figure • scimagR</title>
 <!-- favicons -->
 
 
@@ -17,7 +17,8 @@
 <link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting Started with scimagR">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Getting started: from registry to a reproducible figure">
 <meta name="theme-color" content="#1565c0">
 <script defer data-domain="cttir.github.io/scimagr" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script>
 <!-- Package browser icons -->
@@ -37,7 +38,7 @@
     <!-- Standard logo aliases contain the named v5 light and dark hexes. -->
     <a class="navbar-brand me-2" href="../index.html"><img src="../logo.svg" alt="" class="themakr-navbar-logo" data-cttir-dark-src="../reference/figures/logo-dark.svg">scimagR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,7 +55,13 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with scimagR</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Learn</h6></li>
+    <li><a class="dropdown-item" href="../articles/getting-started.html">Getting started: from registry to a reproducible figure</a></li>
+    <li><a class="dropdown-item" href="../articles/deep-dive.html">Deep dive: image workflows, recovery and scientific interpretation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Workflows</h6></li>
+    <li><a class="dropdown-item" href="../articles/executable-workflow.html">Execute and resume an MRI workflow</a></li>
     <li><a class="dropdown-item" href="../articles/pipeline-walkthrough.html">Pipeline Walkthrough</a></li>
     <li><a class="dropdown-item" href="../articles/sct-interface.html">SCT Interface</a></li>
   </ul>
@@ -78,10 +85,12 @@
 
 
 
-
-<div class="row">
+<link href="getting-started_files/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="getting-started_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="getting-started_files/plotly-binding-4.12.1/plotly.js"></script><script src="getting-started_files/typedarray-0.1/typedarray.min.js"></script><link href="getting-started_files/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="getting-started_files/crosstalk-1.2.2/js/crosstalk.min.js"></script><link href="getting-started_files/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="getting-started_files/plotly-main-2.25.2/plotly-latest.min.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.svg" class="logo" alt=""><h1>Getting Started with scimagR</h1>
+      <img src="../logo.svg" class="logo" alt=""><h1>Getting started: from registry to a reproducible figure</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/CTTIR/scimagR/blob/main/vignettes/getting-started.Rmd" class="external-link"><code>vignettes/getting-started.Rmd</code></a></small>
@@ -90,215 +99,589 @@
 
     
     
-<!-- cttir-vignette-logo: start -->
-<style>
-.cttir-vignette-logo { float: right; width: 120px; max-width: 30%; margin: 0 0 1rem 1.5rem; }
-.cttir-vignette-logo img { width: 100%; height: auto; border: 0; background: transparent; box-shadow: none; }
-.cttir-vignette-logo .cttir-vignette-logo-light { display: block; }
-.cttir-vignette-logo .cttir-vignette-logo-dark { display: none; }
-@media (prefers-color-scheme: dark) {
-  .cttir-vignette-logo .cttir-vignette-logo-light { display: none; }
-  .cttir-vignette-logo .cttir-vignette-logo-dark { display: block; }
-}
-[data-bs-theme="light"] .cttir-vignette-logo .cttir-vignette-logo-light { display: block; }
-[data-bs-theme="light"] .cttir-vignette-logo .cttir-vignette-logo-dark { display: none; }
-[data-bs-theme="dark"] .cttir-vignette-logo .cttir-vignette-logo-light { display: none; }
-[data-bs-theme="dark"] .cttir-vignette-logo .cttir-vignette-logo-dark { display: block; }
-</style>
-<div class="cttir-vignette-logo">
-<p><img class="cttir-vignette-logo-light" src="figures/logo.svg" alt="scimagR logo" width="120" height="139"><img class="cttir-vignette-logo-dark" src="figures/logo-dark.svg" alt="scimagR logo" width="120" height="139"></p>
-</div>
-<!-- cttir-vignette-logo: end -->
-<!-- badges: start -->
-<p><a href="https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://cttir.github.io/scimagR/"><img src="https://github.com/CTTIR/scimagR/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a> <a href="https://CRAN.R-project.org/package=scimagR" class="external-link"><img src="https://www.r-pkg.org/badges/version/scimagR" alt="CRAN status"></a> <a href="https://app.codecov.io/gh/CTTIR/scimagR?branch=main" class="external-link"><img src="https://codecov.io/gh/CTTIR/scimagR/branch/main/graph/badge.svg" alt="Codecov test coverage"></a> <a href="https://cran.r-project.org/package=scimagR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/scimagR" alt="CRAN downloads"></a> <a href="https://cran.r-project.org/package=scimagR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/scimagR" alt="CRAN downloads total"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="Licence: MIT"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a> <!-- badges: end --></p>
+<p>This walkthrough turns the bundled synthetic registry into an
+eligibility table, spinal cord measurements, a longitudinal figure and a
+saved quality control record. Every example runs offline using R alone.
+The eight sessions belong to three fictional participants; the
+measurements below are invented for teaching and describe no clinical
+cohort.</p>
 <div class="section level2">
-<h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
+<h2 id="start-with-a-validated-registry">Start with a validated registry<a class="anchor" aria-label="anchor" href="#start-with-a-validated-registry"></a>
 </h2>
-<p>scimagR provides the building blocks of a longitudinal MRI and CT
-analysis in spinal cord injury (SCI) research. This vignette walks you
-through:</p>
-<ol style="list-style-type: decimal">
-<li>Installing prerequisites</li>
-<li>Creating a new project</li>
-<li>Organising your data</li>
-<li>Planning the processing steps</li>
-<li>Computing metrics and plotting results</li>
-</ol>
-<p>All code below runs without the external imaging tools, on synthetic
-data and in a temporary folder, except the tool checks in the next
-section.</p>
-</div>
-<div class="section level2">
-<h2 id="prerequisites">Prerequisites<a class="anchor" aria-label="anchor" href="#prerequisites"></a>
-</h2>
-<p>The image-processing wrappers need the following external tools. They
-are optional: the metrics, registry, quality-control and plotting
-functions work without them.</p>
-<ul>
-<li>
-<strong>Spinal Cord Toolbox (SCT)</strong> &gt;= 6.4: <a href="https://spinalcordtoolbox.com" class="external-link uri">https://spinalcordtoolbox.com</a> (SCT 6 and SCT 7 command
-syntax are both supported)</li>
-<li>
-<strong>dcm2niix</strong>: <a href="https://github.com/rordenlab/dcm2niix" class="external-link uri">https://github.com/rordenlab/dcm2niix</a>
-</li>
-<li>
-<strong>Python 3</strong> with pydicom:
-<code>pip install pydicom</code>
-</li>
-</ul>
-<p>Check that all tools are available:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/scimagR" class="external-link">scimagR</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/check_sct.html">check_sct</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/check_dcm2niix.html">check_dcm2niix</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/check_pydicom.html">check_pydicom</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="creating-a-project">Creating a Project<a class="anchor" aria-label="anchor" href="#creating-a-project"></a>
-</h2>
-<p>Use <code><a href="../reference/sci_create_project.html">sci_create_project()</a></code> to scaffold a new
-workflowr-based analysis project. Here it is created in a temporary
-folder; use a permanent path such as
-<code>"~/projects/my-sci-study"</code> for real work.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/scimagR" class="external-link">scimagR</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">proj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"my-sci-study"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/sci_create_project.html">sci_create_project</a></span><span class="op">(</span></span>
-<span>  path <span class="op">=</span> <span class="va">proj</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"Cervical SCI Longitudinal MRI Analysis"</span>,</span>
-<span>  author <span class="op">=</span> <span class="st">"Your Name"</span>,</span>
-<span>  open <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Creating SCI project: Cervical SCI Longitudinal MRI Analysis</span> <span style="color: #00BBBB;">────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Directory structure created.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Templates created.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Project created at <span style="color: #0000BB;">/tmp/RtmpmfFP6z/my-sci-study</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Next steps:</span></span>
-<span><span class="co">#&gt;   1. Place DICOM files in <span style="color: #0000BB;">data/raw/dicom/</span></span></span>
-<span><span class="co">#&gt;   2. Fill in <span style="color: #0000BB;">data/metadata/imaging_registry.csv</span></span></span>
-<span><span class="co">#&gt;   3. Fill in <span style="color: #0000BB;">data/metadata/clinical_data.csv</span></span></span>
-<span><span class="co">#&gt;   4. Plan the processing steps with `sci_run_pipeline()`</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">proj</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "analysis"   "code"       "data"       "manuscript" "results"   </span></span>
-<span><span class="co">#&gt; [6] "scripts"</span></span></code></pre></div>
-<p>This creates a complete directory structure with template files,
-configuration, and analysis Rmd notebooks.</p>
-</div>
-<div class="section level2">
-<h2 id="data-organisation">Data Organisation<a class="anchor" aria-label="anchor" href="#data-organisation"></a>
-</h2>
-<p>Place your DICOM files in <code>data/raw/dicom/</code> following this
-structure:</p>
-<pre><code>data/raw/dicom/
-├── SCI001/
-│   ├── ses-01/
-│   │   └── *.dcm
-│   └── ses-02/
-│       └── *.dcm
-└── SCI002/
-    └── ses-01/
-        └── *.dcm</code></pre>
-<p>Fill in the CSV templates in <code>data/metadata/</code>:</p>
-<ul>
-<li>
-<code>imaging_registry.csv</code>: One row per imaging session</li>
-<li>
-<code>clinical_data.csv</code>: One row per patient</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="planning-the-processing-steps">Planning the Processing Steps<a class="anchor" aria-label="anchor" href="#planning-the-processing-steps"></a>
-</h2>
-<p><code><a href="../reference/sci_run_pipeline.html">sci_run_pipeline()</a></code> is a planner: it lists the eight
-processing steps and the function that performs each one. It does
-<strong>not</strong> run the Spinal Cord Toolbox, ‘dcm2niix’ or
-‘pydicom’ and does not check what has been done, so every step is
-reported as <code>"pending"</code> (step 2, anonymisation, as
-<code>"skipped"</code> unless <code>anonymize = TRUE</code>).</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sci_run_pipeline.html">sci_run_pipeline</a></span><span class="op">(</span><span class="va">proj</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="va">plan</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 8 × 4</span></span></span>
-<span><span class="co">#&gt;    step name                           status  message                          </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                            </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>     1 DICOM metadata extraction      pending run extract_dicom_metadata()     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>     2 Anonymisation                  skipped anonymize = FALSE                </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>     3 DICOM to NIfTI conversion      pending run convert_batch()              </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span>     4 Spinal cord segmentation       pending run sct_segment_sc()             </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span>     5 Lesion segmentation (SCIsegV2) pending run sct_segment_lesion()         </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span>     6 Vertebral labelling            pending run sct_label_vertebrae()        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span>     7 Parameter extraction           pending run sct_analyze_lesion() and sct…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span>     8 Merge &amp; export                 pending run save_table() and save_rds()</span></span></code></pre></div>
-<p>Run the function named in each row (see
-<code><a href="../articles/sct-interface.html">vignette("sct-interface")</a></code>), then check which outputs exist
-with <code><a href="../reference/sci_pipeline_status.html">sci_pipeline_status()</a></code>. It scans
-<code>data/nifti/&lt;pat_id&gt;/&lt;session&gt;/</code>; a new project
-has no sessions yet:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/sci_pipeline_status.html">sci_pipeline_status</a></span><span class="op">(</span><span class="va">proj</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 0 × 8</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 8 variables: pat_id &lt;chr&gt;, session &lt;chr&gt;, converted &lt;lgl&gt;, sc_seg &lt;lgl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   lesion_seg &lt;lgl&gt;, vert_labels &lt;lgl&gt;, qc_done &lt;lgl&gt;, params_extracted &lt;lgl&gt;</span></span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="computing-sci-metrics">Computing SCI Metrics<a class="anchor" aria-label="anchor" href="#computing-sci-metrics"></a>
-</h2>
-<p>scimagR implements common SCI metrics. They are vectorised, so they
-can be used inside <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">dplyr::mutate()</a></code>:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Maximum spinal cord compression (Fehlings et al. 1999)</span></span>
-<span><span class="fu"><a href="../reference/compute_mscc.html">compute_mscc</a></span><span class="op">(</span>di <span class="op">=</span> <span class="fl">5.2</span>, da <span class="op">=</span> <span class="fl">8.1</span>, db <span class="op">=</span> <span class="fl">8.5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 37.3494</span></span>
-<span></span>
-<span><span class="co"># Anteroposterior compression ratio (Ogino et al. 1983)</span></span>
-<span><span class="fu"><a href="../reference/compute_compression_ratio.html">compute_compression_ratio</a></span><span class="op">(</span>ap <span class="op">=</span> <span class="fl">6.5</span>, transverse <span class="op">=</span> <span class="fl">12.0</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.5416667</span></span>
-<span></span>
-<span><span class="co"># Phase classification</span></span>
-<span><span class="fu"><a href="../reference/classify_phase.html">classify_phase</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span>, <span class="fl">30</span>, <span class="fl">200</span>, <span class="fl">400</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] hyperacute   acute        subacute     intermediate chronic     </span></span>
-<span><span class="co">#&gt; Levels: hyperacute &lt; acute &lt; subacute &lt; intermediate &lt; chronic</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="working-with-the-registry">Working with the Registry<a class="anchor" aria-label="anchor" href="#working-with-the-registry"></a>
-</h2>
-<p>The package ships a synthetic example registry with three
-patients:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">reg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/validate_registry.html">validate_registry</a></span><span class="op">(</span></span>
+<span><span class="va">registry</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/validate_registry.html">validate_registry</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"example_registry.csv"</span>, package <span class="op">=</span> <span class="st">"scimagR"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Registry validation passed.</span></span>
-<span><span class="fu"><a href="../reference/coverage_matrix.html">coverage_matrix</a></span><span class="op">(</span><span class="va">reg</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 4</span></span></span>
-<span><span class="co">#&gt;   pat_id `ses-01` `ses-02` `ses-03`</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> SCI001 MRT      MRT      MRT     </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> SCI002 CT+MRT   MRT      <span style="color: #BB0000;">NA</span>      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> SCI003 CT       MRT      MRT</span></span></code></pre></div>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">registry</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="4%">
+<col width="5%">
+<col width="7%">
+<col width="6%">
+<col width="13%">
+<col width="10%">
+<col width="8%">
+<col width="11%">
+<col width="9%">
+<col width="10%">
+<col width="11%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">pat_id</th>
+<th align="left">session</th>
+<th align="left">study_date</th>
+<th align="left">modality</th>
+<th align="left">series_description</th>
+<th align="right">field_strength</th>
+<th align="left">trauma_date</th>
+<th align="right">days_post_trauma</th>
+<th align="left">phase</th>
+<th align="right">artifact_grade</th>
+<th align="left">notes</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">SCI001</td>
+<td align="left">ses-01</td>
+<td align="left">2024-01-20</td>
+<td align="left">MRT</td>
+<td align="left">T2w_sag</td>
+<td align="right">3.0</td>
+<td align="left">2024-01-15</td>
+<td align="right">5</td>
+<td align="left">acute</td>
+<td align="right">1</td>
+<td align="left">NA</td>
+</tr>
+<tr class="even">
+<td align="left">SCI001</td>
+<td align="left">ses-02</td>
+<td align="left">2024-03-15</td>
+<td align="left">MRT</td>
+<td align="left">T2w_sag</td>
+<td align="right">3.0</td>
+<td align="left">2024-01-15</td>
+<td align="right">60</td>
+<td align="left">subacute</td>
+<td align="right">0</td>
+<td align="left">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">SCI001</td>
+<td align="left">ses-03</td>
+<td align="left">2024-07-20</td>
+<td align="left">MRT</td>
+<td align="left">T2w_sag</td>
+<td align="right">3.0</td>
+<td align="left">2024-01-15</td>
+<td align="right">187</td>
+<td align="left">intermediate</td>
+<td align="right">1</td>
+<td align="left">NA</td>
+</tr>
+<tr class="even">
+<td align="left">SCI002</td>
+<td align="left">ses-01</td>
+<td align="left">2024-02-25</td>
+<td align="left">CT+MRT</td>
+<td align="left">T2w_sag</td>
+<td align="right">1.5</td>
+<td align="left">2024-02-20</td>
+<td align="right">5</td>
+<td align="left">acute</td>
+<td align="right">2</td>
+<td align="left">Implant artifact</td>
+</tr>
+<tr class="odd">
+<td align="left">SCI002</td>
+<td align="left">ses-02</td>
+<td align="left">2024-05-20</td>
+<td align="left">MRT</td>
+<td align="left">T2w_sag</td>
+<td align="right">3.0</td>
+<td align="left">2024-02-20</td>
+<td align="right">90</td>
+<td align="left">subacute</td>
+<td align="right">0</td>
+<td align="left">NA</td>
+</tr>
+<tr class="even">
+<td align="left">SCI003</td>
+<td align="left">ses-01</td>
+<td align="left">2024-03-05</td>
+<td align="left">CT</td>
+<td align="left">CT_cervical</td>
+<td align="right">NA</td>
+<td align="left">2024-03-01</td>
+<td align="right">4</td>
+<td align="left">acute</td>
+<td align="right">0</td>
+<td align="left">CT only</td>
+</tr>
+<tr class="odd">
+<td align="left">SCI003</td>
+<td align="left">ses-02</td>
+<td align="left">2024-06-01</td>
+<td align="left">MRT</td>
+<td align="left">T2w_sag</td>
+<td align="right">3.0</td>
+<td align="left">2024-03-01</td>
+<td align="right">92</td>
+<td align="left">intermediate</td>
+<td align="right">1</td>
+<td align="left">NA</td>
+</tr>
+<tr class="even">
+<td align="left">SCI003</td>
+<td align="left">ses-03</td>
+<td align="left">2025-04-01</td>
+<td align="left">MRT</td>
+<td align="left">T2w_sag</td>
+<td align="right">3.0</td>
+<td align="left">2024-03-01</td>
+<td align="right">396</td>
+<td align="left">chronic</td>
+<td align="right">0</td>
+<td align="left">NA</td>
+</tr>
+</tbody>
+</table>
+<p>A registry has one row per participant and session. Validation checks
+the required identifiers, dates and artefact grades before those rows
+are used in joins or summaries. Keep identifiers as text, particularly
+when leading zeroes matter. <code>days_post_trauma</code> describes
+elapsed days from the injury date, not time since the preceding
+scan.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="fu"><a href="../reference/coverage_matrix.html">coverage_matrix</a></span><span class="op">(</span><span class="va">registry</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">pat_id</th>
+<th align="left">ses-01</th>
+<th align="left">ses-02</th>
+<th align="left">ses-03</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">SCI001</td>
+<td align="left">MRT</td>
+<td align="left">MRT</td>
+<td align="left">MRT</td>
+</tr>
+<tr class="even">
+<td align="left">SCI002</td>
+<td align="left">CT+MRT</td>
+<td align="left">MRT</td>
+<td align="left">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">SCI003</td>
+<td align="left">CT</td>
+<td align="left">MRT</td>
+<td align="left">MRT</td>
+</tr>
+</tbody>
+</table>
+<p>The coverage plot makes an absent session visible alongside the
+modality and image artefact grade. Artefact grades describe the
+acquisition; they are separate from a reviewer’s judgement of a
+segmentation.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">coverage_plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_coverage.html">plot_coverage</a></span><span class="op">(</span><span class="va">registry</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"See the available imaging before selecting a cohort"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"8 synthetic sessions · 3 fictional participants"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>, panel.grid <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">coverage_plot</span></span></code></pre></div>
+<div class="figure">
+<img src="getting-started_files/figure-html/coverage-figure-1.png" class="r-plt" alt="Coverage of eight synthetic sessions in three fictional participants. Tiles show CT, MRI or combined acquisitions; numbers show artefact grade. SCI002 has no third session." width="840"><p class="caption">
+Synthetic acquisition coverage: eight sessions from three fictional
+participants. Tile colour identifies modality; the printed number is the
+recorded artefact grade on the registry’s 0–4 scale. Blank positions
+have no recorded acquisition.
+</p>
+</div>
 </div>
 <div class="section level2">
-<h2 id="visualisation">Visualisation<a class="anchor" aria-label="anchor" href="#visualisation"></a>
+<h2 id="make-the-eligibility-rule-explicit">Make the eligibility rule explicit<a class="anchor" aria-label="anchor" href="#make-the-eligibility-rule-explicit"></a>
 </h2>
-<p>Use the built-in theme, palettes and plot types for publication-ready
-figures. The coverage plot shows which modality each patient has at each
-session, with the artefact grade printed on the tile:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_coverage.html">plot_coverage</a></span><span class="op">(</span><span class="va">reg</span><span class="op">)</span></span></code></pre></div>
-<p><img src="getting-started_files/figure-html/viz-coverage-1.png" class="r-plt" alt="Tile plot of imaging sessions per patient, coloured by modality, with artefact grades." width="576"></p>
-<p>Synthetic MSCC values by phase:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
-<span><span class="va">mscc_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  phase <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"acute"</span>, <span class="st">"subacute"</span>, <span class="st">"chronic"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">15</span><span class="op">)</span>,</span>
-<span>                 levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"acute"</span>, <span class="st">"subacute"</span>, <span class="st">"chronic"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  mscc <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">30</span>, <span class="fl">8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">22</span>, <span class="fl">6</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">15</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span>
+<p>For this example, retain sessions containing MRI with artefact grade
+at most 2. A missing grade is excluded rather than silently treated as
+good quality. Record the rule and its denominator with the result.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">eligible</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/filter_evaluable.html">filter_evaluable</a></span><span class="op">(</span></span>
+<span>  <span class="va">registry</span>,</span>
+<span>  max_artifact <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  modalities <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MRT"</span>, <span class="st">"CT+MRT"</span><span class="op">)</span>,</span>
+<span>  missing_artifact <span class="op">=</span> <span class="st">"exclude"</span>,</span>
+<span>  verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/plot_violin_box.html">plot_violin_box</a></span><span class="op">(</span><span class="va">mscc_data</span>, x <span class="op">=</span> <span class="st">"phase"</span>, y <span class="op">=</span> <span class="st">"mscc"</span>, ylab <span class="op">=</span> <span class="st">"MSCC (%)"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="getting-started_files/figure-html/viz-1.png" class="r-plt" alt="Violin and box plots of synthetic MSCC values for three SCI phases." width="576"></p>
+<span><span class="va">exclusions</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/log_exclusion.html">log_exclusion</a></span><span class="op">(</span></span>
+<span>  step <span class="op">=</span> <span class="st">"MRI eligibility"</span>,</span>
+<span>  n_before <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">registry</span><span class="op">)</span>,</span>
+<span>  n_after <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">eligible</span><span class="op">)</span>,</span>
+<span>  reason <span class="op">=</span> <span class="st">"MRI present; artefact grade &lt;= 2; missing grades excluded"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">exclusions</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="15%">
+<col width="8%">
+<col width="7%">
+<col width="10%">
+<col width="56%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">step</th>
+<th align="right">n_before</th>
+<th align="right">n_after</th>
+<th align="right">n_excluded</th>
+<th align="left">reason</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="left">MRI eligibility</td>
+<td align="right">8</td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="left">MRI present; artefact grade &lt;= 2; missing grades
+excluded</td>
+</tr></tbody>
+</table>
+<p>This leaves <strong>7 sessions from 3 participants</strong>. A
+session count is not a count of independent people. Repeated scans
+should retain their participant identifier throughout the analysis.</p>
+</div>
+<div class="section level2">
+<h2 id="compute-measurements-with-their-units">Compute measurements with their units<a class="anchor" aria-label="anchor" href="#compute-measurements-with-their-units"></a>
+</h2>
+<p>Maximum spinal cord compression (MSCC) compares the anteroposterior
+diameter at the injury with the mean diameter above and below it:</p>
+<p><span class="math display">
+\mathrm{MSCC}=100\left(1-\frac{d_i}{(d_a+d_b)/2}\right).
+</span></p>
+<p>Use the same length unit for all three diameters. The result is a
+percentage. The AP/transverse compression ratio and injury/reference
+cross-sectional area (CSA) ratio are unitless. Enter measurements from a
+documented anatomical protocol; scimagR does not infer a measurement
+site from these numbers.</p>
+<p>The following values are deliberately constructed examples, in
+millimetres and square millimetres. They are attached to the seven
+eligible rows only to demonstrate the API.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measurements</span> <span class="op">&lt;-</span> <span class="va">eligible</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>    injury_ap_mm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.5</span>, <span class="fl">5.4</span>, <span class="fl">6.1</span>, <span class="fl">4.0</span>, <span class="fl">5.2</span>, <span class="fl">5.6</span>, <span class="fl">6.4</span><span class="op">)</span>,</span>
+<span>    above_ap_mm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8</span>, <span class="fl">8</span>, <span class="fl">8</span>, <span class="fl">7.6</span>, <span class="fl">7.6</span>, <span class="fl">8.2</span>, <span class="fl">8.2</span><span class="op">)</span>,</span>
+<span>    below_ap_mm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">8.2</span>, <span class="fl">8.2</span>, <span class="fl">8.2</span>, <span class="fl">7.8</span>, <span class="fl">7.8</span>, <span class="fl">8</span>, <span class="fl">8</span><span class="op">)</span>,</span>
+<span>    transverse_mm <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12.4</span>, <span class="fl">12.4</span>, <span class="fl">12.4</span>, <span class="fl">12</span>, <span class="fl">12</span>, <span class="fl">12.6</span>, <span class="fl">12.6</span><span class="op">)</span>,</span>
+<span>    injury_csa_mm2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">45</span>, <span class="fl">52</span>, <span class="fl">60</span>, <span class="fl">40</span>, <span class="fl">52</span>, <span class="fl">54</span>, <span class="fl">64</span><span class="op">)</span>,</span>
+<span>    above_csa_mm2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">72</span>, <span class="fl">72</span>, <span class="fl">72</span>, <span class="fl">70</span>, <span class="fl">70</span>, <span class="fl">76</span>, <span class="fl">76</span><span class="op">)</span>,</span>
+<span>    below_csa_mm2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">74</span>, <span class="fl">74</span>, <span class="fl">74</span>, <span class="fl">72</span>, <span class="fl">72</span>, <span class="fl">74</span>, <span class="fl">74</span><span class="op">)</span>,</span>
+<span>    mscc_pct <span class="op">=</span> <span class="fu"><a href="../reference/compute_mscc.html">compute_mscc</a></span><span class="op">(</span><span class="va">injury_ap_mm</span>, <span class="va">above_ap_mm</span>, <span class="va">below_ap_mm</span><span class="op">)</span>,</span>
+<span>    ap_transverse_ratio <span class="op">=</span> <span class="fu"><a href="../reference/compute_compression_ratio.html">compute_compression_ratio</a></span><span class="op">(</span></span>
+<span>      <span class="va">injury_ap_mm</span>, <span class="va">transverse_mm</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    csa_ratio <span class="op">=</span> <span class="fu"><a href="../reference/compute_csa_ratio.html">compute_csa_ratio</a></span><span class="op">(</span></span>
+<span>      <span class="va">injury_csa_mm2</span>, <span class="va">above_csa_mm2</span>, <span class="va">below_csa_mm2</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">measurements</span>, <span class="va">pat_id</span>, <span class="va">session</span>, <span class="va">days_post_trauma</span>,</span>
+<span>         <span class="va">mscc_pct</span>, <span class="va">ap_transverse_ratio</span>, <span class="va">csa_ratio</span><span class="op">)</span>,</span>
+<span>  digits <span class="op">=</span> <span class="fl">3</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="9%">
+<col width="11%">
+<col width="23%">
+<col width="12%">
+<col width="28%">
+<col width="14%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">pat_id</th>
+<th align="left">session</th>
+<th align="right">days_post_trauma</th>
+<th align="right">mscc_pct</th>
+<th align="right">ap_transverse_ratio</th>
+<th align="right">csa_ratio</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">SCI001</td>
+<td align="left">ses-01</td>
+<td align="right">5</td>
+<td align="right">44.444</td>
+<td align="right">0.363</td>
+<td align="right">0.616</td>
+</tr>
+<tr class="even">
+<td align="left">SCI001</td>
+<td align="left">ses-02</td>
+<td align="right">60</td>
+<td align="right">33.333</td>
+<td align="right">0.435</td>
+<td align="right">0.712</td>
+</tr>
+<tr class="odd">
+<td align="left">SCI001</td>
+<td align="left">ses-03</td>
+<td align="right">187</td>
+<td align="right">24.691</td>
+<td align="right">0.492</td>
+<td align="right">0.822</td>
+</tr>
+<tr class="even">
+<td align="left">SCI002</td>
+<td align="left">ses-01</td>
+<td align="right">5</td>
+<td align="right">48.052</td>
+<td align="right">0.333</td>
+<td align="right">0.563</td>
+</tr>
+<tr class="odd">
+<td align="left">SCI002</td>
+<td align="left">ses-02</td>
+<td align="right">90</td>
+<td align="right">32.468</td>
+<td align="right">0.433</td>
+<td align="right">0.732</td>
+</tr>
+<tr class="even">
+<td align="left">SCI003</td>
+<td align="left">ses-02</td>
+<td align="right">92</td>
+<td align="right">30.864</td>
+<td align="right">0.444</td>
+<td align="right">0.720</td>
+</tr>
+<tr class="odd">
+<td align="left">SCI003</td>
+<td align="left">ses-03</td>
+<td align="right">396</td>
+<td align="right">20.988</td>
+<td align="right">0.508</td>
+<td align="right">0.853</td>
+</tr>
+</tbody>
+</table>
+<p>Missing measurements propagate to missing metrics. A zero reference
+denominator returns <code>NA</code>; negative or nonfinite observed
+dimensions are rejected. A negative MSCC can be mathematically valid
+when the injury diameter exceeds the chosen reference. Investigate it
+rather than clipping it to zero without a stated rule.</p>
+</div>
+<div class="section level2">
+<h2 id="plot-participant-trajectories">Plot participant trajectories<a class="anchor" aria-label="anchor" href="#plot-participant-trajectories"></a>
+</h2>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">trajectory</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_spaghetti.html">plot_spaghetti</a></span><span class="op">(</span></span>
+<span>  <span class="va">measurements</span>,</span>
+<span>  x <span class="op">=</span> <span class="st">"days_post_trauma"</span>, y <span class="op">=</span> <span class="st">"mscc_pct"</span>,</span>
+<span>  group <span class="op">=</span> <span class="st">"pat_id"</span>, colour <span class="op">=</span> <span class="st">"pat_id"</span>, smoother <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  title <span class="op">=</span> <span class="st">"Follow each participant across visits"</span></span>
+<span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#086F76"</span>, <span class="st">"#A56000"</span>, <span class="st">"#7551A1"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">90</span>, <span class="fl">180</span>, <span class="fl">270</span>, <span class="fl">365</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Illustrative measurements, not clinical observations"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Days after injury"</span>, y <span class="op">=</span> <span class="st">"MSCC (%)"</span>, colour <span class="op">=</span> <span class="st">"Participant"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span>
+<span><span class="va">trajectory</span></span></code></pre></div>
+<div class="figure">
+<img src="getting-started_files/figure-html/trajectory-figure-1.png" class="r-plt" alt="Three participant trajectories connecting seven invented MSCC measurements. Each participant's constructed compression percentage decreases over time; the lines are illustrative and carry no clinical inference." width="840"><p class="caption">
+Seven invented MSCC values in three fictional participants, after MRI
+eligibility filtering. The horizontal axis is elapsed days after injury
+and the vertical axis is compression in percent. Lines connect
+observations within a participant; no fitted population trend or
+uncertainty interval is shown.
+</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="explore-the-same-figure-interactively">Explore the same figure interactively<a class="anchor" aria-label="anchor" href="#explore-the-same-figure-interactively"></a>
+</h2>
+<p>The static plot above remains the printable reference. With the
+optional <code>plotly</code> package installed, the same observations
+can be inspected with hover, zoom and legend controls. No data are
+uploaded: the widget runs locally in your browser, using the synthetic
+table already created in this guide.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">plotly</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/plotly/man/ggplotly.html" class="external-link">ggplotly</a></span><span class="op">(</span><span class="va">trajectory</span>, tooltip <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="st">"colour"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">plotly</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/plotly/man/style.html" class="external-link">style</a></span><span class="op">(</span>hovertemplate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Days after injury: %{x:.0f}&lt;br&gt;MSCC: %{y:.1f}%"</span>,</span>
+<span>    <span class="st">"&lt;extra&gt;%{fullData.name}&lt;/extra&gt;"</span></span>
+<span>  <span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">plotly</span><span class="fu">::</span><span class="fu">config</span><span class="op">(</span>displaylogo <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:840px;height:504px;"></div>
+<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"data":[{"x":[5,60,187],"y":[44.444444444444443,33.333333333333329,24.691358024691358],"text":["days_post_trauma:   5<br />mscc_pct: 44.44444<br />pat_id: SCI001","days_post_trauma:  60<br />mscc_pct: 33.33333<br />pat_id: SCI001","days_post_trauma: 187<br />mscc_pct: 24.69136<br />pat_id: SCI001"],"type":"scatter","mode":"lines+markers","line":{"width":1.8897637795275593,"color":"rgba(8,111,118,0.4)","dash":"solid"},"hoveron":"points","name":"SCI001","legendgroup":"SCI001","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(8,111,118,1)","opacity":0.59999999999999998,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(8,111,118,1)"}},"frame":null,"hovertemplate":"Days after injury: %{x:.0f}<br>MSCC: %{y:.1f}%<extra>%{fullData.name}<\/extra>"},{"x":[5,90],"y":[48.051948051948045,32.467532467532457],"text":["days_post_trauma:   5<br />mscc_pct: 48.05195<br />pat_id: SCI002","days_post_trauma:  90<br />mscc_pct: 32.46753<br />pat_id: SCI002"],"type":"scatter","mode":"lines+markers","line":{"width":1.8897637795275593,"color":"rgba(165,96,0,0.4)","dash":"solid"},"hoveron":"points","name":"SCI002","legendgroup":"SCI002","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(165,96,0,1)","opacity":0.59999999999999998,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(165,96,0,1)"}},"frame":null,"hovertemplate":"Days after injury: %{x:.0f}<br>MSCC: %{y:.1f}%<extra>%{fullData.name}<\/extra>"},{"x":[92,396],"y":[30.864197530864203,20.987654320987648],"text":["days_post_trauma:  92<br />mscc_pct: 30.86420<br />pat_id: SCI003","days_post_trauma: 396<br />mscc_pct: 20.98765<br />pat_id: SCI003"],"type":"scatter","mode":"lines+markers","line":{"width":1.8897637795275593,"color":"rgba(117,81,161,0.4)","dash":"solid"},"hoveron":"points","name":"SCI003","legendgroup":"SCI003","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(117,81,161,1)","opacity":0.59999999999999998,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(117,81,161,1)"}},"frame":null,"hovertemplate":"Days after injury: %{x:.0f}<br>MSCC: %{y:.1f}%<extra>%{fullData.name}<\/extra>"}],"layout":{"margin":{"t":40.574512245745133,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"plot_bgcolor":"rgba(255,255,255,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"<b> Follow each participant across visits <\/b>","font":{"color":"rgba(0,0,0,1)","family":"","size":17.268576172685769},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-14.550000000000001,415.55000000000001],"tickmode":"array","ticktext":["0","90","180","270","365"],"tickvals":[1.7763568394002505e-15,90,180,270,365],"categoryorder":"array","categoryarray":["0","90","180","270","365"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Days after injury","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[19.634439634439627,49.405162738496067],"tickmode":"array","ticktext":["20","30","40"],"tickvals":[20,30,40],"categoryorder":"array","categoryarray":["20","30","40"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"MSCC (%)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":"rgba(255,255,255,1)","line":{"color":"rgba(51,51,51,1)","width":0.66417600664176002,"linetype":"solid"},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":1,"y0":0,"y1":1}],"showlegend":true,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"orientation":"h","x":0.5,"y":-0.14999999999999999,"xanchor":"center","yanchor":"top","title":{"text":"Participant","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displaylogo":false},"source":"A","attrs":{"21cf4b013cb4":{"x":{},"y":{},"colour":{},"type":"scatter"},"21cf1f64ab99":{"x":{},"y":{},"colour":{}}},"cur_data":"21cf4b013cb4","visdat":{"21cf4b013cb4":["function (y) ","x"],"21cf1f64ab99":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script><p>Hover over a point to inspect its elapsed day and MSCC value. Click a
+participant in the legend to hide or restore that trace; double-click
+the plot to reset the zoom. Install <code>plotly</code> to render this
+optional chunk locally. The table and static figure convey the same
+observations if JavaScript or the dependency is unavailable. The <a href="deep-dive.html#reconstruct-and-explore-in-three-dimensions">deep
+dive</a> extends interaction to physical-coordinate cord and lesion
+surfaces.</p>
+</div>
+<div class="section level2">
+<h2 id="save-the-table-figure-and-review-record">Save the table, figure and review record<a class="anchor" aria-label="anchor" href="#save-the-table-figure-and-review-record"></a>
+</h2>
+<p>Create a temporary project for this walkthrough. For a real study,
+replace <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile()</a></code> with a new permanent directory such as
+<code>"~/projects/my-sci-study"</code>. The scaffold supplies
+directories and analysis templates compatible with workflowr; it does
+not publish a site.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">project</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="st">"scimagr-walkthrough-"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/sci_create_project.html">sci_create_project</a></span><span class="op">(</span></span>
+<span>  <span class="va">project</span>, title <span class="op">=</span> <span class="st">"Synthetic SCI walkthrough"</span>,</span>
+<span>  author <span class="op">=</span> <span class="st">"Study team"</span>, open <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">results_dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">project</span>, <span class="st">"results"</span>, <span class="st">"walkthrough"</span><span class="op">)</span></span>
+<span><span class="va">saved</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/save_rds.html">save_rds</a></span><span class="op">(</span><span class="va">measurements</span>, <span class="st">"measurements.rds"</span>, <span class="va">results_dir</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../reference/save_table.html">save_table</a></span><span class="op">(</span><span class="va">measurements</span>, <span class="st">"measurements.xlsx"</span>, <span class="va">results_dir</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../reference/save_fig.html">save_fig</a></span><span class="op">(</span><span class="va">trajectory</span>, <span class="st">"mscc-trajectories.png"</span>, <span class="va">results_dir</span>,</span>
+<span>           width <span class="op">=</span> <span class="fl">7</span>, height <span class="op">=</span> <span class="fl">4.2</span>, dpi <span class="op">=</span> <span class="fl">150</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/all.html" class="external-link">all</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.exists</a></span><span class="op">(</span><span class="va">saved</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+<p>A QC log captures an actual review decision with its author and date.
+The entry below is a <strong>fictional training entry</strong>, not
+evidence that an image was reviewed. For real data, assign a quality
+value only after inspection; do not use <code>acceptable</code> as a
+placeholder for pending review.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">qc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_qc_log.html">create_qc_log</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">entry</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
+<span>  pat_id <span class="op">=</span> <span class="st">"SCI001"</span>, session <span class="op">=</span> <span class="st">"ses-01"</span>, rater <span class="op">=</span> <span class="st">"Demo reviewer"</span>,</span>
+<span>  date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2026-01-15"</span><span class="op">)</span>, seg_type <span class="op">=</span> <span class="st">"sc"</span>, quality <span class="op">=</span> <span class="st">"acceptable"</span>,</span>
+<span>  notes <span class="op">=</span> <span class="st">"Fictional training entry; no real image was reviewed."</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">qc_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">results_dir</span>, <span class="st">"segmentation-qc.csv"</span><span class="op">)</span></span>
+<span><span class="va">qc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/update_qc_log.html">update_qc_log</a></span><span class="op">(</span><span class="va">qc</span>, <span class="va">entry</span>, output_csv <span class="op">=</span> <span class="va">qc_path</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">qc</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="6%">
+<col width="7%">
+<col width="12%">
+<col width="9%">
+<col width="7%">
+<col width="9%">
+<col width="47%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">pat_id</th>
+<th align="left">session</th>
+<th align="left">rater</th>
+<th align="left">date</th>
+<th align="left">seg_type</th>
+<th align="left">quality</th>
+<th align="left">notes</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="left">SCI001</td>
+<td align="left">ses-01</td>
+<td align="left">Demo reviewer</td>
+<td align="left">2026-01-15</td>
+<td align="left">sc</td>
+<td align="left">acceptable</td>
+<td align="left">Fictional training entry; no real image was
+reviewed.</td>
+</tr></tbody>
+</table>
+<p>When resuming a review session, load the current file with
+<code>create_qc_log(qc_path)</code> before appending. A stale in-memory
+log cannot overwrite newer entries that another reviewer has saved.</p>
+</div>
+<div class="section level2">
+<h2 id="move-from-tables-to-images">Move from tables to images<a class="anchor" aria-label="anchor" href="#move-from-tables-to-images"></a>
+</h2>
+<p><code><a href="../reference/sci_run_pipeline.html">sci_run_pipeline()</a></code> lists the project workflow; it is a
+planner and does not execute imaging tools or certify completed
+work.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sci_run_pipeline.html">sci_run_pipeline</a></span><span class="op">(</span><span class="va">project</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">plan</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="5%">
+<col width="31%">
+<col width="8%">
+<col width="56%">
+</colgroup>
+<thead><tr class="header">
+<th align="right">step</th>
+<th align="left">name</th>
+<th align="left">status</th>
+<th align="left">message</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">1</td>
+<td align="left">DICOM metadata extraction</td>
+<td align="left">pending</td>
+<td align="left">run extract_dicom_metadata()</td>
+</tr>
+<tr class="even">
+<td align="right">2</td>
+<td align="left">Anonymisation</td>
+<td align="left">skipped</td>
+<td align="left">anonymize = FALSE</td>
+</tr>
+<tr class="odd">
+<td align="right">3</td>
+<td align="left">DICOM to NIfTI conversion</td>
+<td align="left">pending</td>
+<td align="left">run convert_batch()</td>
+</tr>
+<tr class="even">
+<td align="right">4</td>
+<td align="left">Spinal cord segmentation</td>
+<td align="left">pending</td>
+<td align="left">run sct_segment_sc()</td>
+</tr>
+<tr class="odd">
+<td align="right">5</td>
+<td align="left">Lesion segmentation (SCIsegV2)</td>
+<td align="left">pending</td>
+<td align="left">run sct_segment_lesion()</td>
+</tr>
+<tr class="even">
+<td align="right">6</td>
+<td align="left">Vertebral labelling</td>
+<td align="left">pending</td>
+<td align="left">run sct_label_vertebrae()</td>
+</tr>
+<tr class="odd">
+<td align="right">7</td>
+<td align="left">Parameter extraction</td>
+<td align="left">pending</td>
+<td align="left">run sct_analyze_lesion() and
+sct_process_segmentation()</td>
+</tr>
+<tr class="even">
+<td align="right">8</td>
+<td align="left">Merge &amp; export</td>
+<td align="left">pending</td>
+<td align="left">run save_table() and save_rds()</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="deep-dive.html">deep dive</a> shows an explicit image
+manifest, Spinal Cord Toolbox processing, receipt-based recovery and the
+interpretation of real validation results. The <a href="sct-interface.html">SCT interface</a> describes the individual
+wrappers. Those imaging examples need external tools and user-supplied
+scans; the registry, metrics, QC and figures above do not.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

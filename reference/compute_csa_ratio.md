@@ -2,7 +2,8 @@
 
 Calculates the ratio of CSA at the injury level to the reference CSA
 (average of adjacent levels). Vectorised over all arguments; an argument
-of length 1 is recycled, other length mismatches are an error.
+of length 1 is recycled, other length mismatches are an error. Observed
+measurements must be finite and nonnegative; invalid values error.
 
 ## Usage
 

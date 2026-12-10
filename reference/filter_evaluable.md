@@ -10,7 +10,8 @@ filter_evaluable(
   df,
   max_artifact = 2,
   modalities = c("MRT", "CT+MRT"),
-  verbose = TRUE
+  verbose = TRUE,
+  missing_artifact = c("exclude", "include", "error")
 )
 ```
 
@@ -31,6 +32,11 @@ filter_evaluable(
 - verbose:
 
   Logical. Print exclusion summary. Default `TRUE`.
+
+- missing_artifact:
+
+  How to handle unknown artefact grades: `"exclude"` (default),
+  `"include"`, or `"error"`. Invalid grades are always rejected.
 
 ## Value
 

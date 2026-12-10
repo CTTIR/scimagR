@@ -86,6 +86,10 @@ or ‘dcm2niix’).
   : Spaghetti Plot
 - [`plot_forest()`](https://cttir.github.io/scimagR/reference/plot_forest.md)
   : Forest Plot
+- [`sci_reconstruct_surface()`](https://cttir.github.io/scimagR/reference/sci_reconstruct_surface.md)
+  : Reconstruct a segmentation surface in physical coordinates
+- [`plot_spinal_3d()`](https://cttir.github.io/scimagR/reference/plot_spinal_3d.md)
+  : Explore spinal cord and lesion surfaces in three dimensions
 - [`scale_colour_phase()`](https://cttir.github.io/scimagR/reference/scale_phase.md)
   [`scale_fill_phase()`](https://cttir.github.io/scimagR/reference/scale_phase.md)
   : Colour and Fill Scales for SCI Phases
@@ -108,6 +112,8 @@ or ‘dcm2niix’).
   : Create a New SCI MRI/CT Analysis Project
 - [`sci_run_pipeline()`](https://cttir.github.io/scimagR/reference/sci_run_pipeline.md)
   : Plan the SCI Analysis Pipeline
+- [`sci_process_images()`](https://cttir.github.io/scimagR/reference/sci_process_images.md)
+  : Execute and Resume a Manifest of Spinal Cord Images
 - [`sci_pipeline_status()`](https://cttir.github.io/scimagR/reference/sci_pipeline_status.md)
   : Get Pipeline Status
 - [`save_fig()`](https://cttir.github.io/scimagR/reference/save_fig.md)

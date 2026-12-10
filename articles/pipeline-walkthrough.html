@@ -17,7 +17,8 @@
 <link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Pipeline Walkthrough">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Pipeline Walkthrough">
 <meta name="theme-color" content="#1565c0">
 <script defer data-domain="cttir.github.io/scimagr" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script>
 <!-- Package browser icons -->
@@ -37,7 +38,7 @@
     <!-- Standard logo aliases contain the named v5 light and dark hexes. -->
     <a class="navbar-brand me-2" href="../index.html"><img src="../logo.svg" alt="" class="themakr-navbar-logo" data-cttir-dark-src="../reference/figures/logo-dark.svg">scimagR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,7 +55,13 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started with scimagR</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Learn</h6></li>
+    <li><a class="dropdown-item" href="../articles/getting-started.html">Getting started: from registry to a reproducible figure</a></li>
+    <li><a class="dropdown-item" href="../articles/deep-dive.html">Deep dive: image workflows, recovery and scientific interpretation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Workflows</h6></li>
+    <li><a class="dropdown-item" href="../articles/executable-workflow.html">Execute and resume an MRI workflow</a></li>
     <li><a class="dropdown-item" href="../articles/pipeline-walkthrough.html">Pipeline Walkthrough</a></li>
     <li><a class="dropdown-item" href="../articles/sct-interface.html">SCT Interface</a></li>
   </ul>
@@ -110,7 +117,7 @@
 </div>
 <!-- cttir-vignette-logo: end -->
 <!-- badges: start -->
-<p><a href="https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://cttir.github.io/scimagR/"><img src="https://github.com/CTTIR/scimagR/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a> <a href="https://CRAN.R-project.org/package=scimagR" class="external-link"><img src="https://www.r-pkg.org/badges/version/scimagR" alt="CRAN status"></a> <a href="https://app.codecov.io/gh/CTTIR/scimagR?branch=main" class="external-link"><img src="https://codecov.io/gh/CTTIR/scimagR/branch/main/graph/badge.svg" alt="Codecov test coverage"></a> <a href="https://cran.r-project.org/package=scimagR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/scimagR" alt="CRAN downloads"></a> <a href="https://cran.r-project.org/package=scimagR" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/scimagR" alt="CRAN downloads total"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="Licence: MIT"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a> <!-- badges: end --></p>
+<p><a href="https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://cttir.github.io/scimagR/"><img src="https://github.com/CTTIR/scimagR/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a> <a href="https://app.codecov.io/gh/CTTIR/scimagR?branch=main" class="external-link"><img src="https://codecov.io/gh/CTTIR/scimagR/branch/main/graph/badge.svg" alt="Codecov test coverage"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="Licence: MIT"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a> <!-- badges: end --></p>
 <div class="section level2">
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
@@ -119,6 +126,9 @@ its own function (Spinal Cord Toolbox, ‘dcm2niix’ and ‘pydicom’
 wrappers). <code><a href="../reference/sci_run_pipeline.html">sci_run_pipeline()</a></code> checks the project and
 returns this plan, naming the function to run for every requested
 step.</p>
+<p>For explicit image execution and validated resume, see
+<code><a href="../articles/executable-workflow.html">vignette("executable-workflow", package = "scimagR")</a></code> and
+<code><a href="../reference/sci_process_images.html">sci_process_images()</a></code>.</p>
 <p><code><a href="../reference/sci_run_pipeline.html">sci_run_pipeline()</a></code> is a planner, not a runner:</p>
 <ul>
 <li>it does <strong>not</strong> call any external tool and does not
@@ -227,17 +237,7 @@ synthetic example registry; nothing here needs the external tools.</p>
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/scimagR" class="external-link">scimagR</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">proj</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"walkthrough-study"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/sci_create_project.html">sci_create_project</a></span><span class="op">(</span><span class="va">proj</span>, open <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">Creating SCI project: SCI Imaging Analysis</span> <span style="color: #00BBBB;">──────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Directory structure created.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Templates created.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Project created at <span style="color: #0000BB;">/tmp/RtmpsthK0F/walkthrough-study</span></span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Next steps:</span></span>
-<span><span class="co">#&gt;   1. Place DICOM files in <span style="color: #0000BB;">data/raw/dicom/</span></span></span>
-<span><span class="co">#&gt;   2. Fill in <span style="color: #0000BB;">data/metadata/imaging_registry.csv</span></span></span>
-<span><span class="co">#&gt;   3. Fill in <span style="color: #0000BB;">data/metadata/clinical_data.csv</span></span></span>
-<span><span class="co">#&gt;   4. Plan the processing steps with `sci_run_pipeline()`</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages</a></span><span class="op">(</span><span class="fu"><a href="../reference/sci_create_project.html">sci_create_project</a></span><span class="op">(</span><span class="va">proj</span>, open <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">status</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sci_run_pipeline.html">sci_run_pipeline</a></span><span class="op">(</span></span>
 <span>  project_dir <span class="op">=</span> <span class="va">proj</span>,</span>
@@ -249,32 +249,62 @@ synthetic example registry; nothing here needs the external tools.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Run `extract_dicom_metadata()` for this step.</span></span>
 <span><span class="co">#&gt; Step 2 (Anonymisation): skipped (anonymize = FALSE)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Step 3: DICOM to NIfTI conversion</span> ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Run `convert_batch()` for this step.</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Step 4: Spinal cord segmentation</span> ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Run `sct_segment_sc()` for this step.</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Step 5: Lesion segmentation (SCIsegV2)</span> ──</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Run `sct_segment_lesion()` for this step.</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> QC PAUSE: review the lesion segmentations before steps 6-8.</span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Check the QC reports (`qc_dir` or `sct_generate_qc()`).</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Step 6: Vertebral labelling</span> ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Run `sct_label_vertebrae()` for this step.</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Step 7: Parameter extraction</span> ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Run `sct_analyze_lesion() and sct_process_segmentation()` for this step.</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Step 8: Merge &amp; export</span> ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Run `save_table() and save_rds()` for this step.</span></span>
 <span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── <span style="font-weight: bold;">Pipeline Summary</span> ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; 7 pending, 1 skipped</span></span>
 <span><span class="va">status</span></span>
@@ -366,11 +396,13 @@ the steps write. Here two sessions are mocked with empty files:</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 8</span></span></span>
 <span><span class="co">#&gt;   pat_id session converted sc_seg lesion_seg vert_labels qc_done</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> SCI001 ses-01  TRUE      TRUE   TRUE       TRUE        FALSE  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> SCI001 ses-02  TRUE      FALSE  FALSE      FALSE       FALSE  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> SCI001 ses-01  FALSE     FALSE  FALSE      FALSE       FALSE  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> SCI001 ses-02  FALSE     FALSE  FALSE      FALSE       FALSE  </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: params_extracted &lt;lgl&gt;</span></span></span></code></pre></div>
-<p>This returns a tibble showing which outputs exist for each patient
-and session.</p>
+<p>This returns an artifact inventory for each patient and session. The
+empty files deliberately fail validation: a filename alone is not a
+valid image, measurement table or completed analysis. Use workflow
+receipts to establish provenance and verified reuse.</p>
 </div>
 <div class="section level2">
 <h2 id="artefact-grading-strategy">Artefact Grading Strategy<a class="anchor" aria-label="anchor" href="#artefact-grading-strategy"></a>
@@ -392,9 +424,10 @@ unreliable</li>
 <li>
 <strong>4 (non-evaluable)</strong>: Cannot be analysed</li>
 </ul>
-<p>Use <code><a href="../reference/filter_evaluable.html">filter_evaluable()</a></code> to exclude sessions with grade
-&gt; 2, and <code><a href="../reference/log_exclusion.html">log_exclusion()</a></code> to record each step for a flow
-diagram:</p>
+<p>This example uses <code><a href="../reference/filter_evaluable.html">filter_evaluable()</a></code> with the stricter
+grade &lt;= 1 criterion, also excluding CT-only sessions and unknown
+grades. Use <code><a href="../reference/log_exclusion.html">log_exclusion()</a></code> to record the decision and its
+denominator:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">registry</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/validate_registry.html">validate_registry</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"example_registry.csv"</span>, package <span class="op">=</span> <span class="st">"scimagR"</span><span class="op">)</span></span>
@@ -403,11 +436,11 @@ diagram:</p>
 <span><span class="va">evaluable</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/filter_evaluable.html">filter_evaluable</a></span><span class="op">(</span><span class="va">registry</span>, max_artifact <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Filtered: 8 -&gt; 6 (2 excluded)</span></span>
 <span><span class="fu"><a href="../reference/log_exclusion.html">log_exclusion</a></span><span class="op">(</span><span class="st">"Artefact grade &lt;= 1, MRI"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">registry</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">evaluable</span><span class="op">)</span>,</span>
-<span>              <span class="st">"artifact_grade &gt; 1 or CT only"</span><span class="op">)</span></span>
+<span>              <span class="st">"artifact_grade &gt; 1, unknown grade, or CT only"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
 <span><span class="co">#&gt;   step                     n_before n_after n_excluded reason                   </span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Artefact grade &lt;= 1, MRI        8       6          2 artifact_grade &gt; 1 or CT…</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Artefact grade &lt;= 1, MRI        8       6          2 artifact_grade &gt; 1, unkn…</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="coverage-matrix">Coverage Matrix<a class="anchor" aria-label="anchor" href="#coverage-matrix"></a>
@@ -424,9 +457,10 @@ at each time point, with artefact grades overlaid.</p>
 </h2>
 <p>Because <code><a href="../reference/sci_run_pipeline.html">sci_run_pipeline()</a></code> does not track progress, use
 <code><a href="../reference/sci_pipeline_status.html">sci_pipeline_status()</a></code> after an interruption to see where to
-continue, and re-run the step functions: the SCT wrappers skip work
-whose output file already exists (unless
-<code>overwrite = TRUE</code>).</p>
+continue, and re-run the step functions. The SCT wrappers validate
+existing outputs before reusing them (unless
+<code>overwrite = TRUE</code>). For content- and provenance-based
+resumption, use <code><a href="../reference/sci_process_images.html">sci_process_images()</a></code> and the <a href="executable-workflow.html">executable workflow guide</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

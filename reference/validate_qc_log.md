@@ -1,6 +1,9 @@
 # Validate a QC Log
 
-Checks required columns and valid quality values.
+Checks required columns and valid quality values. IDs are preserved as
+text. Invalid or missing quality/identifiers and unrecognised
+segmentation types cause an error. Supported types are `sc`, `lesion`,
+`vertebral`, `vertebrae` and `labels`.
 
 ## Usage
 

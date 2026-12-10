@@ -4,14 +4,8 @@
 
 [![R-CMD-check](https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/CTTIR/scimagR/actions/workflows/pkgdown.yaml/badge.svg)](https://cttir.github.io/scimagR/)
-[![CRAN
-status](https://www.r-pkg.org/badges/version/scimagR)](https://CRAN.R-project.org/package=scimagR)
 [![Codecov test
 coverage](https://codecov.io/gh/CTTIR/scimagR/branch/main/graph/badge.svg)](https://app.codecov.io/gh/CTTIR/scimagR?branch=main)
-[![CRAN
-downloads](https://cranlogs.r-pkg.org/badges/scimagR)](https://cran.r-project.org/package=scimagR)
-[![CRAN downloads
-total](https://cranlogs.r-pkg.org/badges/grand-total/scimagR)](https://cran.r-project.org/package=scimagR)
 [![Licence:
 MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Lifecycle:
@@ -24,6 +18,11 @@ own function (Spinal Cord Toolbox, ‘dcm2niix’ and ‘pydicom’ wrappers).
 [`sci_run_pipeline()`](https://cttir.github.io/scimagR/reference/sci_run_pipeline.md)
 checks the project and returns this plan, naming the function to run for
 every requested step.
+
+For explicit image execution and validated resume, see
+[`vignette("executable-workflow", package = "scimagR")`](https://cttir.github.io/scimagR/articles/executable-workflow.md)
+and
+[`sci_process_images()`](https://cttir.github.io/scimagR/reference/sci_process_images.md).
 
 [`sci_run_pipeline()`](https://cttir.github.io/scimagR/reference/sci_run_pipeline.md)
 is a planner, not a runner:
@@ -58,17 +57,7 @@ example registry; nothing here needs the external tools.
 library(scimagR)
 
 proj <- file.path(tempdir(), "walkthrough-study")
-sci_create_project(proj, open = FALSE)
-#> 
-#> ── Creating SCI project: SCI Imaging Analysis ──────────────────────────────────
-#> ✔ Directory structure created.
-#> ✔ Templates created.
-#> ✔ Project created at /tmp/RtmpsthK0F/walkthrough-study
-#> ℹ Next steps:
-#>   1. Place DICOM files in data/raw/dicom/
-#>   2. Fill in data/metadata/imaging_registry.csv
-#>   3. Fill in data/metadata/clinical_data.csv
-#>   4. Plan the processing steps with `sci_run_pipeline()`
+suppressMessages(sci_create_project(proj, open = FALSE))
 
 status <- sci_run_pipeline(
   project_dir = proj,
@@ -80,32 +69,62 @@ status <- sci_run_pipeline(
 #> 
 #> ℹ Run `extract_dicom_metadata()` for this step.
 #> Step 2 (Anonymisation): skipped (anonymize = FALSE)
+#> 
+#> 
 #> ── Step 3: DICOM to NIfTI conversion ──
+#> 
+#> 
 #> 
 #> ℹ Run `convert_batch()` for this step.
 #> 
+#> 
+#> 
 #> ── Step 4: Spinal cord segmentation ──
+#> 
+#> 
 #> 
 #> ℹ Run `sct_segment_sc()` for this step.
 #> 
+#> 
+#> 
 #> ── Step 5: Lesion segmentation (SCIsegV2) ──
 #> 
+#> 
+#> 
 #> ℹ Run `sct_segment_lesion()` for this step.
+#> 
 #> ! QC PAUSE: review the lesion segmentations before steps 6-8.
+#> 
 #> Check the QC reports (`qc_dir` or `sct_generate_qc()`).
+#> 
+#> 
 #> ── Step 6: Vertebral labelling ──
+#> 
+#> 
 #> 
 #> ℹ Run `sct_label_vertebrae()` for this step.
 #> 
+#> 
+#> 
 #> ── Step 7: Parameter extraction ──
+#> 
+#> 
 #> 
 #> ℹ Run `sct_analyze_lesion() and sct_process_segmentation()` for this step.
 #> 
+#> 
+#> 
 #> ── Step 8: Merge & export ──
+#> 
+#> 
 #> 
 #> ℹ Run `save_table() and save_rds()` for this step.
 #> 
+#> 
+#> 
 #> ── Pipeline Summary ──
+#> 
+#> 
 #> 
 #> 7 pending, 1 skipped
 status
@@ -204,13 +223,15 @@ sci_pipeline_status(proj)
 #> # A tibble: 2 × 8
 #>   pat_id session converted sc_seg lesion_seg vert_labels qc_done
 #>   <chr>  <chr>   <lgl>     <lgl>  <lgl>      <lgl>       <lgl>  
-#> 1 SCI001 ses-01  TRUE      TRUE   TRUE       TRUE        FALSE  
-#> 2 SCI001 ses-02  TRUE      FALSE  FALSE      FALSE       FALSE  
+#> 1 SCI001 ses-01  FALSE     FALSE  FALSE      FALSE       FALSE  
+#> 2 SCI001 ses-02  FALSE     FALSE  FALSE      FALSE       FALSE  
 #> # ℹ 1 more variable: params_extracted <lgl>
 ```
 
-This returns a tibble showing which outputs exist for each patient and
-session.
+This returns an artifact inventory for each patient and session. The
+empty files deliberately fail validation: a filename alone is not a
+valid image, measurement table or completed analysis. Use workflow
+receipts to establish provenance and verified reuse.
 
 ## Artefact Grading Strategy
 
@@ -222,11 +243,12 @@ After visual QC, assign artefact grades (0-4) in the imaging registry:
 - **3 (severe)**: Major artefacts, measurements unreliable
 - **4 (non-evaluable)**: Cannot be analysed
 
-Use
+This example uses
 [`filter_evaluable()`](https://cttir.github.io/scimagR/reference/filter_evaluable.md)
-to exclude sessions with grade \> 2, and
+with the stricter grade \<= 1 criterion, also excluding CT-only sessions
+and unknown grades. Use
 [`log_exclusion()`](https://cttir.github.io/scimagR/reference/log_exclusion.md)
-to record each step for a flow diagram:
+to record the decision and its denominator:
 
 ``` r
 
@@ -237,11 +259,11 @@ registry <- validate_registry(
 evaluable <- filter_evaluable(registry, max_artifact = 1)
 #> Filtered: 8 -> 6 (2 excluded)
 log_exclusion("Artefact grade <= 1, MRI", nrow(registry), nrow(evaluable),
-              "artifact_grade > 1 or CT only")
+              "artifact_grade > 1, unknown grade, or CT only")
 #> # A tibble: 1 × 5
 #>   step                     n_before n_after n_excluded reason                   
 #>   <chr>                       <int>   <int>      <int> <chr>                    
-#> 1 Artefact grade <= 1, MRI        8       6          2 artifact_grade > 1 or CT…
+#> 1 Artefact grade <= 1, MRI        8       6          2 artifact_grade > 1, unkn…
 ```
 
 ## Coverage Matrix
@@ -266,5 +288,9 @@ Because
 does not track progress, use
 [`sci_pipeline_status()`](https://cttir.github.io/scimagR/reference/sci_pipeline_status.md)
 after an interruption to see where to continue, and re-run the step
-functions: the SCT wrappers skip work whose output file already exists
-(unless `overwrite = TRUE`).
+functions. The SCT wrappers validate existing outputs before reusing
+them (unless `overwrite = TRUE`). For content- and provenance-based
+resumption, use
+[`sci_process_images()`](https://cttir.github.io/scimagR/reference/sci_process_images.md)
+and the [executable workflow
+guide](https://cttir.github.io/scimagR/articles/executable-workflow.md).

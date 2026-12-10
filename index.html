@@ -17,9 +17,10 @@
 <link href="deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Spinal Cord Injury Imaging Pipeline for MRI and CT Analysis">
-<meta name="description" content="An end-to-end pipeline for longitudinal magnetic resonance imaging (MRI) and computed tomography (CT) analysis in spinal cord injury (SCI) research. Provides R wrappers for the Spinal Cord Toolbox (SCT; De Leener et al. (2017) &lt;doi:10.1016/j.neuroimage.2016.10.009&gt;), including SCIsegV2 lesion segmentation, DICOM anonymisation and NIfTI conversion helpers built on pydicom and dcm2niix, SCI-specific clinical metrics (maximum spinal cord compression, compression ratio, tissue bridge quantification), implant artefact grading, quality-control logs and a planner that lists the processing steps with the function performing each. Integrates with workflowr for reproducible, publication-ready neuroimaging analyses. All external tools are optional; the metrics, registry, quality-control and plotting functions work without them.">
-<meta property="og:description" content="An end-to-end pipeline for longitudinal magnetic resonance imaging (MRI) and computed tomography (CT) analysis in spinal cord injury (SCI) research. Provides R wrappers for the Spinal Cord Toolbox (SCT; De Leener et al. (2017) &lt;doi:10.1016/j.neuroimage.2016.10.009&gt;), including SCIsegV2 lesion segmentation, DICOM anonymisation and NIfTI conversion helpers built on pydicom and dcm2niix, SCI-specific clinical metrics (maximum spinal cord compression, compression ratio, tissue bridge quantification), implant artefact grading, quality-control logs and a planner that lists the processing steps with the function performing each. Integrates with workflowr for reproducible, publication-ready neuroimaging analyses. All external tools are optional; the metrics, registry, quality-control and plotting functions work without them.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
+<meta property="og:title" content="Spinal Cord Injury Imaging Pipeline for MRI and CT Analysis">
+<meta name="description" content="An end-to-end pipeline for longitudinal magnetic resonance imaging (MRI) and computed tomography (CT) analysis in spinal cord injury (SCI) research. Provides R wrappers for the Spinal Cord Toolbox (SCT; De Leener et al. (2017) &lt;doi:10.1016/j.neuroimage.2016.10.009&gt;), including SCIsegV2 lesion segmentation, DICOM anonymisation and NIfTI conversion helpers built on pydicom and dcm2niix, SCI-specific clinical metrics (maximum spinal cord compression, compression ratio, tissue bridge quantification), implant artefact grading, quality-control logs, a processing planner and an executable MRI workflow with validated, content-based checkpoints. Integrates with workflowr for reproducible, publication-ready neuroimaging analyses. All external tools are optional; the metrics, registry, quality-control and plotting functions work without them.">
+<meta property="og:description" content="An end-to-end pipeline for longitudinal magnetic resonance imaging (MRI) and computed tomography (CT) analysis in spinal cord injury (SCI) research. Provides R wrappers for the Spinal Cord Toolbox (SCT; De Leener et al. (2017) &lt;doi:10.1016/j.neuroimage.2016.10.009&gt;), including SCIsegV2 lesion segmentation, DICOM anonymisation and NIfTI conversion helpers built on pydicom and dcm2niix, SCI-specific clinical metrics (maximum spinal cord compression, compression ratio, tissue bridge quantification), implant artefact grading, quality-control logs, a processing planner and an executable MRI workflow with validated, content-based checkpoints. Integrates with workflowr for reproducible, publication-ready neuroimaging analyses. All external tools are optional; the metrics, registry, quality-control and plotting functions work without them.">
 <meta property="og:image" content="https://cttir.github.io/scimagR/logo.svg">
 <meta name="theme-color" content="#1565c0">
 <script defer data-domain="cttir.github.io/scimagr" src="https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js"></script>
@@ -40,7 +41,7 @@
     <!-- Standard logo aliases contain the named v5 light and dark hexes. -->
     <a class="navbar-brand me-2" href="index.html"><img src="logo.svg" alt="" class="themakr-navbar-logo" data-cttir-dark-src="reference/figures/logo-dark.svg">scimagR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,7 +58,13 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/getting-started.html">Getting Started with scimagR</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Learn</h6></li>
+    <li><a class="dropdown-item" href="articles/getting-started.html">Getting started: from registry to a reproducible figure</a></li>
+    <li><a class="dropdown-item" href="articles/deep-dive.html">Deep dive: image workflows, recovery and scientific interpretation</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Workflows</h6></li>
+    <li><a class="dropdown-item" href="articles/executable-workflow.html">Execute and resume an MRI workflow</a></li>
     <li><a class="dropdown-item" href="articles/pipeline-walkthrough.html">Pipeline Walkthrough</a></li>
     <li><a class="dropdown-item" href="articles/sct-interface.html">SCT Interface</a></li>
   </ul>
@@ -87,161 +94,244 @@
 <!-- badges: start -->
 
 <p>Zenodo DOI reserved for the release: <code>10.5281/zenodo.21889958</code> (not yet published).</p>
-<p>The building blocks of a longitudinal MRI and CT analysis in spinal cord injury (SCI) research: R wrappers for the Spinal Cord Toolbox (SCT) and DICOM tools, SCI-specific clinical metrics, an imaging registry, quality-control logs, plots, and a planner that lists the processing steps.</p>
-<div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
-</h2>
-<p>Install from GitHub:</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"cttir/scimagR"</span><span class="op">)</span></span></code></pre></div>
+<p>scimagR connects <strong>imaging registries, quantitative measurements and reviewable SCT workflows</strong> for spinal cord injury research. Start with a complete R example, then use the same tools to process MRI, inspect segmentations and retain the provenance behind every result. DICOM metadata, conversion and targeted header pseudonymisation helpers support image preparation.</p>
+<div class="float">
+<img src="articles/figures/showcase/postoperative-mri.png" alt="Three openly licensed postoperative T2 MRI examples, showing sagittal and axial views with spinal-cord and predicted lesion contours. The predictions have no independent manual lesion reference."><div class="figcaption">Three openly licensed postoperative T2 MRI examples, showing sagittal and axial views with spinal-cord and predicted lesion contours. The predictions have no independent manual lesion reference.</div>
 </div>
-<div class="section level2">
-<h2 id="prerequisites">Prerequisites<a class="anchor" aria-label="anchor" href="#prerequisites"></a>
-</h2>
-<p>The wrappers for image processing need the following external tools. They are optional: the metrics, registry, quality-control and plotting functions work without them.</p>
+<p><em>Real images, explicit limits.</em> These three postoperative scans were processed with SCIsegV2 through scimagR. Overlays show model predictions, not clinically approved annotations. Images: Sharafi and Koch, <a href="https://doi.org/10.17632/sjpx7md7cf.1" class="external-link">Instrumented Spinal Cord MRI, v1</a>, <a href="https://creativecommons.org/licenses/by/4.0/" class="external-link">CC BY 4.0</a>; modified into annotated slices. <a href="https://github.com/CTTIR/scimagR/blob/main/tools/visualization/README.md" class="external-link">Figure sources and reproduction</a>.</p>
 <table class="table">
 <colgroup>
-<col width="25%">
-<col width="37%">
-<col width="37%">
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Start here</th>
+<th>Go deeper</th>
+</tr></thead>
+<tbody><tr>
+<td>
+<a href="https://cttir.github.io/scimagR/articles/getting-started.html"><strong>Getting started</strong></a>: import the bundled synthetic registry, check quality and make your first figures. No SCT installation needed.</td>
+<td>
+<a href="https://cttir.github.io/scimagR/articles/deep-dive.html"><strong>Deep dive</strong></a>: real MRI results, explicit image execution, reproducible checkpoints and anatomical failure analysis.</td>
+</tr></tbody>
+</table>
+<div class="section level2">
+<h2 id="install-and-make-your-first-plot">Install and make your first plot<a class="anchor" aria-label="anchor" href="#install-and-make-your-first-plot"></a>
+</h2>
+<p>R 4.1 or later is required. Install the development package from GitHub:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"CTTIR/scimagR"</span><span class="op">)</span></span></code></pre></div>
+<p>This example runs entirely in R using the bundled <strong>synthetic</strong> registry:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/scimagR" class="external-link">scimagR</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">registry</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/validate_registry.html">validate_registry</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="st">"example_registry.csv"</span>, package <span class="op">=</span> <span class="st">"scimagR"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/plot_coverage.html">plot_coverage</a></span><span class="op">(</span><span class="va">registry</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Keep MRI sessions meeting the stated artefact criterion.</span></span>
+<span><span class="va">evaluable</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/filter_evaluable.html">filter_evaluable</a></span><span class="op">(</span><span class="va">registry</span>, max_artifact <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/integrity_summary.html">integrity_summary</a></span><span class="op">(</span><span class="va">registry</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># An illustrative diameter measurement; this is not a patient result.</span></span>
+<span><span class="fu"><a href="reference/compute_mscc.html">compute_mscc</a></span><span class="op">(</span>di <span class="op">=</span> <span class="fl">5.2</span>, da <span class="op">=</span> <span class="fl">8.1</span>, db <span class="op">=</span> <span class="fl">8.5</span><span class="op">)</span></span></code></pre></div>
+<p>The getting-started vignette develops this into a full example with coverage, longitudinal plots, quality decisions and export:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"getting-started"</span>, package <span class="op">=</span> <span class="st">"scimagR"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"deep-dive"</span>, package <span class="op">=</span> <span class="st">"scimagR"</span><span class="op">)</span></span></code></pre></div>
+<p>To install the local HTML vignettes as well, use <code>remotes::install_github("CTTIR/scimagR", build_vignettes = TRUE)</code>. The linked website has the rendered guides without a local vignette build.</p>
+</div>
+<div class="section level2">
+<h2 id="execute-and-resume-an-mri-analysis">Execute and resume an MRI analysis<a class="anchor" aria-label="anchor" href="#execute-and-resume-an-mri-analysis"></a>
+</h2>
+<p>Image processing uses separately installed external tools. The registry, metrics, QC and plotting functions work without them.</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
 </colgroup>
 <thead><tr>
 <th>Tool</th>
-<th>Version</th>
-<th>Purpose</th>
+<th>Interface</th>
+<th>Used for</th>
 </tr></thead>
 <tbody>
 <tr>
 <td><a href="https://spinalcordtoolbox.com" class="external-link">Spinal Cord Toolbox</a></td>
-<td>&gt;= 6.4 (6.x and 7.x)</td>
-<td>Segmentation, labelling, parameter extraction</td>
+<td>SCT 6.4 or later; real-data campaign verified with 7.4</td>
+<td>Cord/lesion segmentation, vertebral labelling, morphometry and QC</td>
 </tr>
 <tr>
 <td><a href="https://github.com/rordenlab/dcm2niix" class="external-link">dcm2niix</a></td>
-<td>any</td>
+<td>Executable on <code>PATH</code>
+</td>
 <td>DICOM to NIfTI conversion</td>
 </tr>
 <tr>
-<td>Python 3 + pydicom</td>
-<td>any</td>
-<td>DICOM metadata extraction &amp; anonymisation</td>
+<td><a href="https://pydicom.github.io" class="external-link">pydicom</a></td>
+<td>Python selected by <code>PYTHON_BIN</code>
+</td>
+<td>Metadata and the documented targeted identifier policy</td>
 </tr>
 </tbody>
 </table>
-<p>Verify installation:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/scimagR" class="external-link">scimagR</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/check_sct.html">check_sct</a></span><span class="op">(</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/check_sct.html">check_sct</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/check_dcm2niix.html">check_dcm2niix</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/check_pydicom.html">check_pydicom</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="quick-start">Quick Start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
-</h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/scimagR" class="external-link">scimagR</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 1. Create a new project</span></span>
-<span><span class="fu"><a href="reference/sci_create_project.html">sci_create_project</a></span><span class="op">(</span></span>
-<span>  <span class="st">"~/projects/my-sci-study"</span>,</span>
-<span>  title <span class="op">=</span> <span class="st">"Cervical SCI Longitudinal MRI"</span>,</span>
-<span>  author <span class="op">=</span> <span class="st">"Your Name"</span></span>
+<p>Select the intended anatomical image explicitly. Run this next example only after replacing the path with your T2-weighted NIfTI and installing SCT:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">images</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  pat_id <span class="op">=</span> <span class="st">"sub-001"</span>, session <span class="op">=</span> <span class="st">"ses-01"</span>,</span>
+<span>  input <span class="op">=</span> <span class="st">"raw/sub-001_T2w.nii.gz"</span>, contrast <span class="op">=</span> <span class="st">"t2"</span></span>
 <span><span class="op">)</span></span>
+<span><span class="va">status</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/sci_process_images.html">sci_process_images</a></span><span class="op">(</span><span class="va">images</span>, output_dir <span class="op">=</span> <span class="st">"derived"</span><span class="op">)</span></span>
+<span><span class="va">status</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pat_id"</span>, <span class="st">"session"</span>, <span class="st">"task"</span>, <span class="st">"status"</span>, <span class="st">"message"</span><span class="op">)</span><span class="op">]</span></span>
 <span></span>
-<span><span class="co"># 2. Place DICOMs in data/raw/dicom/, fill registry CSVs</span></span>
-<span></span>
-<span><span class="co"># 3. Plan the processing steps; each row names the function to run</span></span>
-<span><span class="fu"><a href="reference/sci_run_pipeline.html">sci_run_pipeline</a></span><span class="op">(</span><span class="st">"~/projects/my-sci-study"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 4. Run those functions, then see which outputs exist</span></span>
-<span><span class="fu"><a href="reference/sci_pipeline_status.html">sci_pipeline_status</a></span><span class="op">(</span><span class="st">"~/projects/my-sci-study"</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="reference/sci_run_pipeline.html">sci_run_pipeline()</a></code> is a planner: it does not run the external tools and reports every step as <code>"pending"</code>. The steps are run with the functions it names, for example <code><a href="reference/sct_segment_sc.html">sct_segment_sc()</a></code>; <code><a href="reference/sci_pipeline_status.html">sci_pipeline_status()</a></code> shows which outputs exist.</p>
+<span><span class="co"># Reuse only checkpoints whose identities and artifact contents still match.</span></span>
+<span><span class="va">again</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/sci_process_images.html">sci_process_images</a></span><span class="op">(</span><span class="va">images</span>, output_dir <span class="op">=</span> <span class="st">"derived"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">again</span><span class="op">$</span><span class="va">status</span><span class="op">)</span></span></code></pre></div>
+<p>The default workflow runs cord segmentation, vertebral labelling, morphometry and QC. Lesion segmentation and analysis are explicit optional tasks. Raw images remain separate; each attempt retains outputs and diagnostics. Inspect the QC images and anatomical levels before interpreting measurements.</p>
+<div class="float">
+<img src="articles/figures/showcase/workflow-recovery.png" alt="Workflow from selected images through SCT analysis to recorded outputs. Matching receipts permit reuse; changed inputs or damaged outputs require new attempts; dependent tasks remain blocked after failure."><div class="figcaption">Workflow from selected images through SCT analysis to recorded outputs. Matching receipts permit reuse; changed inputs or damaged outputs require new attempts; dependent tasks remain blocked after failure.</div>
+</div>
+<p>Use <a href="https://cttir.github.io/scimagR/articles/executable-workflow.html">Execute and resume an MRI workflow</a> for supplied masks, spatial-unit policy and recovery details. For study setup, <code><a href="reference/sci_create_project.html">sci_create_project()</a></code> creates a project and <code><a href="reference/sci_run_pipeline.html">sci_run_pipeline()</a></code> returns a processing <strong>plan</strong>; the image executor is <code><a href="reference/sci_process_images.html">sci_process_images()</a></code>.</p>
 </div>
 <div class="section level2">
-<h2 id="modules">Modules<a class="anchor" aria-label="anchor" href="#modules"></a>
+<h2 id="explore-anatomy-in-3d">Explore anatomy in 3D<a class="anchor" aria-label="anchor" href="#explore-anatomy-in-3d"></a>
 </h2>
+<p><a href="https://cttir.github.io/scimagR/articles/deep-dive.html#reconstruct-and-explore-in-three-dimensions"><img src="articles/figures/showcase/spinal-surfaces.png" alt="Physical-coordinate reconstruction of subject 15’s predicted cord and two predicted lesion components, with a whole-cord view and two rotated lesion views. These are model-derived surfaces without manual lesion truth."></a></p>
+<p><a href="https://cttir.github.io/scimagR/articles/deep-dive.html#reconstruct-and-explore-in-three-dimensions"><strong>Open the rotatable 3D view</strong></a> to inspect the two predicted layers, hover over physical coordinates and change the camera. The <a href="https://cttir.github.io/scimagR/articles/getting-started.html#explore-the-same-figure-interactively">getting-started guide</a> also includes an interactive longitudinal plot. Static figures and data tables remain available alongside both widgets.</p>
+<p>The bundled mesh example runs without SCT or an MRI download. Install the optional <code>plotly</code> package, then:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("plotly")</span></span>
+<span><span class="va">surfaces</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span></span>
+<span>  <span class="st">"extdata"</span>, <span class="st">"showcase"</span>, <span class="st">"spinal-surfaces.rds"</span>, package <span class="op">=</span> <span class="st">"scimagR"</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/plot_spinal_3d.html">plot_spinal_3d</a></span><span class="op">(</span><span class="va">surfaces</span><span class="op">$</span><span class="va">cord</span>, <span class="va">surfaces</span><span class="op">$</span><span class="va">lesion</span><span class="op">)</span></span></code></pre></div>
+<p>For your own segmentation masks, <code><a href="reference/sci_reconstruct_surface.html">sci_reconstruct_surface()</a></code> uses optional <code>misc3d</code> to extract unsmoothed surfaces in physical RAS millimetres. Paired meshes must share their source grid. The viewer preserves physical proportions; a closed field-of-view boundary is not a verified anatomical endpoint. Meshes support visual inspection, while voxel/SCT analysis supplies reported volumes. The real example is adapted from the same attributed CC BY 4.0 dataset above.</p>
+</div>
+<div class="section level2">
+<h2 id="what-the-public-data-campaign-demonstrated">What the public-data campaign demonstrated<a class="anchor" aria-label="anchor" href="#what-the-public-data-campaign-demonstrated"></a>
+</h2>
+<div class="float">
+<img src="articles/figures/showcase/cord-agreement.png" alt="Per-scan cord overlap from the fixed public MRI panel. Historical manual reference comparisons, secondary resampled comparisons and agreement with automated postoperative references are separated."><div class="figcaption">Per-scan cord overlap from the fixed public MRI panel. Historical manual reference comparisons, secondary resampled comparisons and agreement with automated postoperative references are separated.</div>
+</div>
+<p>Nine structural scans satisfying the primary physical-grid criterion had median full-volume Dice <strong>0.961</strong> (range 0.946–0.976) against historical manual cord masks. Three resampled comparisons remain a separate secondary analysis. The postoperative comparisons use <strong>automated references</strong> and measure agreement, not independent segmentation accuracy. Repeated positions and contrasts do not count as independent people, and training overlap is possible or known.</p>
+<p>The 10 December 2026 campaign also verified:</p>
 <table class="table">
 <colgroup>
-<col width="22%">
-<col width="41%">
-<col width="36%">
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr>
-<th>Module</th>
-<th>Key Functions</th>
-<th>Description</th>
+<th>Evidence</th>
+<th>Observed result</th>
 </tr></thead>
 <tbody>
 <tr>
-<td><strong>SCT Interface</strong></td>
-<td>
-<code><a href="reference/sct_segment_sc.html">sct_segment_sc()</a></code>, <code><a href="reference/sct_segment_lesion.html">sct_segment_lesion()</a></code>, <code><a href="reference/sct_label_vertebrae.html">sct_label_vertebrae()</a></code>
-</td>
-<td>Wrappers for SCT segmentation, labelling, QC and morphometry (SCT 6 and 7)</td>
+<td>Recorded cord/level/morphometry/QC campaign</td>
+<td>18 MRI scans, 72 completed tasks and 72 fresh-process cache hits</td>
 </tr>
 <tr>
-<td><strong>DICOM Tools</strong></td>
-<td>
-<code><a href="reference/extract_dicom_metadata.html">extract_dicom_metadata()</a></code>, <code><a href="reference/anonymize_dicom.html">anonymize_dicom()</a></code>, <code><a href="reference/convert_dcm2niix.html">convert_dcm2niix()</a></code>
-</td>
-<td>Metadata extraction, anonymisation, conversion</td>
+<td>Reproducible image products</td>
+<td>All 54 final cord, level and disc images byte-identical to their evaluated earlier outputs</td>
 </tr>
 <tr>
-<td><strong>SCI Metrics</strong></td>
-<td>
-<code><a href="reference/compute_mscc.html">compute_mscc()</a></code>, <code><a href="reference/compute_compression_ratio.html">compute_compression_ratio()</a></code>, <code><a href="reference/classify_phase.html">classify_phase()</a></code>
-</td>
-<td>Domain-specific clinical measures</td>
+<td>Real postoperative SCI workflow</td>
+<td>Three T2 scans, nine completed tasks; no manual lesion truth available</td>
 </tr>
 <tr>
-<td><strong>Registry</strong></td>
-<td>
-<code><a href="reference/create_registry.html">create_registry()</a></code>, <code><a href="reference/validate_registry.html">validate_registry()</a></code>, <code><a href="reference/coverage_matrix.html">coverage_matrix()</a></code>
-</td>
-<td>Structured time-point tracking</td>
+<td>Real DICOM conversion</td>
+<td>140 CT slices; all 36,700,160 stored/rescaled pixel values and spatial positions matched</td>
 </tr>
 <tr>
-<td><strong>QC System</strong></td>
-<td>
-<code><a href="reference/filter_evaluable.html">filter_evaluable()</a></code>, <code><a href="reference/log_exclusion.html">log_exclusion()</a></code>, <code><a href="reference/integrity_summary.html">integrity_summary()</a></code>
-</td>
-<td>Artefact grading and exclusion tracking</td>
+<td>Package checks</td>
+<td>808 R assertions and 19 Python checks passed; <code>R CMD check --as-cran</code>: zero errors and zero warnings; notes are documented in the validation report</td>
 </tr>
 <tr>
-<td><strong>Visualisation</strong></td>
-<td>
-<code><a href="reference/theme_sci.html">theme_sci()</a></code>, <code><a href="reference/scale_phase.html">scale_colour_phase()</a></code>, <code><a href="reference/plot_violin_box.html">plot_violin_box()</a></code>
-</td>
-<td>Publication-ready figures</td>
-</tr>
-<tr>
-<td><strong>Pipeline</strong></td>
-<td>
-<code><a href="reference/sci_run_pipeline.html">sci_run_pipeline()</a></code>, <code><a href="reference/sci_pipeline_status.html">sci_pipeline_status()</a></code>
-</td>
-<td>Step plan and output status</td>
-</tr>
-<tr>
-<td><strong>Scaffold</strong></td>
-<td><code><a href="reference/sci_create_project.html">sci_create_project()</a></code></td>
-<td>Workflowr project setup</td>
+<td>R test coverage</td>
+<td>92.89% with tools and 92.82% with optional tools disabled</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Anatomical review changed the interpretation.</strong> One Philips T2 scan’s automatic vertebral labels were displaced by up to 64.71 mm. A single manual initialization improved correspondence but left errors at several levels. A separate derivation using all eight manual disc landmarks produced reference-informed measurements; it has no held-out labels. The failed automatic result remains in the evidence. The <a href="https://cttir.github.io/scimagR/articles/deep-dive.html">deep dive</a> explains these distinctions and shows the SCI results without turning operational success into a clinical accuracy claim.</p>
+</div>
+<div class="section level2">
+<h2 id="explore-the-package">Explore the package<a class="anchor" aria-label="anchor" href="#explore-the-package"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Area</th>
+<th>Main functions</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>SCT</td>
+<td>
+<code><a href="reference/sct_segment_sc.html">sct_segment_sc()</a></code>, <code><a href="reference/sct_segment_lesion.html">sct_segment_lesion()</a></code>, <code><a href="reference/sct_label_vertebrae.html">sct_label_vertebrae()</a></code>, <code><a href="reference/sct_analyze_lesion.html">sct_analyze_lesion()</a></code>
+</td>
+</tr>
+<tr>
+<td>DICOM preparation</td>
+<td>
+<code><a href="reference/extract_dicom_metadata.html">extract_dicom_metadata()</a></code>, <code><a href="reference/anonymize_dicom.html">anonymize_dicom()</a></code>, <code><a href="reference/convert_dcm2niix.html">convert_dcm2niix()</a></code>
+</td>
+</tr>
+<tr>
+<td>Quantitative measures</td>
+<td>
+<code><a href="reference/compute_mscc.html">compute_mscc()</a></code>, <code><a href="reference/compute_compression_ratio.html">compute_compression_ratio()</a></code>, <code><a href="reference/compute_csa_ratio.html">compute_csa_ratio()</a></code>, <code><a href="reference/classify_phase.html">classify_phase()</a></code>
+</td>
+</tr>
+<tr>
+<td>Registry and QC</td>
+<td>
+<code><a href="reference/validate_registry.html">validate_registry()</a></code>, <code><a href="reference/plot_coverage.html">plot_coverage()</a></code>, <code><a href="reference/filter_evaluable.html">filter_evaluable()</a></code>, <code><a href="reference/integrity_summary.html">integrity_summary()</a></code>
+</td>
+</tr>
+<tr>
+<td>3D reconstruction and interaction</td>
+<td>
+<code><a href="reference/sci_reconstruct_surface.html">sci_reconstruct_surface()</a></code>, <code><a href="reference/plot_spinal_3d.html">plot_spinal_3d()</a></code>
+</td>
+</tr>
+<tr>
+<td>Figures and export</td>
+<td>
+<code><a href="reference/plot_spaghetti.html">plot_spaghetti()</a></code>, <code><a href="reference/plot_violin_box.html">plot_violin_box()</a></code>, <code><a href="reference/plot_forest.html">plot_forest()</a></code>, <code><a href="reference/theme_sci.html">theme_sci()</a></code>, <code><a href="reference/save_fig.html">save_fig()</a></code>
+</td>
+</tr>
+<tr>
+<td>Project and execution</td>
+<td>
+<code><a href="reference/sci_create_project.html">sci_create_project()</a></code>, <code><a href="reference/sci_run_pipeline.html">sci_run_pipeline()</a></code>, <code><a href="reference/sci_process_images.html">sci_process_images()</a></code>
+</td>
+</tr>
+</tbody>
+</table>
+<p>DICOM pseudonymisation follows a documented limited tag policy; it is not full PS3.15 de-identification. Generated QC needs human review. See the <a href="https://cttir.github.io/scimagR/reference/index.html">function reference</a> for arguments, return values and validation rules.</p>
 </div>
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
+<p>For the public-data protocol, quantitative observations, anatomical failures and validation limits, see the <a href="https://github.com/CTTIR/scimagR/blob/main/docs/validation/2026-12-10.md" class="external-link">SCT integration validation report</a>.</p>
 <p>If you use scimagR in your research, please cite:</p>
 <pre><code>R. Heller (2026). scimagR: Spinal Cord Injury Imaging Pipeline for MRI and
-CT Analysis. R package version 0.2.0.
+CT Analysis. R package version 0.3.0.
 https://github.com/CTTIR/scimagR</code></pre>
 </div>
 <div class="section level2">
 <h2 id="licence">Licence<a class="anchor" aria-label="anchor" href="#licence"></a>
 </h2>
-<p>MIT</p>
+<p>The software is MIT-licensed. The postoperative MRI montage and derived 3D images and meshes are separately licensed under CC BY 4.0; see their <a href="https://github.com/CTTIR/scimagR/blob/main/vignettes/figures/showcase/README.md" class="external-link">source credits and modification notices</a>. The bundled scalar example tables retain their <a href="https://github.com/CTTIR/scimagR/blob/main/inst/extdata/showcase/README.md" class="external-link">dataset provenance</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="use-of-llm-tools">Use of LLM tools<a class="anchor" aria-label="anchor" href="#use-of-llm-tools"></a>
