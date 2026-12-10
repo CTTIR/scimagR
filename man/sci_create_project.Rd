@@ -27,15 +27,19 @@ sci_create_project(
 Character. Path to created project (invisible).
 }
 \description{
-Sets up a complete workflowr project with full directory structure,
+Sets up a workflowr-compatible project skeleton with directory structure,
 pre-configured YAML files, template Rmd files, CSV templates, and
 a \code{.gitignore} tuned for neuroimaging projects.
+It creates \code{.here} and an RStudio project file but does not initialise Git
+or publish a workflowr site. Configuration uses the created absolute root,
+independent of the calling directory; set \code{SCIMAGR_PROJECT} after moving it.
 }
 \examples{
 proj <- file.path(tempdir(), "my-sci-study")
 sci_create_project(proj,
   title = "Cervical SCI Longitudinal MRI Analysis",
-  author = "Jane Doe", open = FALSE)
+  author = "Jane Doe", open = FALSE
+)
 list.files(proj)
 unlink(proj, recursive = TRUE)
 }

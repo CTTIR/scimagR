@@ -19,10 +19,15 @@ Invisibly returns the validated registry tibble.
 Checks: required columns present, no duplicate \code{pat_id} x \code{session},
 dates are valid, \code{days_post_trauma} >= 0, \code{artifact_grade} in 0--4,
 \code{modality} in allowed values (\code{"CT"}, \code{"MRT"}, \code{"CT+MRT"}).
+Patient and session IDs must be nonmissing path-safe components. Observed
+dates must be valid ISO dates, artefact grades whole numbers, and intervals
+finite whole days. Supplied interval and phase columns must agree with the
+corresponding dates and days. Missing dates/measurements remain allowed.
 }
 \examples{
 reg_file <- system.file("extdata", "example_registry.csv",
-                        package = "scimagR")
+  package = "scimagR"
+)
 reg <- validate_registry(reg_file)
 reg
 }

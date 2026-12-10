@@ -3,7 +3,9 @@
 test_that("convert_dcm2niix errors when the DICOM directory is missing", {
   expect_error(
     convert_dcm2niix(file.path(tempdir(), "no-dicom-xyz"),
-                     file.path(tempdir(), "out"), verbose = FALSE),
+      file.path(tempdir(), "out"),
+      verbose = FALSE
+    ),
     "DICOM directory not found"
   )
 })
@@ -15,8 +17,10 @@ test_that("convert_dcm2niix errors when dcm2niix is unavailable", {
       list(available = FALSE, version = NA, path = NA)
     }
   )
-  expect_error(convert_dcm2niix(dir, file.path(dir, "out"), verbose = FALSE),
-               "dcm2niix is required")
+  expect_error(
+    convert_dcm2niix(dir, file.path(dir, "out"), verbose = FALSE),
+    "dcm2niix is required"
+  )
 })
 
 test_that("convert_dcm2niix creates output dir and lists produced NIfTIs", {
@@ -29,10 +33,7 @@ test_that("convert_dcm2niix creates output dir and lists produced NIfTIs", {
   )
   # Simulate the converter producing a file by stubbing system2.
   testthat::local_mocked_bindings(
-    system2 = function(...) {
-      file.create(file.path(dout, "sub-01.nii.gz"))
-      character()
-    },
+    system2 = fake_conversion_output,
     .package = "base"
   )
   outputs <- convert_dcm2niix(din, dout, verbose = FALSE)
@@ -49,10 +50,7 @@ test_that("convert_dcm2niix finds .nii files when compress = FALSE", {
     }
   )
   testthat::local_mocked_bindings(
-    system2 = function(...) {
-      file.create(file.path(dout, "sub-01.nii"))
-      character()
-    },
+    system2 = fake_conversion_output,
     .package = "base"
   )
   outputs <- convert_dcm2niix(din, dout, compress = FALSE, verbose = FALSE)
@@ -101,10 +99,13 @@ test_that("convert_dcm2niix aborts when dcm2niix exits with an error", {
 
 test_that("convert_dcm2niix converts the bundled synthetic DICOM", {
   skip_on_cran()
-  skip_if_not(check_dcm2niix(verbose = FALSE)$available,
-              "dcm2niix not installed")
+  skip_if_not(
+    check_dcm2niix(verbose = FALSE)$available,
+    "dcm2niix not installed"
+  )
   session <- system.file("extdata", "dicom", "SCI001", "ses-01",
-                         package = "scimagR")
+    package = "scimagR"
+  )
   dout <- file.path(withr::local_tempdir(), "nifti")
   out <- convert_dcm2niix(session, dout, verbose = FALSE)
   expect_length(out, 1)

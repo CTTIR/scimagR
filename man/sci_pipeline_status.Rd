@@ -16,17 +16,19 @@ Tibble with one row per session and the columns \code{pat_id},
 }
 \description{
 Scans \verb{data/nifti/<pat_id>/<session>/} of the project and reports which
-processing outputs exist for each patient and session. A step counts as
-done when its file is present:
+readable processing outputs exist for each patient and session. These
+observations do not establish provenance or human approval. For validated
+resumable execution, use \code{\link[=sci_process_images]{sci_process_images()}}. Empty or corrupt files are
+not counted:
 \itemize{
-\item \code{converted}: any \code{.nii} or \code{.nii.gz} file;
+\item \code{converted}: a readable \code{.nii} or \code{.nii.gz} image other than known masks;
 \item \code{sc_seg}: a spinal cord mask, \verb{*_seg.nii(.gz)} other than a lesion mask;
 \item \code{lesion_seg}: a lesion mask, \verb{*_lesion_seg.nii(.gz)};
 \item \code{vert_labels}: vertebral labels from \code{\link[=sct_label_vertebrae]{sct_label_vertebrae()}},
 \verb{*_labeled.nii(.gz)} or \verb{*_labeled_discs.nii(.gz)} (the earlier
 naming \verb{*_labels-disc.nii(.gz)} is also recognised);
-\item \code{qc_done}: a \verb{qc/} folder in the session folder;
-\item \code{params_extracted}: a \code{.csv} file or an \verb{*_analysis.xls(x)}
+\item \code{qc_done}: a nonempty \code{qc/index.html} report in the session folder;
+\item \code{params_extracted}: a readable \verb{*_csa.csv} with area measurements or an \verb{*_analysis.xls(x)}
 spreadsheet from \code{\link[=sct_analyze_lesion]{sct_analyze_lesion()}}.
 }
 }

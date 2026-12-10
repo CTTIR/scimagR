@@ -1,0 +1,19 @@
+dataset,subject,session,stratum,reference_type,grid_method,dice_full,dice_reference_slab,reference_mm_assumed
+ds004507-v1.1.2,sub-002,ses-headDown,manual_primary,historical manual,aligned after lossless reorientation,0.9623232454270835,0.9623232454270835,True
+ds004507-v1.1.2,sub-002,ses-headNormal,manual_primary,historical manual,aligned after lossless reorientation,0.959590804189597,0.959590804189597,True
+ds004507-v1.1.2,sub-002,ses-headUp,manual_primary,historical manual,aligned after lossless reorientation,0.9607044886691245,0.9607044886691245,True
+ds004507-v1.1.2,sub-003,ses-headDown,manual_primary,historical manual,aligned after lossless reorientation,0.9463578799933859,0.9577320602421499,False
+ds004507-v1.1.2,sub-003,ses-headNormal,manual_primary,historical manual,aligned after lossless reorientation,0.9613654118089136,0.9670456467030726,False
+ds004507-v1.1.2,sub-003,ses-headUp,manual_primary,historical manual,aligned after lossless reorientation,0.9590271057593504,0.9615115325371582,False
+spine-generic-r20230223,sub-amu01,t1,manual_primary,historical manual,aligned after lossless reorientation,0.976255936015996,0.9772736749927026,False
+spine-generic-r20230223,sub-amu01,t2,manual_primary,historical manual,aligned after lossless reorientation,0.97153874052723,0.9726527414145661,True
+spine-generic-r20230223,sub-beijingGE01,t1,manual_secondary,historical manual,nearest-neighbour reference resampling,0.9515359875790174,0.9533333333333334,False
+spine-generic-r20230223,sub-beijingGE01,t2,manual_secondary,historical manual,nearest-neighbour reference resampling,0.9536257207758169,0.9590215786884093,False
+spine-generic-r20230223,sub-fslAchieva01,t1,manual_secondary,historical manual,nearest-neighbour reference resampling,0.9709728275989984,0.9735459575061602,False
+spine-generic-r20230223,sub-fslAchieva01,t2,manual_primary,historical manual,aligned after lossless reorientation,0.9726273635350065,0.9726273635350065,False
+instrumented-spinal-cord-v1,15,t2,postoperative_derived,SCT and RBF fusion,aligned after lossless reorientation,0.8385108281288021,0.8797549144753638,False
+instrumented-spinal-cord-v1,15,t1,postoperative_derived,SCT and RBF fusion,aligned after lossless reorientation,0.7810012836970475,0.7815363535154577,False
+instrumented-spinal-cord-v1,16,t2,postoperative_derived,SCT and RBF fusion,aligned after lossless reorientation,0.7794049637737013,0.833979381443299,False
+instrumented-spinal-cord-v1,16,t1,postoperative_derived,SCT and RBF fusion,aligned after lossless reorientation,0.7480507206426715,0.7733897891051217,False
+instrumented-spinal-cord-v1,25,t2,postoperative_derived,SCT and RBF fusion,aligned after lossless reorientation,0.7752607561929595,0.8173539518900343,False
+instrumented-spinal-cord-v1,25,t1,postoperative_derived,SCT and RBF fusion,aligned after lossless reorientation,0.6535053629721748,0.6622036701583051,False

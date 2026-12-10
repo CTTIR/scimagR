@@ -1,16 +1,16 @@
 ## Submission
 
-This is a new submission of `scimagR` (version 0.2.0).
+This is a new submission of `scimagR` (version 0.3.0).
 
 ## Test environments
 
-* Local: macOS (aarch64-apple-darwin), R 4.6.1, 14 November 2026:
+* Local: Linux (x86_64-pc-linux-gnu), R 4.6.1, 10 December 2026:
   full `R CMD check --as-cran` on the built source tarball, including
-  PDF manual compilation with TinyTeX (TeX Live 2026) and HTML manual
-  validation. This supersedes the earlier local check environment.
-* GitHub Actions (r-lib/actions v2, `--as-cran`):
-  macos-latest (release), windows-latest (release),
-  ubuntu-latest (devel, release, oldrel-1)
+  PDF manual compilation with TeX Live 2026 and HTML manual validation.
+  Optional external imaging tools were disabled for this check.
+* GitHub Actions provides a separate platform matrix. Its run for the
+  published commit is the evidence for those platforms; the local check
+  does not establish their results.
 
 ## R CMD check results
 
@@ -18,6 +18,9 @@ This is a new submission of `scimagR` (version 0.2.0).
 
 * checking CRAN incoming feasibility ... NOTE
   New submission
+* The pre-publication check also identified seven URLs for new guides and
+  source files that become available when this update is published.
+  Their availability is checked separately after publication.
 
 ## Notes for CRAN
 
@@ -39,6 +42,9 @@ This is a new submission of `scimagR` (version 0.2.0).
   inline synthetic data, and write only to `tempdir()`. The DICOM examples
   use two synthetic 8 x 8 pixel DICOM slices (`inst/extdata/dicom/`,
   made by `data-raw/make_example_dicom.py`).
-* The vignettes carry CRAN badges linking to
-  <https://CRAN.R-project.org/package=scimagR>, which returns 404 until the
-  package has been accepted; all other URLs resolve.
+* The two learning guides use bundled data and static figures. Optional
+  interactive plots use JavaScript shipped with the installed 'plotly'
+  package; vignette rendering does not download a partial bundle. External
+  image processing and model downloads are not evaluated in the guides.
+* Public MRI-derived figures and meshes retain their source attribution
+  and CC BY 4.0 licence separately from the package's MIT software licence.

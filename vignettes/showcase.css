@@ -1,0 +1,3 @@
+/* Keep tables and interactive figures inside the reading column. */
+.html-widget { width: 100% !important; max-width: 100% !important; }
+.section table, .contents table { display: block; max-width: 100%; overflow-x: auto; }

@@ -1,16 +1,21 @@
 # Tests for SC / lesion segmentation wrappers (sct-segment.R)
 
 test_that("sct_segment_sc errors on a missing input file", {
-  expect_error(sct_segment_sc(file.path(tempdir(), "no-such.nii.gz"),
-                              verbose = FALSE),
-               "Input file not found")
+  expect_error(
+    sct_segment_sc(file.path(tempdir(), "no-such.nii.gz"),
+      verbose = FALSE
+    ),
+    "Input file not found"
+  )
 })
 
 test_that("sct_segment_sc validates input is a length-1 character", {
   expect_error(sct_segment_sc(c("a", "b"), verbose = FALSE),
-               class = "scimagR_error_input")
+    class = "scimagR_error_input"
+  )
   expect_error(sct_segment_sc(1, verbose = FALSE),
-               class = "scimagR_error_input")
+    class = "scimagR_error_input"
+  )
 })
 
 test_that("sct_segment_sc is idempotent when output already exists", {
@@ -48,8 +53,10 @@ test_that("sct_segment_sc uses -task with SCT 6", {
   input <- touch(file.path(dir, "sub-01.nii.gz"))
   rec <- local_fake_sct(major = 6L)
   sct_segment_sc(input, verbose = FALSE)
-  expect_equal(arg_value(rec$calls[[1]]$args, "-task"),
-               "seg_sc_contrast_agnostic")
+  expect_equal(
+    arg_value(rec$calls[[1]]$args, "-task"),
+    "seg_sc_contrast_agnostic"
+  )
 })
 
 test_that("sct_segment_sc returns NA when the SCT run fails", {
@@ -64,8 +71,10 @@ test_that("sct_segment_sc warns and returns NA when SCT writes no output", {
   dir <- withr::local_tempdir()
   input <- touch(file.path(dir, "sub-01.nii.gz"))
   local_fake_sct(write = FALSE)
-  expect_warning(res <- sct_segment_sc(input, verbose = FALSE),
-                 "did not write")
+  expect_warning(
+    res <- sct_segment_sc(input, verbose = FALSE),
+    "did not write"
+  )
   expect_true(is.na(res))
 })
 
@@ -74,8 +83,9 @@ test_that("sct_segment_sc passes qc_dir to sct_deepseg", {
   input <- touch(file.path(dir, "sub-01.nii.gz"))
   rec <- local_fake_sct()
   sct_segment_sc(input, qc_dir = file.path(dir, "qc"), verbose = FALSE)
-  expect_length(rec$calls, 1)
-  expect_equal(arg_value(rec$calls[[1]]$args, "-qc"), file.path(dir, "qc"))
+  expect_length(rec$calls, 2)
+  expect_equal(rec$calls[[2]]$cmd, "sct_qc")
+  expect_true(sct_qc_valid(file.path(dir, "qc")))
 })
 
 test_that("sct_segment_sc honours an explicit output path", {
@@ -88,17 +98,23 @@ test_that("sct_segment_sc honours an explicit output path", {
 })
 
 test_that("sct_segment_lesion errors on a missing input file", {
-  expect_error(sct_segment_lesion(file.path(tempdir(), "no-such.nii.gz"),
-                                  verbose = FALSE),
-               "Input file not found")
+  expect_error(
+    sct_segment_lesion(file.path(tempdir(), "no-such.nii.gz"),
+      verbose = FALSE
+    ),
+    "Input file not found"
+  )
 })
 
 test_that("sct_segment_lesion is idempotent when output exists", {
   dir <- withr::local_tempdir()
   input <- touch(file.path(dir, "sub-01.nii.gz"))
   out <- touch(file.path(dir, "sub-01_lesion_seg.nii.gz"))
-  expect_equal(normalizePath(sct_segment_lesion(input, verbose = FALSE)),
-               normalizePath(out))
+  touch(file.path(dir, "sub-01_sc_seg.nii.gz"))
+  expect_equal(
+    normalizePath(sct_segment_lesion(input, verbose = FALSE)),
+    normalizePath(out)
+  )
 })
 
 test_that("sct_segment_lesion returns NA when the SCT run fails", {
@@ -119,8 +135,10 @@ test_that("sct_segment_lesion saves the lesion and cord masks of SCIsegV2", {
   args <- rec$calls[[1]]$args
   expect_equal(args[[1]], "lesion_sci_t2")
   # -o never points at the input image
-  expect_false(identical(normalizePath(arg_value(args, "-o"), mustWork = FALSE),
-                         normalizePath(input)))
+  expect_false(identical(
+    normalizePath(arg_value(args, "-o"), mustWork = FALSE),
+    normalizePath(input)
+  ))
 })
 
 test_that("sct_segment_lesion uses -task with SCT 6", {
@@ -152,9 +170,10 @@ test_that("sct_segment_lesion returns NA when the mask cannot be saved", {
   local_fake_sct()
   expect_warning(
     res <- sct_segment_lesion(input,
-                              output = file.path(blocker, "lesion.nii.gz"),
-                              verbose = FALSE),
-    "Could not save the lesion mask"
+      output = file.path(blocker, "lesion.nii.gz"),
+      verbose = FALSE
+    ),
+    "Could not save"
   )
   expect_true(is.na(res))
 })
@@ -163,8 +182,10 @@ test_that("sct_segment_lesion warns and returns NA without a lesion mask", {
   dir <- withr::local_tempdir()
   input <- touch(file.path(dir, "sub-01.nii.gz"))
   local_fake_sct(write = FALSE)
-  expect_warning(res <- sct_segment_lesion(input, verbose = FALSE),
-                 "did not write")
+  expect_warning(
+    res <- sct_segment_lesion(input, verbose = FALSE),
+    "did not write"
+  )
   expect_true(is.na(res))
 })
 
@@ -173,7 +194,8 @@ test_that("sct_segment_lesion passes qc_dir to sct_deepseg", {
   input <- touch(file.path(dir, "sub-01.nii.gz"))
   rec <- local_fake_sct()
   sct_segment_lesion(input, qc_dir = file.path(dir, "qc"), verbose = FALSE)
-  expect_equal(arg_value(rec$calls[[1]]$args, "-qc"), file.path(dir, "qc"))
+  expect_equal(rec$calls[[2]]$cmd, "sct_qc")
+  expect_true(sct_qc_valid(file.path(dir, "qc")))
 })
 
 test_that("sct_segment_* report success when verbose", {

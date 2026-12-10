@@ -33,8 +33,11 @@ test_that("sct_analyze_lesion finds the .xls file of SCT 6", {
   les <- touch(file.path(dir, "sub-01_lesion_seg.nii.gz"))
   sc <- touch(file.path(dir, "sub-01_sc_seg.nii.gz"))
   local_mocked_bindings(
+    # This test covers historical output naming; spreadsheet schema is checked
+    # separately using a real workbook with SCT's measures sheet.
+    sct_valid_lesion_table = function(...) TRUE,
     sct_run = function(cmd, args = character(), ...) {
-      touch(file.path(dir, "sub-01_lesion_seg_analysis.xls"))
+      touch(file.path(arg_value(args, "-ofolder"), "sub-01_lesion_seg_analysis.xls"))
       list(exit_code = 0L)
     }
   )
@@ -47,8 +50,10 @@ test_that("sct_analyze_lesion warns and returns NA without a spreadsheet", {
   les <- touch(file.path(dir, "sub-01_lesion_seg.nii.gz"))
   sc <- touch(file.path(dir, "sub-01_sc_seg.nii.gz"))
   local_fake_sct(write = FALSE)
-  expect_warning(res <- sct_analyze_lesion(les, sc, verbose = FALSE),
-                 "did not write")
+  expect_warning(
+    res <- sct_analyze_lesion(les, sc, verbose = FALSE),
+    "did not write"
+  )
   expect_true(is.na(res))
 })
 
@@ -67,8 +72,10 @@ test_that("sct_analyze_lesion honours an explicit output_dir", {
   outdir <- file.path(dir, "out")
   dir.create(outdir)
   local_fake_sct()
-  expect_message(res <- sct_analyze_lesion(les, sc, output_dir = outdir),
-                 "Lesion analysis saved")
+  expect_message(
+    res <- sct_analyze_lesion(les, sc, output_dir = outdir),
+    "Lesion analysis saved"
+  )
   expect_equal(normalizePath(dirname(res)), normalizePath(outdir))
 })
 
@@ -77,7 +84,8 @@ test_that("sct_process_segmentation errors on a missing SC segmentation", {
   vert <- touch(file.path(dir, "vert.nii.gz"))
   expect_error(
     sct_process_segmentation(file.path(dir, "nope.nii.gz"), vert,
-                             verbose = FALSE),
+      verbose = FALSE
+    ),
     "SC segmentation not found"
   )
 })
@@ -87,7 +95,8 @@ test_that("sct_process_segmentation errors on missing vertebral labels", {
   sc <- touch(file.path(dir, "sc.nii.gz"))
   expect_error(
     sct_process_segmentation(sc, file.path(dir, "nope.nii.gz"),
-                             verbose = FALSE),
+      verbose = FALSE
+    ),
     "Vertebral labels not found"
   )
 })
@@ -119,8 +128,10 @@ test_that("sct_process_segmentation passes vertebral levels and perlevel", {
   sc <- touch(file.path(dir, "sub-01_seg.nii.gz"))
   vert <- touch(file.path(dir, "sub-01_seg_labeled.nii.gz"))
   rec <- local_fake_sct()
-  sct_process_segmentation(sc, vert, vert = 2:7, perlevel = TRUE,
-                           verbose = FALSE)
+  sct_process_segmentation(sc, vert,
+    vert = 2:7, perlevel = TRUE,
+    verbose = FALSE
+  )
   args <- rec$calls[[1]]$args
   expect_equal(arg_value(args, "-vert"), "2:7")
   expect_equal(arg_value(args, "-perlevel"), "1")
@@ -131,7 +142,8 @@ test_that("sct_process_segmentation requires vert for perlevel", {
   sc <- touch(file.path(dir, "sub-01_seg.nii.gz"))
   vert <- touch(file.path(dir, "sub-01_seg_labeled.nii.gz"))
   expect_error(sct_process_segmentation(sc, vert, perlevel = TRUE),
-               class = "scimagR_error_input")
+    class = "scimagR_error_input"
+  )
 })
 
 test_that("sct_process_segmentation warns and returns NA without a CSV", {
@@ -139,8 +151,10 @@ test_that("sct_process_segmentation warns and returns NA without a CSV", {
   sc <- touch(file.path(dir, "sub-01_seg.nii.gz"))
   vert <- touch(file.path(dir, "sub-01_seg_labeled.nii.gz"))
   local_fake_sct(write = FALSE)
-  expect_warning(res <- sct_process_segmentation(sc, vert, verbose = FALSE),
-                 "did not write")
+  expect_warning(
+    res <- sct_process_segmentation(sc, vert, verbose = FALSE),
+    "did not write"
+  )
   expect_true(is.na(res))
 })
 

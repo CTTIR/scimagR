@@ -1,3 +1,49 @@
+# scimagR 0.3.0
+
+* Added optional physical-coordinate surface reconstruction and interactive
+  cord/lesion exploration, with explicit affine selection, preserved components
+  and physical aspect ratio. The guides include a real attributed surface pair,
+  static fallbacks and an interactive synthetic longitudinal example.
+
+* Added a runnable visual getting-started guide and a deep-dive vignette with
+  real MRI overlays, separated validation cohorts, lesion component summaries
+  and an explicit workflow/recovery diagram. Published figure inputs and
+  regeneration scripts retain source attribution and interpretation limits.
+
+* Require millimetre NIfTI spatial units; unspecified legacy units need an
+  explicit recorded assumption. Validate cache outputs against their hashed
+  attempt and bind receipt metadata to the cache key.
+* Recover interrupted multi-file publication using durable transaction state;
+  reject unreadable or misplaced DICOM inputs instead of declaring completion.
+* Stage uncompressed inputs as lossless gzip copies to avoid SCT 7.4's
+  memory-mapped crop overwrite failure. Raw files remain unchanged.
+* Fingerprint C2/C3 detector models and native helpers, refresh tool identities
+  per task, and reject changes to existing model/code bytes during inference.
+* Preserve partial batch-conversion failures and validate forest-plot labels,
+  finite estimates and interval ordering.
+
+* `sci_process_images()` executes an explicit MRI manifest through SCT cord
+  segmentation, optional SCI lesion segmentation, vertebral labelling,
+  morphometry, lesion analysis and QC. It records per-step command diagnostics
+  and SHA-256 checkpoints, protects raw images and previous successful outputs,
+  validates cached files, and blocks tasks after dependency failures.
+* SCT wrappers validate image contents and geometry, reject unsafe output/input
+  collisions, stage new outputs and preserve provenance sidecars. Tool probes
+  check actual command status. Vertebral labelling supports explicit manual
+  initialization; whole-cord morphometry can run without vertebral labels.
+* DICOM processing reports partial failures, supports source-preserving copy
+  anonymisation, recursively clears the documented identifiers and retains
+  stable pseudonym mappings. Conversion validates newly generated images in
+  isolated staging directories. These helpers remain narrower than full DICOM
+  PS3.15 de-identification.
+* Registry, QC and clinical metric validation rejects ambiguous identities,
+  malformed dates, nonfinite physical measurements and invalid QC grades.
+  Unknown artefact grades are excluded by default. Project scaffolds resolve
+  their own root and escape user-supplied text; exports are written atomically.
+* Added executable workflow documentation and repeatable real-data validation
+  tools with explicit geometry, threshold, provenance and empty-mask policies.
+  Existing `sci_run_pipeline()` planning behavior is preserved.
+
 # scimagR 0.2.0
 
 ## Spinal Cord Toolbox wrappers

@@ -7,6 +7,8 @@
 #' [dplyr::mutate()] on registry columns. An argument of length 1 is
 #' recycled to the length of the others; any other mismatch of lengths is
 #' an error.
+#' Observed measurements must be finite and nonnegative; invalid values are
+#' rejected. Missing values propagate. Values are not clipped to 0--100 percent.
 #'
 #' @param di Numeric. Sagittal AP diameter at injury level (mm).
 #' @param da Numeric. Sagittal AP diameter one level above (mm).
@@ -28,10 +30,30 @@
 #' compute_mscc(di = c(5.2, 6.0, NA), da = c(8.1, 8.0, 8.2), db = 8.4)
 compute_mscc <- function(di, da, db) {
   check_metric_inputs(di = di, da = da, db = db)
+  check_measurement_domain(di = di, da = da, db = db)
 
-  ref <- (da + db) / 2
+  ref <- da / 2 + db / 2
   out <- (1 - di / ref) * 100
   na_if_nonpositive(out, ref)
+}
+
+# Missing values propagate; impossible observed measurements are rejected.
+check_measurement_domain <- function(...) {
+  args <- list(...)
+  for (name in names(args)) {
+    x <- args[[name]]
+    if (any(!is.na(x) & !is.finite(x))) {
+      cli::cli_abort("{.arg {name}} must contain finite measurements or NA.",
+        class = "scimagR_error_input"
+      )
+    }
+    if (any(!is.na(x) & x < 0)) {
+      cli::cli_abort("{.arg {name}} must contain nonnegative measurements or NA.",
+        class = "scimagR_error_input"
+      )
+    }
+  }
+  invisible(TRUE)
 }
 
 # Abort unless every argument is numeric (or all-NA logical) and the

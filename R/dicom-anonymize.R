@@ -11,6 +11,9 @@
 #' @param prefix Character. Anonymised ID prefix. Default `"SCI"`.
 #' @param python Character. Python executable. Default uses `PYTHON_BIN`
 #'   environment variable or `"python3"`.
+#' @param output_dir Optional separate directory for rewritten copies. The
+#'   source tree is preserved when supplied; existing copy destinations are
+#'   rejected. `NULL` retains the historical in-place behavior.
 #' @return Exit code (invisible).
 #' @export
 #'
@@ -31,6 +34,17 @@
 #' Level Confidentiality Profile; check it against your data protection
 #' requirements before sharing data.
 #'
+#' Listed tags are processed recursively in DICOM sequences. Existing mapping
+#' entries are retained and new IDs are allocated without renumbering. Inputs
+#' are checked before rewriting; any failure stops with an error. Each image
+#' is saved atomically, and a JSON receipt is written next to `mapping_csv`.
+#' An interrupted in-place batch can still be partial; use `output_dir` to
+#' preserve all source files. A mapping lock left by a terminated process must
+#' be inspected before retrying. Keep the mapping and receipt outside both trees.
+#' Known sidecars (such as JSON, text and image previews) are ignored and listed
+#' in the receipt; copy mode writes DICOM files only. Sidecar contents are not
+#' de-identified. Unreadable expected DICOM files and symlinks are rejected.
+#'
 #' @examples
 #' \donttest{
 #' # Needs Python 3 with 'pydicom'. Works on a copy of the bundled
@@ -39,7 +53,8 @@
 #'   work <- file.path(tempdir(), "anon-example")
 #'   dir.create(work, showWarnings = FALSE)
 #'   file.copy(system.file("extdata", "dicom", package = "scimagR"), work,
-#'             recursive = TRUE)
+#'     recursive = TRUE
+#'   )
 #'   mapping <- file.path(tempdir(), "secure", "id_mapping.csv")
 #'   anonymize_dicom(file.path(work, "dicom"), mapping)
 #'   utils::read.csv(mapping)
@@ -49,7 +64,8 @@
 anonymize_dicom <- function(dicom_dir,
                             mapping_csv,
                             prefix = "SCI",
-                            python = Sys.getenv("PYTHON_BIN", "python3")) {
+                            python = Sys.getenv("PYTHON_BIN", "python3"),
+                            output_dir = NULL) {
   rlang::check_required(dicom_dir)
   rlang::check_required(mapping_csv)
 
@@ -77,23 +93,34 @@ anonymize_dicom <- function(dicom_dir,
     dir.create(mapping_dir, recursive = TRUE)
   }
 
-  cli::cli_alert_warning(
-    "This will modify DICOM files in-place. Ensure you have a backup!"
-  )
+  if (is.null(output_dir)) {
+    cli::cli_alert_warning(
+      "This will modify DICOM files in-place. Ensure you have a backup!"
+    )
+  }
+  args <- c(script, dicom_dir, mapping_csv, prefix)
+  if (!is.null(output_dir)) args <- c(args, "--output-dir", output_dir)
 
   exit_code <- system2(
-    command = python,
-    args = c(
-      shQuote(script),
-      shQuote(dicom_dir),
-      shQuote(mapping_csv),
-      shQuote(prefix)
-    ),
+    command = pydicom_check$path,
+    args = vapply(args, shQuote, character(1)),
     stdout = "", stderr = ""
   )
 
   if (exit_code != 0L) {
     cli::cli_abort("DICOM anonymisation failed with exit code {exit_code}.")
+  }
+  receipt_path <- paste0(mapping_csv, ".receipt.json")
+  receipt <- suppressWarnings(tryCatch(
+    jsonlite::read_json(receipt_path, simplifyVector = TRUE),
+    error = function(e) NULL
+  ))
+  if (!file.exists(mapping_csv) || is.null(receipt) ||
+    !identical(receipt$status, "complete") ||
+    !is.numeric(receipt$processed) || length(receipt$processed) != 1L ||
+    !is.finite(receipt$processed) || receipt$processed < 1 ||
+    !identical(as.numeric(receipt$failed), 0)) {
+    cli::cli_abort("DICOM anonymisation did not produce a verified completion receipt.")
   }
 
   cli::cli_alert_success(

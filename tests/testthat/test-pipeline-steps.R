@@ -31,7 +31,7 @@ test_that("pipeline_step_convert delegates to convert_batch", {
   local_mocked_bindings(
     convert_batch = function(registry, dicom_root, nifti_root, verbose) {
       called <<- TRUE
-      tibble::tibble()
+      tibble::tibble(status = "success")
     }
   )
   cfg <- list(dicom_root = "d", nifti_root = "n")
@@ -57,8 +57,10 @@ test_that("pipeline_step_label_vertebrae forwards to sct_label_vertebrae", {
   local_mocked_bindings(
     sct_label_vertebrae = function(input, segmentation, ...) "labels.nii.gz"
   )
-  expect_equal(pipeline_step_label_vertebrae("x.nii.gz", "x_seg.nii.gz"),
-               "labels.nii.gz")
+  expect_equal(
+    pipeline_step_label_vertebrae("x.nii.gz", "x_seg.nii.gz"),
+    "labels.nii.gz"
+  )
 })
 
 test_that("pipeline_step_extract_params returns both output csv paths", {
@@ -69,4 +71,14 @@ test_that("pipeline_step_extract_params returns both output csv paths", {
   res <- pipeline_step_extract_params("les", "sc", "vert")
   expect_equal(res$lesion_csv, "lesion.csv")
   expect_equal(res$csa_csv, "csa.csv")
+})
+
+test_that("conversion step preserves partial failure and empty-batch status", {
+  cfg <- list(dicom_root = "d", nifti_root = "n")
+  local_mocked_bindings(convert_batch = function(...) {
+    tibble::tibble(status = c("success", "error"))
+  })
+  expect_identical(pipeline_step_convert(cfg, data.frame()), "failed")
+  local_mocked_bindings(convert_batch = function(...) tibble::tibble())
+  expect_identical(pipeline_step_convert(cfg, data.frame()), "skipped")
 })

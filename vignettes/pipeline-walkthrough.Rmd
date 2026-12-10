@@ -34,10 +34,7 @@ resource_files:
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/CTTIR/scimagR/actions/workflows/pkgdown.yaml/badge.svg)](https://cttir.github.io/scimagR/)
-[![CRAN status](https://www.r-pkg.org/badges/version/scimagR)](https://CRAN.R-project.org/package=scimagR)
 [![Codecov test coverage](https://codecov.io/gh/CTTIR/scimagR/branch/main/graph/badge.svg)](https://app.codecov.io/gh/CTTIR/scimagR?branch=main)
-[![CRAN downloads](https://cranlogs.r-pkg.org/badges/scimagR)](https://cran.r-project.org/package=scimagR)
-[![CRAN downloads total](https://cranlogs.r-pkg.org/badges/grand-total/scimagR)](https://cran.r-project.org/package=scimagR)
 [![Licence: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
@@ -58,6 +55,10 @@ The SCI imaging workflow has 8 sequential steps, each performed by its own
 function (Spinal Cord Toolbox, 'dcm2niix' and 'pydicom' wrappers).
 `sci_run_pipeline()` checks the project and returns this plan, naming the
 function to run for every requested step.
+
+For explicit image execution and validated resume, see
+`vignette("executable-workflow", package = "scimagR")` and
+`sci_process_images()`.
 
 `sci_run_pipeline()` is a planner, not a runner:
 
@@ -88,7 +89,7 @@ example registry; nothing here needs the external tools.
 library(scimagR)
 
 proj <- file.path(tempdir(), "walkthrough-study")
-sci_create_project(proj, open = FALSE)
+suppressMessages(sci_create_project(proj, open = FALSE))
 
 status <- sci_run_pipeline(
   project_dir = proj,
@@ -147,8 +148,10 @@ file.create(file.path(ses2, "t2.nii.gz"))
 sci_pipeline_status(proj)
 ```
 
-This returns a tibble showing which outputs exist for each patient and
-session.
+This returns an artifact inventory for each patient and session. The empty
+files deliberately fail validation: a filename alone is not a valid image,
+measurement table or completed analysis. Use workflow receipts to establish
+provenance and verified reuse.
 
 ## Artefact Grading Strategy
 
@@ -160,8 +163,9 @@ After visual QC, assign artefact grades (0-4) in the imaging registry:
 - **3 (severe)**: Major artefacts, measurements unreliable
 - **4 (non-evaluable)**: Cannot be analysed
 
-Use `filter_evaluable()` to exclude sessions with grade > 2, and
-`log_exclusion()` to record each step for a flow diagram:
+This example uses `filter_evaluable()` with the stricter grade <= 1 criterion,
+also excluding CT-only sessions and unknown grades. Use `log_exclusion()` to
+record the decision and its denominator:
 
 ```{r filter}
 registry <- validate_registry(
@@ -169,7 +173,7 @@ registry <- validate_registry(
 )
 evaluable <- filter_evaluable(registry, max_artifact = 1)
 log_exclusion("Artefact grade <= 1, MRI", nrow(registry), nrow(evaluable),
-              "artifact_grade > 1 or CT only")
+              "artifact_grade > 1, unknown grade, or CT only")
 ```
 
 ## Coverage Matrix
@@ -187,8 +191,10 @@ at each time point, with artefact grades overlaid.
 
 Because `sci_run_pipeline()` does not track progress, use
 `sci_pipeline_status()` after an interruption to see where to continue, and
-re-run the step functions: the SCT wrappers skip work whose output file
-already exists (unless `overwrite = TRUE`).
+re-run the step functions. The SCT wrappers validate existing outputs before
+reusing them (unless `overwrite = TRUE`). For content- and provenance-based
+resumption, use `sci_process_images()` and the
+[executable workflow guide](executable-workflow.html).
 
 ```{r cleanup, include = FALSE}
 unlink(proj, recursive = TRUE)

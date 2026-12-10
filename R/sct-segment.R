@@ -12,10 +12,11 @@
 #' @param output_dir Character. Directory for output. Alternative to `output`.
 #'   Defaults to the directory of `input`.
 #' @param overwrite Logical. Re-run if output exists? Default `FALSE`
-#'   (idempotent).
+#'   (valid existing masks are reused; use [sci_process_images()] for
+#'   content-aware checkpointing).
 #' @param verbose Logical. Print progress. Default `TRUE`.
 #' @param qc_dir Character. If provided, `sct_deepseg` also writes its HTML
-#'   QC report to this directory.
+#'   QC report to this directory after validating the masks.
 #' @return Character. Path to output segmentation file, or `NA` on failure
 #'   (non-zero exit status, or no output file written).
 #' @references Bédard S, Karthik EN, Tsagkas C, et al. (2025). Towards
@@ -23,12 +24,17 @@
 #'   Analysis* 101:103473. \doi{10.1016/j.media.2025.103473}
 #' @export
 #' @examples
-#' # Without the Spinal Cord Toolbox: an existing output is returned as is,
-#' # so finished sessions are skipped (here with an empty placeholder file).
+#' # An existing output is checked for readable voxels and matching geometry.
 #' dir <- file.path(tempdir(), "sct-seg-example")
 #' dir.create(dir, showWarnings = FALSE)
 #' t2w <- file.path(dir, "sub-01_T2w.nii.gz")
-#' file.create(t2w, file.path(dir, "sub-01_T2w_seg.nii.gz"))
+#' image <- RNifti::asNifti(array(1, c(5, 6, 7)))
+#' RNifti::pixunits(image) <- "mm"
+#' RNifti::writeNifti(image, t2w)
+#' RNifti::writeNifti(
+#'   image,
+#'   file.path(dir, "sub-01_T2w_seg.nii.gz")
+#' )
 #' sct_segment_sc(t2w)
 #' unlink(dir, recursive = TRUE)
 #'
@@ -37,8 +43,10 @@
 #' # This runs a deep-learning model and can take several minutes.
 #' sct <- check_sct(verbose = FALSE)
 #' if (sct$available && interactive()) {
-#'   pam50_t2 <- file.path(dirname(dirname(sct$path)), "data", "PAM50",
-#'                         "template", "PAM50_t2.nii.gz")
+#'   pam50_t2 <- file.path(
+#'     dirname(dirname(sct$path)), "data", "PAM50",
+#'     "template", "PAM50_t2.nii.gz"
+#'   )
 #'   if (file.exists(pam50_t2)) {
 #'     sct_segment_sc(pam50_t2, output_dir = tempdir())
 #'   }
@@ -51,44 +59,57 @@ sct_segment_sc <- function(input,
                            verbose = TRUE,
                            qc_dir = NULL) {
   rlang::check_required(input)
-  check_single_path(input)
-
-  if (!file.exists(input)) {
-    cli::cli_abort("Input file not found: {.path {input}}")
-  }
-
+  sct_require_image(input)
+  sct_check_flag(overwrite)
+  sct_check_flag(verbose)
+  if (!is.null(output_dir)) check_single_path(output_dir)
+  if (!is.null(qc_dir)) check_single_path(qc_dir)
   if (is.null(output)) {
-    dir_out <- output_dir %||% dirname(input)
     output <- file.path(
-      dir_out, paste0(nii_stem(basename(input)), "_seg.nii.gz")
+      output_dir %||% dirname(input),
+      paste0(nii_stem(basename(input)), "_seg.nii.gz")
     )
   }
-
-  if (file.exists(output) && !overwrite) {
-    if (verbose) {
-      cli::cli_alert_info("Output exists, skipping: {.path {output}}")
-    }
-    return(output)
-  }
-
-  args <- c(
-    sct_deepseg_task_args("spinalcord"),
-    "-i", input,
-    "-o", output
-  )
-  if (!is.null(qc_dir)) {
-    args <- c(args, "-qc", qc_dir)
-  }
-
-  result <- sct_run("sct_deepseg", args = args, verbose = verbose)
-
-  if (result$exit_code != 0L || !sct_output_exists(output, "sct_deepseg")) {
+  check_single_path(output)
+  if (!nzchar(nii_ext(output))) cli::cli_abort("Output must be a NIfTI path.")
+  sct_protect_inputs(output, input)
+  if (!sct_recover_outputs(c(output, paste0(nii_stem(output), ".json")))) {
     return(NA_character_)
   }
-
-  if (verbose) {
-    cli::cli_alert_success("SC segmentation saved: {.path {output}}")
+  if (file.exists(output) && !overwrite) {
+    if (!sct_validate_image(output, input, mask = TRUE)) {
+      return(NA_character_)
+    }
+    if (!is.null(qc_dir) && sct_generate_qc(input, output, qc_dir,
+      verbose = verbose
+    ) != 0L) {
+      return(NA_character_)
+    }
+    if (verbose) cli::cli_alert_info("Output exists, validated: {.path {output}}")
+    return(output)
   }
+  scratch <- sct_temp_dir()
+  on.exit(unlink(scratch, recursive = TRUE), add = TRUE)
+  staged <- file.path(scratch, basename(output))
+  staged_input <- sct_stage_deepseg_input(input, scratch)
+  args <- c(sct_deepseg_task_args("spinalcord"), "-i", staged_input, "-o", staged)
+  # QC is generated separately from the validated final mask so report paths
+  # never refer to a temporary output that disappears at function return.
+  result <- sct_run("sct_deepseg", args = args, verbose = verbose)
+  if (result$exit_code != 0L || !sct_output_exists(staged, "sct_deepseg") ||
+    !sct_validate_image(staged, input, mask = TRUE)) {
+    return(NA_character_)
+  }
+  files <- sct_with_sidecars(staged, output)
+  if (is.null(files) || !do.call(sct_publish_files, files)) {
+    return(NA_character_)
+  }
+  if (!is.null(qc_dir) && sct_generate_qc(input, output, qc_dir,
+    verbose = verbose
+  ) != 0L) {
+    return(NA_character_)
+  }
+  if (verbose) cli::cli_alert_success("SC segmentation saved: {.path {output}}")
   output
 }
 
@@ -115,12 +136,23 @@ sct_segment_sc <- function(input,
 #'   \doi{10.1007/978-3-031-82007-6_19}
 #' @export
 #' @examples
-#' # Without the Spinal Cord Toolbox: an existing lesion mask is returned as
-#' # is (here an empty placeholder file).
+#' # Both existing masks are checked before reuse; an empty lesion is valid.
 #' dir <- file.path(tempdir(), "sct-lesion-example")
 #' dir.create(dir, showWarnings = FALSE)
 #' t2w <- file.path(dir, "sub-01_T2w.nii.gz")
-#' file.create(t2w, file.path(dir, "sub-01_T2w_lesion_seg.nii.gz"))
+#' image <- RNifti::asNifti(array(1, c(5, 6, 7)))
+#' RNifti::pixunits(image) <- "mm"
+#' RNifti::writeNifti(image, t2w)
+#' empty <- image
+#' empty[] <- 0
+#' RNifti::writeNifti(
+#'   empty,
+#'   file.path(dir, "sub-01_T2w_lesion_seg.nii.gz")
+#' )
+#' RNifti::writeNifti(
+#'   image,
+#'   file.path(dir, "sub-01_T2w_sc_seg.nii.gz")
+#' )
 #' sct_segment_lesion(t2w)
 #' unlink(dir, recursive = TRUE)
 #'
@@ -139,70 +171,70 @@ sct_segment_lesion <- function(input,
                                verbose = TRUE,
                                qc_dir = NULL) {
   rlang::check_required(input)
-  check_single_path(input)
-
-  if (!file.exists(input)) {
-    cli::cli_abort("Input file not found: {.path {input}}")
-  }
-
+  sct_require_image(input)
+  sct_check_flag(overwrite)
+  sct_check_flag(verbose)
+  if (!is.null(output_dir)) check_single_path(output_dir)
+  if (!is.null(qc_dir)) check_single_path(qc_dir)
   if (is.null(output)) {
-    dir_out <- output_dir %||% dirname(input)
     output <- file.path(
-      dir_out, paste0(nii_stem(basename(input)), "_lesion_seg.nii.gz")
+      output_dir %||% dirname(input),
+      paste0(nii_stem(basename(input)), "_lesion_seg.nii.gz")
     )
   }
-
-  if (file.exists(output) && !overwrite) {
-    if (verbose) {
-      cli::cli_alert_info("Output exists, skipping: {.path {output}}")
+  check_single_path(output)
+  ext <- nii_ext(output)
+  if (!nzchar(ext)) cli::cli_abort("Output must be a NIfTI path.")
+  sc_out <- paste0(sub("_lesion_seg$", "", nii_stem(output)), "_sc_seg", ext)
+  sct_protect_inputs(c(output, sc_out), input)
+  if (!sct_recover_outputs(c(
+    output, sc_out,
+    paste0(nii_stem(c(output, sc_out)), ".json")
+  ))) {
+    return(NA_character_)
+  }
+  if ((file.exists(output) || file.exists(sc_out)) && !overwrite) {
+    valid <- sct_validate_image(output, input, mask = TRUE, allow_empty = TRUE) &&
+      sct_validate_image(sc_out, input, mask = TRUE)
+    if (!valid) {
+      return(NA_character_)
     }
+    if (!is.null(qc_dir) && sct_generate_qc(input, sc_out, qc_dir,
+      process = "sct_deepseg_lesion", lesion = output, verbose = verbose
+    ) != 0L) {
+      return(NA_character_)
+    }
+    if (verbose) cli::cli_alert_info("Output exists, validated: {.path {output}}")
     return(output)
   }
-
-  # The multiclass model appends "_lesion_seg" and "_sc_seg" to the name
-  # given with -o. Let SCT write into a scratch folder, then copy the masks
-  # to their final names, so that -o never points at the input image.
-  ext <- nii_ext(output)
-  if (!nzchar(ext)) ext <- ".nii.gz"
-  scratch <- tempfile("sct_lesion_")
-  dir.create(scratch)
+  scratch <- sct_temp_dir()
   on.exit(unlink(scratch, recursive = TRUE), add = TRUE)
   stem <- file.path(scratch, nii_stem(basename(input)))
-
+  staged_input <- sct_stage_deepseg_input(input, scratch)
   args <- c(
-    sct_deepseg_task_args("lesion_sci_t2"),
-    "-i", input,
+    sct_deepseg_task_args("lesion_sci_t2"), "-i", staged_input,
     "-o", paste0(stem, ext)
   )
-  if (!is.null(qc_dir)) {
-    args <- c(args, "-qc", qc_dir)
-  }
-
   result <- sct_run("sct_deepseg", args = args, verbose = verbose)
-
   lesion_tmp <- paste0(stem, "_lesion_seg", ext)
-  if (result$exit_code != 0L) {
-    return(NA_character_)
-  }
-  if (!sct_output_exists(lesion_tmp, "sct_deepseg")) {
-    return(NA_character_)
-  }
-
-  dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)
-  if (!copy_sct_output(lesion_tmp, output, "lesion mask")) {
-    return(NA_character_)
-  }
   sc_tmp <- paste0(stem, "_sc_seg", ext)
-  if (file.exists(sc_tmp)) {
-    sc_out <- paste0(
-      sub("_lesion_seg$", "", nii_stem(output)), "_sc_seg", ext
-    )
-    copy_sct_output(sc_tmp, sc_out, "spinal cord mask")
+  if (result$exit_code != 0L ||
+    !sct_output_exists(lesion_tmp, "sct_deepseg") ||
+    !sct_output_exists(sc_tmp, "sct_deepseg") ||
+    !sct_validate_image(lesion_tmp, input, mask = TRUE, allow_empty = TRUE) ||
+    !sct_validate_image(sc_tmp, input, mask = TRUE)) {
+    return(NA_character_)
   }
-
-  if (verbose) {
-    cli::cli_alert_success("Lesion segmentation saved: {.path {output}}")
+  files <- sct_with_sidecars(c(lesion_tmp, sc_tmp), c(output, sc_out))
+  if (is.null(files) || !do.call(sct_publish_files, files)) {
+    return(NA_character_)
   }
+  if (!is.null(qc_dir) && sct_generate_qc(input, sc_out, qc_dir,
+    process = "sct_deepseg_lesion", lesion = output, verbose = verbose
+  ) != 0L) {
+    return(NA_character_)
+  }
+  if (verbose) cli::cli_alert_success("Lesion segmentation saved: {.path {output}}")
   output
 }
 
@@ -222,7 +254,7 @@ copy_sct_output <- function(from, to, what) {
 # Abort unless `x` is a single character string (a file path).
 check_single_path <- function(x, arg = rlang::caller_arg(x),
                               call = rlang::caller_env()) {
-  if (!is.character(x) || length(x) != 1L || is.na(x)) {
+  if (!is.character(x) || length(x) != 1L || is.na(x) || !nzchar(x)) {
     cli::cli_abort(
       "{.arg {arg}} must be a single file path (a character string).",
       class = "scimagR_error_input",

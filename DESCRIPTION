@@ -1,6 +1,6 @@
 Package: scimagR
 Title: Spinal Cord Injury Imaging Pipeline for MRI and CT Analysis
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"),
                    email = "raban.heller@uni-ulm.de",
       comment = c(affiliation = "Ulm University"))
@@ -12,8 +12,8 @@ Description: An end-to-end pipeline for longitudinal magnetic resonance
     conversion helpers built on 'pydicom' and 'dcm2niix', SCI-specific
     clinical metrics (maximum spinal cord compression, compression ratio,
     tissue bridge quantification), implant artefact grading,
-    quality-control logs and a planner that lists the processing steps
-    with the function performing each. Integrates with 'workflowr' for
+    quality-control logs, a processing planner and an executable MRI
+    workflow with validated, content-based checkpoints. Integrates with 'workflowr' for
     reproducible, publication-ready neuroimaging analyses.
     All external tools are optional; the metrics, registry, quality-control
     and plotting functions work without them.
@@ -30,6 +30,11 @@ Imports:
     ggplot2 (>= 3.4),
     glue (>= 1.6),
     readr,
+    readxl,
+    RNifti,
+    digest,
+    filelock,
+    jsonlite,
     rlang (>= 1.0),
     tibble,
     tidyr,
@@ -38,18 +43,24 @@ Imports:
 Suggests:
     covr,
     here,
+    htmlwidgets,
     knitr,
+    misc3d,
     patchwork,
+    pkgload,
+    plotly,
     rmarkdown,
     rstudioapi,
     testthat (>= 3.1.7),
     withr,
-    workflowr
+    workflowr,
+    yaml
 SystemRequirements: Optional: Spinal Cord Toolbox (>= 6.4)
     <https://spinalcordtoolbox.com>, dcm2niix
     <https://github.com/rordenlab/dcm2niix>, Python 3 with pydicom
-    <https://pydicom.github.io>.
+    <https://pydicom.github.io>; Tcl/Tk for surface reconstruction via misc3d
+    (XQuartz for CRAN macOS R).
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/Needs/website: CTTIR/themakR
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.0.0

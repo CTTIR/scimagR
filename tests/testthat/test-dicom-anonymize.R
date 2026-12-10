@@ -2,8 +2,10 @@
 
 test_that("anonymize_dicom errors when the DICOM dir is missing", {
   expect_error(
-    anonymize_dicom(file.path(tempdir(), "no-dicom-xyz"),
-                    file.path(tempdir(), "map.csv")),
+    anonymize_dicom(
+      file.path(tempdir(), "no-dicom-xyz"),
+      file.path(tempdir(), "map.csv")
+    ),
     "DICOM directory not found"
   )
 })
@@ -15,8 +17,10 @@ test_that("anonymize_dicom errors when pydicom is unavailable", {
       list(available = FALSE, version = NA, path = NA)
     }
   )
-  expect_error(anonymize_dicom(dir, file.path(dir, "map.csv")),
-               "pydicom is required")
+  expect_error(
+    anonymize_dicom(dir, file.path(dir, "map.csv")),
+    "pydicom is required"
+  )
 })
 
 test_that("anonymize_dicom warns about in-place changes and returns 0", {
@@ -27,7 +31,7 @@ test_that("anonymize_dicom warns about in-place changes and returns 0", {
       list(available = TRUE, version = "2", path = "py")
     }
   )
-  testthat::local_mocked_bindings(system2 = function(...) 0L, .package = "base")
+  testthat::local_mocked_bindings(system2 = fake_anonymization_receipt, .package = "base")
   res <- expect_message(
     anonymize_dicom(din, mapping),
     "modify DICOM files in-place"
@@ -57,7 +61,7 @@ test_that("anonymize_dicom returns the exit code invisibly on success", {
       list(available = TRUE, version = "2", path = "py")
     }
   )
-  testthat::local_mocked_bindings(system2 = function(...) 0L, .package = "base")
+  testthat::local_mocked_bindings(system2 = fake_anonymization_receipt, .package = "base")
   res <- suppressMessages(expect_invisible(anonymize_dicom(din, mapping)))
   expect_equal(res, 0L)
 })

@@ -14,6 +14,9 @@ Invisibly returns the validated QC log.
 }
 \description{
 Checks required columns and valid quality values.
+IDs are preserved as text. Invalid or missing quality/identifiers and
+unrecognised segmentation types cause an error. Supported types are \code{sc},
+\code{lesion}, \code{vertebral}, \code{vertebrae} and \code{labels}.
 }
 \examples{
 qc <- tibble::tibble(

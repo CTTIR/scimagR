@@ -23,12 +23,13 @@ Auto-generated if \code{NULL}: \verb{<input>_lesion_seg.nii.gz} in \code{output_
 Defaults to the directory of \code{input}.}
 
 \item{overwrite}{Logical. Re-run if output exists? Default \code{FALSE}
-(idempotent).}
+(valid existing masks are reused; use \code{\link[=sci_process_images]{sci_process_images()}} for
+content-aware checkpointing).}
 
 \item{verbose}{Logical. Print progress. Default \code{TRUE}.}
 
 \item{qc_dir}{Character. If provided, \code{sct_deepseg} also writes its HTML
-QC report to this directory.}
+QC report to this directory after validating the masks.}
 }
 \value{
 Character. Path to output lesion segmentation, or \code{NA} on failure
@@ -43,12 +44,23 @@ mask next to it with the suffix \verb{_sc_seg} (for the default output
 \verb{<input>_lesion_seg.nii.gz} this is \verb{<input>_sc_seg.nii.gz}).
 }
 \examples{
-# Without the Spinal Cord Toolbox: an existing lesion mask is returned as
-# is (here an empty placeholder file).
+# Both existing masks are checked before reuse; an empty lesion is valid.
 dir <- file.path(tempdir(), "sct-lesion-example")
 dir.create(dir, showWarnings = FALSE)
 t2w <- file.path(dir, "sub-01_T2w.nii.gz")
-file.create(t2w, file.path(dir, "sub-01_T2w_lesion_seg.nii.gz"))
+image <- RNifti::asNifti(array(1, c(5, 6, 7)))
+RNifti::pixunits(image) <- "mm"
+RNifti::writeNifti(image, t2w)
+empty <- image
+empty[] <- 0
+RNifti::writeNifti(
+  empty,
+  file.path(dir, "sub-01_T2w_lesion_seg.nii.gz")
+)
+RNifti::writeNifti(
+  image,
+  file.path(dir, "sub-01_T2w_sc_seg.nii.gz")
+)
 sct_segment_lesion(t2w)
 unlink(dir, recursive = TRUE)
 

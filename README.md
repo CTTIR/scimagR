@@ -11,93 +11,203 @@
 
 Zenodo DOI reserved for the release: `10.5281/zenodo.21889958` (not yet published).
 
-The building blocks of a longitudinal MRI and CT analysis in spinal cord
-injury (SCI) research: R wrappers for the Spinal Cord Toolbox (SCT) and DICOM
-tools, SCI-specific clinical metrics, an imaging registry, quality-control
-logs, plots, and a planner that lists the processing steps.
+scimagR connects **imaging registries, quantitative measurements and reviewable
+SCT workflows** for spinal cord injury research. Start with a complete R example,
+then use the same tools to process MRI, inspect segmentations and retain the
+provenance behind every result. DICOM metadata, conversion and targeted header
+pseudonymisation helpers support image preparation.
 
-## Installation
+![Three openly licensed postoperative T2 MRI examples, showing sagittal and axial views with spinal-cord and predicted lesion contours. The predictions have no independent manual lesion reference.](vignettes/figures/showcase/postoperative-mri.png)
 
-Install from GitHub:
+*Real images, explicit limits.* These three postoperative scans were processed
+with SCIsegV2 through scimagR. Overlays show model predictions, not clinically
+approved annotations. Images: Sharafi and Koch, [Instrumented Spinal Cord MRI,
+v1](https://doi.org/10.17632/sjpx7md7cf.1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified into annotated
+slices. [Figure sources and reproduction](https://github.com/CTTIR/scimagR/blob/main/tools/visualization/README.md).
+
+| Start here | Go deeper |
+|---|---|
+| [**Getting started**](https://cttir.github.io/scimagR/articles/getting-started.html): import the bundled synthetic registry, check quality and make your first figures. No SCT installation needed. | [**Deep dive**](https://cttir.github.io/scimagR/articles/deep-dive.html): real MRI results, explicit image execution, reproducible checkpoints and anatomical failure analysis. |
+
+## Install and make your first plot
+
+R 4.1 or later is required. Install the development package from GitHub:
 
 ```r
 # install.packages("pak")
-pak::pak("cttir/scimagR")
+pak::pak("CTTIR/scimagR")
 ```
 
-## Prerequisites
-
-The wrappers for image processing need the following external tools. They
-are optional: the metrics, registry, quality-control and plotting functions
-work without them.
-
-| Tool | Version | Purpose |
-|------|---------|---------|
-| [Spinal Cord Toolbox](https://spinalcordtoolbox.com) | >= 6.4 (6.x and 7.x) | Segmentation, labelling, parameter extraction |
-| [dcm2niix](https://github.com/rordenlab/dcm2niix) | any | DICOM to NIfTI conversion |
-| Python 3 + pydicom | any | DICOM metadata extraction & anonymisation |
-
-Verify installation:
+This example runs entirely in R using the bundled **synthetic** registry:
 
 ```r
 library(scimagR)
+
+registry <- validate_registry(
+  system.file("extdata", "example_registry.csv", package = "scimagR")
+)
+plot_coverage(registry)
+
+# Keep MRI sessions meeting the stated artefact criterion.
+evaluable <- filter_evaluable(registry, max_artifact = 1)
+integrity_summary(registry)
+
+# An illustrative diameter measurement; this is not a patient result.
+compute_mscc(di = 5.2, da = 8.1, db = 8.5)
+```
+
+The getting-started vignette develops this into a full example with coverage,
+longitudinal plots, quality decisions and export:
+
+```r
+vignette("getting-started", package = "scimagR")
+vignette("deep-dive", package = "scimagR")
+```
+
+To install the local HTML vignettes as well, use
+`remotes::install_github("CTTIR/scimagR", build_vignettes = TRUE)`.
+The linked website has the rendered guides without a local vignette build.
+
+## Execute and resume an MRI analysis
+
+Image processing uses separately installed external tools. The registry,
+metrics, QC and plotting functions work without them.
+
+| Tool | Interface | Used for |
+|---|---|---|
+| [Spinal Cord Toolbox](https://spinalcordtoolbox.com) | SCT 6.4 or later; real-data campaign verified with 7.4 | Cord/lesion segmentation, vertebral labelling, morphometry and QC |
+| [dcm2niix](https://github.com/rordenlab/dcm2niix) | Executable on `PATH` | DICOM to NIfTI conversion |
+| [pydicom](https://pydicom.github.io) | Python selected by `PYTHON_BIN` | Metadata and the documented targeted identifier policy |
+
+```r
 check_sct()
 check_dcm2niix()
 check_pydicom()
 ```
 
-## Quick Start
+Select the intended anatomical image explicitly. Run this next example only
+after replacing the path with your T2-weighted NIfTI and installing SCT:
 
 ```r
-library(scimagR)
-
-# 1. Create a new project
-sci_create_project(
-  "~/projects/my-sci-study",
-  title = "Cervical SCI Longitudinal MRI",
-  author = "Your Name"
+images <- data.frame(
+  pat_id = "sub-001", session = "ses-01",
+  input = "raw/sub-001_T2w.nii.gz", contrast = "t2"
 )
+status <- sci_process_images(images, output_dir = "derived")
+status[, c("pat_id", "session", "task", "status", "message")]
 
-# 2. Place DICOMs in data/raw/dicom/, fill registry CSVs
-
-# 3. Plan the processing steps; each row names the function to run
-sci_run_pipeline("~/projects/my-sci-study")
-
-# 4. Run those functions, then see which outputs exist
-sci_pipeline_status("~/projects/my-sci-study")
+# Reuse only checkpoints whose identities and artifact contents still match.
+again <- sci_process_images(images, output_dir = "derived")
+table(again$status)
 ```
 
-`sci_run_pipeline()` is a planner: it does not run the external tools and
-reports every step as `"pending"`. The steps are run with the functions it
-names, for example `sct_segment_sc()`; `sci_pipeline_status()` shows which
-outputs exist.
+The default workflow runs cord segmentation, vertebral labelling, morphometry
+and QC. Lesion segmentation and analysis are explicit optional tasks. Raw images
+remain separate; each attempt retains outputs and diagnostics. Inspect the QC
+images and anatomical levels before interpreting measurements.
 
-## Modules
+![Workflow from selected images through SCT analysis to recorded outputs. Matching receipts permit reuse; changed inputs or damaged outputs require new attempts; dependent tasks remain blocked after failure.](vignettes/figures/showcase/workflow-recovery.png)
 
-| Module | Key Functions | Description |
-|--------|---------------|-------------|
-| **SCT Interface** | `sct_segment_sc()`, `sct_segment_lesion()`, `sct_label_vertebrae()` | Wrappers for SCT segmentation, labelling, QC and morphometry (SCT 6 and 7) |
-| **DICOM Tools** | `extract_dicom_metadata()`, `anonymize_dicom()`, `convert_dcm2niix()` | Metadata extraction, anonymisation, conversion |
-| **SCI Metrics** | `compute_mscc()`, `compute_compression_ratio()`, `classify_phase()` | Domain-specific clinical measures |
-| **Registry** | `create_registry()`, `validate_registry()`, `coverage_matrix()` | Structured time-point tracking |
-| **QC System** | `filter_evaluable()`, `log_exclusion()`, `integrity_summary()` | Artefact grading and exclusion tracking |
-| **Visualisation** | `theme_sci()`, `scale_colour_phase()`, `plot_violin_box()` | Publication-ready figures |
-| **Pipeline** | `sci_run_pipeline()`, `sci_pipeline_status()` | Step plan and output status |
-| **Scaffold** | `sci_create_project()` | Workflowr project setup |
+Use [Execute and resume an MRI workflow](https://cttir.github.io/scimagR/articles/executable-workflow.html)
+for supplied masks, spatial-unit policy and recovery details. For study setup,
+`sci_create_project()` creates a project and `sci_run_pipeline()` returns a
+processing **plan**; the image executor is `sci_process_images()`.
+
+## Explore anatomy in 3D
+
+[![Physical-coordinate reconstruction of subject 15's predicted cord and two predicted lesion components, with a whole-cord view and two rotated lesion views. These are model-derived surfaces without manual lesion truth.](vignettes/figures/showcase/spinal-surfaces.png)](https://cttir.github.io/scimagR/articles/deep-dive.html#reconstruct-and-explore-in-three-dimensions)
+
+[**Open the rotatable 3D view**](https://cttir.github.io/scimagR/articles/deep-dive.html#reconstruct-and-explore-in-three-dimensions)
+to inspect the two predicted layers, hover over physical coordinates and change
+the camera. The [getting-started guide](https://cttir.github.io/scimagR/articles/getting-started.html#explore-the-same-figure-interactively)
+also includes an interactive longitudinal plot. Static figures and data tables
+remain available alongside both widgets.
+
+The bundled mesh example runs without SCT or an MRI download. Install the
+optional `plotly` package, then:
+
+```r
+# install.packages("plotly")
+surfaces <- readRDS(system.file(
+  "extdata", "showcase", "spinal-surfaces.rds", package = "scimagR"
+))
+plot_spinal_3d(surfaces$cord, surfaces$lesion)
+```
+
+For your own segmentation masks, `sci_reconstruct_surface()` uses optional
+`misc3d` to extract unsmoothed surfaces in physical RAS millimetres. Paired
+meshes must share their source grid. The viewer preserves physical proportions;
+a closed field-of-view boundary is not a verified anatomical endpoint. Meshes
+support visual inspection, while voxel/SCT analysis supplies reported volumes.
+The real example is adapted from the same attributed CC BY 4.0 dataset above.
+
+## What the public-data campaign demonstrated
+
+![Per-scan cord overlap from the fixed public MRI panel. Historical manual reference comparisons, secondary resampled comparisons and agreement with automated postoperative references are separated.](vignettes/figures/showcase/cord-agreement.png)
+
+Nine structural scans satisfying the primary physical-grid criterion had median
+full-volume Dice **0.961** (range 0.946–0.976) against historical manual cord
+masks. Three resampled comparisons remain a separate secondary analysis.
+The postoperative comparisons use **automated references** and measure agreement,
+not independent segmentation accuracy. Repeated positions and contrasts do not
+count as independent people, and training overlap is possible or known.
+
+The 10 December 2026 campaign also verified:
+
+| Evidence | Observed result |
+|---|---|
+| Final cord/level/morphometry/QC workflow | 18 MRI scans, 72 completed tasks and 72 fresh-process cache hits |
+| Reproducible image products | All 54 final cord, level and disc images byte-identical to their evaluated earlier outputs |
+| Real postoperative SCI workflow | Three T2 scans, nine completed tasks; no manual lesion truth available |
+| Real DICOM conversion | 140 CT slices; all 36,700,160 stored/rescaled pixel values and spatial positions matched |
+| Package checks | 801 R assertions and 19 Python checks passed; `R CMD check --as-cran`: zero errors and zero warnings; notes are documented in the validation report |
+| R test coverage | 92.88% with tools and 92.82% with optional tools disabled |
+
+**Anatomical review changed the interpretation.** One Philips T2 scan's automatic
+vertebral labels were displaced by up to 64.71 mm. A single manual initialization
+improved correspondence but left errors at several levels. A separate derivation
+using all eight manual disc landmarks produced reference-informed measurements;
+it has no held-out labels. The failed automatic result remains in the evidence.
+The [deep dive](https://cttir.github.io/scimagR/articles/deep-dive.html) explains
+these distinctions and shows the SCI results without turning operational success
+into a clinical accuracy claim.
+
+## Explore the package
+
+| Area | Main functions |
+|---|---|
+| SCT | `sct_segment_sc()`, `sct_segment_lesion()`, `sct_label_vertebrae()`, `sct_analyze_lesion()` |
+| DICOM preparation | `extract_dicom_metadata()`, `anonymize_dicom()`, `convert_dcm2niix()` |
+| Quantitative measures | `compute_mscc()`, `compute_compression_ratio()`, `compute_csa_ratio()`, `classify_phase()` |
+| Registry and QC | `validate_registry()`, `plot_coverage()`, `filter_evaluable()`, `integrity_summary()` |
+| 3D reconstruction and interaction | `sci_reconstruct_surface()`, `plot_spinal_3d()` |
+| Figures and export | `plot_spaghetti()`, `plot_violin_box()`, `plot_forest()`, `theme_sci()`, `save_fig()` |
+| Project and execution | `sci_create_project()`, `sci_run_pipeline()`, `sci_process_images()` |
+
+DICOM pseudonymisation follows a documented limited tag policy; it is not full
+PS3.15 de-identification. Generated QC needs human review. See the
+[function reference](https://cttir.github.io/scimagR/reference/index.html) for
+arguments, return values and validation rules.
 
 ## Citation
+
+For the public-data protocol, quantitative observations, anatomical failures and
+validation limits, see the [SCT integration validation report](https://github.com/CTTIR/scimagR/blob/main/docs/validation/2026-12-10.md).
 
 If you use scimagR in your research, please cite:
 
 ```
 R. Heller (2026). scimagR: Spinal Cord Injury Imaging Pipeline for MRI and
-CT Analysis. R package version 0.2.0.
+CT Analysis. R package version 0.3.0.
 https://github.com/CTTIR/scimagR
 ```
 
 ## Licence
 
-MIT
+The software is MIT-licensed. The postoperative MRI montage and derived 3D
+images and meshes are separately licensed under CC BY 4.0; see their
+[source credits and modification notices](https://github.com/CTTIR/scimagR/blob/main/vignettes/figures/showcase/README.md).
+The bundled scalar example tables retain their [dataset provenance](https://github.com/CTTIR/scimagR/blob/main/inst/extdata/showcase/README.md).
 
 ## Use of LLM tools
 

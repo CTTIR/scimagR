@@ -23,12 +23,13 @@ sct_segment_sc(
 Defaults to the directory of \code{input}.}
 
 \item{overwrite}{Logical. Re-run if output exists? Default \code{FALSE}
-(idempotent).}
+(valid existing masks are reused; use \code{\link[=sci_process_images]{sci_process_images()}} for
+content-aware checkpointing).}
 
 \item{verbose}{Logical. Print progress. Default \code{TRUE}.}
 
 \item{qc_dir}{Character. If provided, \code{sct_deepseg} also writes its HTML
-QC report to this directory.}
+QC report to this directory after validating the masks.}
 }
 \value{
 Character. Path to output segmentation file, or \code{NA} on failure
@@ -41,12 +42,17 @@ uses the task syntax of the installed SCT version
 (\verb{sct_deepseg spinalcord} from SCT 7.0, \verb{sct_deepseg -task seg_sc_contrast_agnostic} before).
 }
 \examples{
-# Without the Spinal Cord Toolbox: an existing output is returned as is,
-# so finished sessions are skipped (here with an empty placeholder file).
+# An existing output is checked for readable voxels and matching geometry.
 dir <- file.path(tempdir(), "sct-seg-example")
 dir.create(dir, showWarnings = FALSE)
 t2w <- file.path(dir, "sub-01_T2w.nii.gz")
-file.create(t2w, file.path(dir, "sub-01_T2w_seg.nii.gz"))
+image <- RNifti::asNifti(array(1, c(5, 6, 7)))
+RNifti::pixunits(image) <- "mm"
+RNifti::writeNifti(image, t2w)
+RNifti::writeNifti(
+  image,
+  file.path(dir, "sub-01_T2w_seg.nii.gz")
+)
 sct_segment_sc(t2w)
 unlink(dir, recursive = TRUE)
 
@@ -55,8 +61,10 @@ unlink(dir, recursive = TRUE)
 # This runs a deep-learning model and can take several minutes.
 sct <- check_sct(verbose = FALSE)
 if (sct$available && interactive()) {
-  pam50_t2 <- file.path(dirname(dirname(sct$path)), "data", "PAM50",
-                        "template", "PAM50_t2.nii.gz")
+  pam50_t2 <- file.path(
+    dirname(dirname(sct$path)), "data", "PAM50",
+    "template", "PAM50_t2.nii.gz"
+  )
   if (file.exists(pam50_t2)) {
     sct_segment_sc(pam50_t2, output_dir = tempdir())
   }

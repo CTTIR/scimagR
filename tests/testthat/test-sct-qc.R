@@ -5,7 +5,8 @@ test_that("sct_generate_qc errors on a missing input", {
   seg <- touch(file.path(dir, "seg.nii.gz"))
   expect_error(
     sct_generate_qc(file.path(dir, "nope.nii.gz"), seg, file.path(dir, "qc"),
-                    verbose = FALSE),
+      verbose = FALSE
+    ),
     "Input file not found"
   )
 })
@@ -15,7 +16,8 @@ test_that("sct_generate_qc errors on a missing segmentation", {
   input <- touch(file.path(dir, "t2.nii.gz"))
   expect_error(
     sct_generate_qc(input, file.path(dir, "nope.nii.gz"), file.path(dir, "qc"),
-                    verbose = FALSE),
+      verbose = FALSE
+    ),
     "Segmentation file not found"
   )
 })
@@ -26,7 +28,10 @@ test_that("sct_generate_qc creates the qc dir and returns the exit code", {
   seg <- touch(file.path(dir, "seg.nii.gz"))
   qc <- file.path(dir, "qc")
   local_mocked_bindings(
-    sct_run = function(cmd, args = character(), ...) list(exit_code = 0L)
+    sct_run = function(cmd, args = character(), ...) {
+      fake_sct_qc(arg_value(args, "-qc"))
+      list(exit_code = 0L)
+    }
   )
   res <- expect_invisible(sct_generate_qc(input, seg, qc, verbose = FALSE))
   expect_true(dir.exists(qc))
@@ -41,11 +46,13 @@ test_that("sct_generate_qc passes the process label through to sct_run", {
   local_mocked_bindings(
     sct_run = function(cmd, args = character(), ...) {
       seen_args <<- args
+      fake_sct_qc(arg_value(args, "-qc"))
       list(exit_code = 0L)
     }
   )
   sct_generate_qc(input, seg, file.path(dir, "qc"),
-                  process = "my_process", verbose = FALSE)
+    process = "my_process", verbose = FALSE
+  )
   expect_true("my_process" %in% seen_args)
 })
 
@@ -68,8 +75,10 @@ test_that("sct_generate_qc defaults to a process sct_qc accepts", {
   sct_generate_qc(input, seg, file.path(dir, "qc"), verbose = FALSE)
   expect_equal(arg_value(rec$calls[[1]]$args, "-p"), "sct_deepseg_sc")
   # The former default "sct_deepseg" is not an sct_qc process.
-  sct_generate_qc(input, seg, file.path(dir, "qc"), process = "sct_deepseg",
-                  verbose = FALSE)
+  sct_generate_qc(input, seg, file.path(dir, "qc"),
+    process = "sct_deepseg",
+    verbose = FALSE
+  )
   expect_equal(arg_value(rec$calls[[2]]$args, "-p"), "sct_deepseg_sc")
 })
 
@@ -80,8 +89,9 @@ test_that("sct_generate_qc builds a lesion report with -d and -plane", {
   les <- touch(file.path(dir, "t2_lesion_seg.nii.gz"))
   rec <- local_fake_sct()
   sct_generate_qc(input, seg, file.path(dir, "qc"),
-                  process = "sct_deepseg_lesion", lesion = les,
-                  plane = "axial", verbose = FALSE)
+    process = "sct_deepseg_lesion", lesion = les,
+    plane = "axial", verbose = FALSE
+  )
   args <- rec$calls[[1]]$args
   expect_equal(arg_value(args, "-s"), seg)
   expect_equal(arg_value(args, "-d"), les)
@@ -94,13 +104,15 @@ test_that("sct_generate_qc requires the lesion mask for a lesion report", {
   seg <- touch(file.path(dir, "seg.nii.gz"))
   expect_error(
     sct_generate_qc(input, seg, file.path(dir, "qc"),
-                    process = "sct_deepseg_lesion", verbose = FALSE),
+      process = "sct_deepseg_lesion", verbose = FALSE
+    ),
     class = "scimagR_error_input"
   )
   expect_error(
     sct_generate_qc(input, seg, file.path(dir, "qc"),
-                    process = "sct_deepseg_lesion",
-                    lesion = file.path(dir, "nope.nii.gz"), verbose = FALSE),
+      process = "sct_deepseg_lesion",
+      lesion = file.path(dir, "nope.nii.gz"), verbose = FALSE
+    ),
     "Lesion file not found"
   )
   expect_error(

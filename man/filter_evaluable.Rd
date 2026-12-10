@@ -8,7 +8,8 @@ filter_evaluable(
   df,
   max_artifact = 2,
   modalities = c("MRT", "CT+MRT"),
-  verbose = TRUE
+  verbose = TRUE,
+  missing_artifact = c("exclude", "include", "error")
 )
 }
 \arguments{
@@ -20,6 +21,9 @@ filter_evaluable(
 Default \code{c("MRT", "CT+MRT")}.}
 
 \item{verbose}{Logical. Print exclusion summary. Default \code{TRUE}.}
+
+\item{missing_artifact}{How to handle unknown artefact grades: \code{"exclude"}
+(default), \code{"include"}, or \code{"error"}. Invalid grades are always rejected.}
 }
 \value{
 Filtered data frame.

@@ -2,8 +2,10 @@
 
 test_that("extract_dicom_metadata errors when the DICOM dir is missing", {
   expect_error(
-    extract_dicom_metadata(file.path(tempdir(), "no-dicom-xyz"),
-                           file.path(tempdir(), "m.csv")),
+    extract_dicom_metadata(
+      file.path(tempdir(), "no-dicom-xyz"),
+      file.path(tempdir(), "m.csv")
+    ),
     "DICOM directory not found"
   )
 })
@@ -15,8 +17,10 @@ test_that("extract_dicom_metadata errors when pydicom is unavailable", {
       list(available = FALSE, version = NA, path = NA)
     }
   )
-  expect_error(extract_dicom_metadata(dir, file.path(dir, "m.csv")),
-               "pydicom is required")
+  expect_error(
+    extract_dicom_metadata(dir, file.path(dir, "m.csv")),
+    "pydicom is required"
+  )
 })
 
 test_that("extract_dicom_metadata creates the output dir, returns the csv", {
@@ -27,7 +31,7 @@ test_that("extract_dicom_metadata creates the output dir, returns the csv", {
       list(available = TRUE, version = "2", path = "py")
     }
   )
-  testthat::local_mocked_bindings(system2 = function(...) 0L, .package = "base")
+  testthat::local_mocked_bindings(system2 = fake_metadata_output, .package = "base")
   res <- expect_invisible(extract_dicom_metadata(din, out))
   expect_equal(res, out)
   expect_true(dir.exists(dirname(out)))

@@ -19,6 +19,11 @@ Updated QC log tibble.
 \description{
 Adds one or more QC entries to a QC log.
 }
+\details{
+Saving uses an exclusive directory lock and an atomic replacement.
+If a file already exists, it must match \code{qc_log}; otherwise the caller
+must reload it before appending, preventing a stale writer losing entries.
+}
 \examples{
 qc <- create_qc_log()
 entry <- tibble::tibble(

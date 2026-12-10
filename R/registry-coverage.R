@@ -21,6 +21,7 @@ coverage_matrix <- function(registry) {
   if (length(missing_cols) > 0) {
     cli::cli_abort("Registry missing columns: {.field {missing_cols}}")
   }
+  registry <- check_registry_ids(registry, unique_sessions = TRUE)
 
   registry |>
     dplyr::select(dplyr::all_of(c("pat_id", "session", "modality"))) |>
@@ -54,6 +55,7 @@ plot_coverage <- function(registry) {
   if (length(missing_cols) > 0) {
     cli::cli_abort("Registry missing columns: {.field {missing_cols}}")
   }
+  registry <- check_registry_ids(registry, unique_sessions = TRUE)
 
   p <- ggplot2::ggplot(
     registry,
