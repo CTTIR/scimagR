@@ -1,4 +1,5 @@
 url: https://cttir.github.io/scimagR/
+destination: _site
 
 template:
   includes:
@@ -9,6 +10,20 @@ template:
 
 development:
   mode: auto
+
+articles:
+  - title: Learn scimagR
+    navbar: Learn
+    contents:
+      - getting-started
+      - deep-dive
+      - figure-code
+  - title: Workflows and interfaces
+    navbar: Workflows
+    contents:
+      - executable-workflow
+      - pipeline-walkthrough
+      - sct-interface
 
 reference:
   - title: Spinal Cord Toolbox
@@ -57,6 +72,8 @@ reference:
       - plot_violin_box
       - plot_spaghetti
       - plot_forest
+      - sci_reconstruct_surface
+      - plot_spinal_3d
       - scale_phase
       - scale_artifact
       - scale_modality
@@ -67,6 +84,7 @@ reference:
     contents:
       - sci_create_project
       - sci_run_pipeline
+      - sci_process_images
       - sci_pipeline_status
       - save_fig
       - save_table

@@ -25,10 +25,15 @@ test_that("check_pydicom returns correct structure", {
 # --- verbose + available-branch coverage ---
 
 test_that("check_sct reports success when a version is resolvable", {
-  fake_exe <- normalizePath(Sys.which("Rscript")[[1]], winslash = "/",
-                            mustWork = FALSE)
+  fake_exe <- normalizePath(Sys.which("Rscript")[[1]],
+    winslash = "/",
+    mustWork = FALSE
+  )
   skip_if(!nzchar(fake_exe), "Rscript not resolvable")
-  local_mocked_bindings(sct_find_executable = function(cmd) fake_exe)
+  local_mocked_bindings(
+    sct_find_executable = function(cmd) fake_exe,
+    sct_probe = function(...) list(ok = TRUE, output = "7.4")
+  )
   res <- check_sct(verbose = FALSE)
   expect_true(res$available)
   expect_false(is.na(res$version))
@@ -41,10 +46,15 @@ test_that("check_sct prints a danger message when SCT is missing", {
 })
 
 test_that("check_sct prints success message when verbose and available", {
-  fake_exe <- normalizePath(Sys.which("Rscript")[[1]], winslash = "/",
-                            mustWork = FALSE)
+  fake_exe <- normalizePath(Sys.which("Rscript")[[1]],
+    winslash = "/",
+    mustWork = FALSE
+  )
   skip_if(!nzchar(fake_exe), "Rscript not resolvable")
-  local_mocked_bindings(sct_find_executable = function(cmd) fake_exe)
+  local_mocked_bindings(
+    sct_find_executable = function(cmd) fake_exe,
+    sct_probe = function(...) list(ok = TRUE, output = "7.4")
+  )
   expect_message(check_sct(verbose = TRUE), "SCT found")
 })
 
@@ -63,8 +73,10 @@ test_that("check_pydicom prints a danger message when missing", {
 })
 
 test_that("check_pydicom reports success when pydicom version is returned", {
-  fake_exe <- normalizePath(Sys.which("Rscript")[[1]], winslash = "/",
-                            mustWork = FALSE)
+  fake_exe <- normalizePath(Sys.which("Rscript")[[1]],
+    winslash = "/",
+    mustWork = FALSE
+  )
   skip_if(!nzchar(fake_exe), "Rscript not resolvable")
   testthat::local_mocked_bindings(
     Sys.which = function(...) fake_exe, .package = "base"
@@ -78,8 +90,10 @@ test_that("check_pydicom reports success when pydicom version is returned", {
 })
 
 test_that("check_pydicom marks unavailable when python errors out", {
-  fake_exe <- normalizePath(Sys.which("Rscript")[[1]], winslash = "/",
-                            mustWork = FALSE)
+  fake_exe <- normalizePath(Sys.which("Rscript")[[1]],
+    winslash = "/",
+    mustWork = FALSE
+  )
   skip_if(!nzchar(fake_exe), "Rscript not resolvable")
   testthat::local_mocked_bindings(
     Sys.which = function(...) fake_exe, .package = "base"

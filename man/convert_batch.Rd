@@ -9,7 +9,8 @@ convert_batch(
   dicom_root,
   nifti_root,
   compress = TRUE,
-  verbose = TRUE
+  verbose = TRUE,
+  overwrite = FALSE
 )
 }
 \arguments{
@@ -22,6 +23,8 @@ convert_batch(
 \item{compress}{Logical. Gzip output. Default \code{TRUE}.}
 
 \item{verbose}{Logical. Print progress. Default \code{TRUE}.}
+
+\item{overwrite}{Replace conflicting conversion outputs. Default \code{FALSE}.}
 }
 \value{
 Tibble with columns: \code{pat_id}, \code{session}, \code{status}, \code{n_files}.

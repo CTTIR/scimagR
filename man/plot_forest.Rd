@@ -8,7 +8,8 @@ plot_forest(estimates_df, xlab = "Estimate", title = NULL, vline = 0)
 }
 \arguments{
 \item{estimates_df}{Data frame with columns: \code{model}, \code{estimate},
-\code{ci_lower}, \code{ci_upper}.}
+\code{ci_lower}, \code{ci_upper}. Model labels must be unique and nonmissing;
+estimates and interval bounds must be finite, with lower <= upper.}
 
 \item{xlab}{Character. X-axis label. Default \code{"Estimate"}.}
 

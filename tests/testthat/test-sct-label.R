@@ -23,7 +23,8 @@ test_that("sct_label_vertebrae validates argument types", {
   input <- touch(file.path(dir, "t2.nii.gz"))
   seg <- touch(file.path(dir, "seg.nii.gz"))
   expect_error(sct_label_vertebrae(c(input, input), seg, verbose = FALSE),
-               class = "scimagR_error_input")
+    class = "scimagR_error_input"
+  )
 })
 
 test_that("sct_label_vertebrae is idempotent when output exists", {
@@ -31,9 +32,12 @@ test_that("sct_label_vertebrae is idempotent when output exists", {
   input <- touch(file.path(dir, "sub-01.nii.gz"))
   seg <- touch(file.path(dir, "sub-01_seg.nii.gz"))
   out <- touch(file.path(dir, "sub-01_seg_labeled.nii.gz"))
+  touch(file.path(dir, "sub-01_seg_labeled_discs.nii.gz"))
   rec <- local_fake_sct()
-  expect_equal(normalizePath(sct_label_vertebrae(input, seg, verbose = FALSE)),
-               normalizePath(out))
+  expect_equal(
+    normalizePath(sct_label_vertebrae(input, seg, verbose = FALSE)),
+    normalizePath(out)
+  )
   expect_length(rec$calls, 0)
 })
 
@@ -73,8 +77,10 @@ test_that("sct_label_vertebrae warns and returns NA without output", {
   input <- touch(file.path(dir, "sub-01.nii.gz"))
   seg <- touch(file.path(dir, "sub-01_seg.nii.gz"))
   local_fake_sct(write = FALSE)
-  expect_warning(res <- sct_label_vertebrae(input, seg, verbose = FALSE),
-                 "did not write")
+  expect_warning(
+    res <- sct_label_vertebrae(input, seg, verbose = FALSE),
+    "did not write"
+  )
   expect_true(is.na(res))
 })
 

@@ -1,8 +1,11 @@
 #' Create a New SCI MRI/CT Analysis Project
 #'
-#' Sets up a complete workflowr project with full directory structure,
+#' Sets up a workflowr-compatible project skeleton with directory structure,
 #' pre-configured YAML files, template Rmd files, CSV templates, and
 #' a `.gitignore` tuned for neuroimaging projects.
+#' It creates `.here` and an RStudio project file but does not initialise Git
+#' or publish a workflowr site. Configuration uses the created absolute root,
+#' independent of the calling directory; set `SCIMAGR_PROJECT` after moving it.
 #'
 #' @param path Character. Directory for the new project.
 #' @param title Character. Project title.
@@ -15,7 +18,8 @@
 #' proj <- file.path(tempdir(), "my-sci-study")
 #' sci_create_project(proj,
 #'   title = "Cervical SCI Longitudinal MRI Analysis",
-#'   author = "Jane Doe", open = FALSE)
+#'   author = "Jane Doe", open = FALSE
+#' )
 #' list.files(proj)
 #' unlink(proj, recursive = TRUE)
 sci_create_project <- function(path,
@@ -24,6 +28,20 @@ sci_create_project <- function(path,
                                seed = 20260411L,
                                open = TRUE) {
   rlang::check_required(path)
+  for (name in c("path", "title", "author")) {
+    value <- get(name)
+    if (!is.character(value) || length(value) != 1L || is.na(value) ||
+      !nzchar(value)) {
+      cli::cli_abort("{.arg {name}} must be one nonempty string.")
+    }
+  }
+  if (!is.numeric(seed) || length(seed) != 1L || is.na(seed) ||
+    !is.finite(seed) || seed < 0 || seed > .Machine$integer.max ||
+    seed != round(seed)) {
+    cli::cli_abort("{.arg seed} must be a nonnegative integer.")
+  }
+  yaml_string <- function(x) as.character(jsonlite::toJSON(x, auto_unbox = TRUE))
+  comment_text <- function(x) gsub("[\r\n]", " ", x)
 
   if (dir.exists(path)) {
     cli::cli_abort("Directory already exists: {.path {path}}")
@@ -50,8 +68,21 @@ sci_create_project <- function(path,
   )
 
   for (d in dirs) {
-    dir.create(file.path(path, d), recursive = TRUE, showWarnings = FALSE)
+    target <- file.path(path, d)
+    if (!dir.create(target, recursive = TRUE, showWarnings = FALSE) &&
+      !dir.exists(target)) {
+      cli::cli_abort("Cannot create {.path {target}}.")
+    }
   }
+  path <- normalizePath(path, winslash = "/", mustWork = TRUE)
+  writeLines(character(), file.path(path, ".here"))
+  writeLines(
+    c(
+      "Version: 1.0", "", "RestoreWorkspace: No", "SaveWorkspace: No",
+      "AlwaysSaveHistory: No", "Encoding: UTF-8"
+    ),
+    file.path(path, "study.Rproj")
+  )
   cli::cli_alert_success("Directory structure created.")
 
   # CSV templates shipped with the package
@@ -69,10 +100,10 @@ sci_create_project <- function(path,
   # _site.yml
   writeLines(
     c(
-      glue::glue('name: "{title}"'),
+      paste0("name: ", yaml_string(title)),
       "output_dir: ../docs",
       "navbar:",
-      glue::glue('  title: "{title}"'),
+      paste0("  title: ", yaml_string(title)),
       "  left:",
       '    - text: "Home"',
       "      href: index.html",
@@ -122,26 +153,30 @@ sci_create_project <- function(path,
   writeLines(
     c(
       "# Project configuration",
-      glue::glue("# {title}"),
-      glue::glue("# Author: {author}"),
+      paste0("# ", comment_text(title)),
+      paste0("# Author: ", comment_text(author)),
       glue::glue("# Seed: {seed}"),
       "",
       "library(scimagR)",
       "library(dplyr)",
       "library(ggplot2)",
       "",
-      "# Paths",
-      'dir_data    <- here::here("data")',
-      'dir_raw     <- here::here("data", "raw")',
-      'dir_nifti   <- here::here("data", "nifti")',
-      'dir_meta    <- here::here("data", "metadata")',
-      'dir_seg     <- here::here("data", "segmentations")',
-      'dir_params  <- here::here("data", "parameters")',
-      'dir_qc      <- here::here("data", "qc")',
-      'dir_results <- here::here("results")',
-      'dir_figs    <- here::here("results", "figures")',
-      'dir_tables  <- here::here("results", "tables")',
-      'dir_models  <- here::here("results", "models")',
+      "# Paths; set SCIMAGR_PROJECT after relocating this project.",
+      paste0(
+        "project_root <- normalizePath(Sys.getenv(\"SCIMAGR_PROJECT\", ",
+        encodeString(path, quote = '"'), "), mustWork = TRUE)"
+      ),
+      'dir_data    <- file.path(project_root, "data")',
+      'dir_raw     <- file.path(project_root, "data", "raw")',
+      'dir_nifti   <- file.path(project_root, "data", "nifti")',
+      'dir_meta    <- file.path(project_root, "data", "metadata")',
+      'dir_seg     <- file.path(project_root, "data", "segmentations")',
+      'dir_params  <- file.path(project_root, "data", "parameters")',
+      'dir_qc      <- file.path(project_root, "data", "qc")',
+      'dir_results <- file.path(project_root, "results")',
+      'dir_figs    <- file.path(project_root, "results", "figures")',
+      'dir_tables  <- file.path(project_root, "results", "tables")',
+      'dir_models  <- file.path(project_root, "results", "models")',
       "",
       "# Theme & palettes",
       "ggplot2::theme_set(theme_sci())",
@@ -173,7 +208,7 @@ sci_create_project <- function(path,
     rmd_content <- c(
       "---",
       glue::glue('title: "{rmd_title}"'),
-      glue::glue('author: "{author}"'),
+      paste0("author: ", yaml_string(author)),
       glue::glue("date: \"`r Sys.Date()`\""),
       "output: workflowr::wflow_html",
       "---",
@@ -191,12 +226,13 @@ sci_create_project <- function(path,
   }
 
   # CSV templates (header-only), shipped in inst/templates
-  file.copy(
+  copied <- file.copy(
     file.path(template_dir, c(
       "imaging_registry.csv", "clinical_data.csv", "qc_segmentation_log.csv"
     )),
     file.path(path, "data", "metadata")
   )
+  if (!all(copied)) cli::cli_abort("Could not copy the registry and QC templates.")
 
   # .gitignore
   writeLines(

@@ -35,6 +35,8 @@ df <- data.frame(
   phase = classify_phase(rep(c(5, 40, 400), each = 10)),
   mscc = c(rnorm(10, 30, 8), rnorm(10, 22, 6), rnorm(10, 15, 5))
 )
-plot_violin_box(df, x = "phase", y = "mscc", fill = "phase",
-                ylab = "MSCC (\%)")
+plot_violin_box(df,
+  x = "phase", y = "mscc", fill = "phase",
+  ylab = "MSCC (\%)"
+)
 }

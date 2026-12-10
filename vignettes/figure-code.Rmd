@@ -1,0 +1,119 @@
+---
+title: "Reproduce the MRI and 3D figures with ggplot2"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+    css: showcase.css
+vignette: >
+  %\VignetteIndexEntry{Reproduce the MRI and 3D figures with ggplot2}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+resource_files:
+  - showcase.css
+---
+
+Both the annotated MRI montage and the static three-dimensional reconstruction
+are drawn with **ggplot2** and assembled with **patchwork**. The six displayed
+MRI crops, paired masks and physical-coordinate meshes are bundled with scimagR,
+so these examples run offline without downloading MRI volumes or installing SCT.
+
+The figures use `theme_sci()` with the [themakR](https://cttir.github.io/themakR/)
+page colour (`#FAFAFA`), text (`#212121`), blue (`#1565C0`) and the CTTIR clinical
+orange (`#D55E00`). Inter matches the website; a standard sans-serif font keeps
+the example portable on computers without Inter. Plot backgrounds remain light
+in both website colour modes, preserving the image intensities and overlay colours.
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE,
+                      fig.width = 10.5, dpi = 120, out.width = "100%")
+```
+
+## Load the exact rendering functions
+
+Install the optional `patchwork` package first if needed. The complete script is
+installed with scimagR and available as [R source on GitHub](https://github.com/CTTIR/scimagR/blob/main/inst/examples/showcase-figures.R).
+
+```{r figure-setup}
+library(scimagR)
+library(ggplot2)
+# install.packages("patchwork")
+source(system.file("examples", "showcase-figures.R", package = "scimagR"))
+
+example_dir <- system.file("extdata", "showcase", package = "scimagR")
+font <- "sans"
+# Use font <- "Inter" to match the website exports when Inter is installed.
+```
+
+## MRI annotations
+
+```{r mri-figure, fig.height = 8.4, fig.alt = "Sagittal and axial MRI crops for subjects 15, 16 and 25. Solid blue contours mark predicted cord; dashed orange contours and shading mark predicted lesion."}
+slices <- readRDS(file.path(example_dir, "mri-slices.rds"))
+mri_figure <- plot_mri_showcase(slices, font = font)
+mri_figure
+```
+
+`geom_raster()` draws the original pixels, `geom_tile()` shades predicted lesion
+voxels, and `geom_contour()` draws masks at 0.5. `coord_equal()` preserves physical
+proportions using millimetre coordinates. The axial slice contains the most
+predicted lesion voxels; the sagittal slice passes through the lesion voxel
+nearest its axial centroid. Each crop is windowed to its own 1st–99th intensity
+percentiles. No interpolation, smoothing or new inference is performed here.
+
+These are SCIsegV2 predictions, with no independent manual lesion reference.
+The source is Azadeh Sharafi and Kevin Koch (2024), *Dataset of Instrumented Spinal
+Cord T1/T2-weighted MRI Scans*, [Mendeley Data V1](https://doi.org/10.17632/sjpx7md7cf.1),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The crops retain source
+hashes, selected indices and coordinates. To recreate them from the original
+volumes, use the [preparation script and manifest instructions](https://github.com/CTTIR/scimagR/blob/main/tools/visualization/README.md).
+
+## Three-dimensional reconstruction
+
+```{r surface-figure, fig.height = 6.8, fig.alt = "Blue cord surface with orange lesion overlay, followed by two rotated orange lesion detail views. Separate scale bars show 50 mm for the overview and 5 mm for the details."}
+surfaces <- readRDS(file.path(example_dir, "spinal-surfaces.rds"))
+surface_figure <- plot_surface_showcase(surfaces, font = font)
+surface_figure
+```
+
+The mesh was reconstructed with `sci_reconstruct_surface()` at level 0.5 in
+physical RAS millimetres. `project_surface()` rotates those coordinates with an
+orthonormal camera basis and orders triangles by depth. `geom_polygon()` draws
+them with directional shading; `coord_equal()` retains a common physical scale
+along the projected axes. All triangles are retained. The cord is translucent,
+with the lesion explicitly drawn over it for visibility. This overlay is for
+location review, rather than a volumetric transparency calculation.
+
+The overview and details have different magnifications, shown by their scale
+bars. Mesh extents are distances, not voxel volumes. Boundary caps describe the
+image field of view, not anatomical endpoints. The same CC BY 4.0 source and
+model-prediction limits apply to these derived surfaces.
+
+The [interactive version](deep-dive.html#reconstruct-and-explore-in-three-dimensions)
+uses `plot_spinal_3d()` and Plotly to rotate the actual mesh. The static figure
+above is rendered entirely with ggplot2.
+
+## Save the figures
+
+```{r save-figures, eval = FALSE}
+ggsave("postoperative-mri.png", mri_figure,
+       width = 10.5, height = 8.4, dpi = 180, bg = "#FAFAFA")
+ggsave("spinal-surfaces.png", surface_figure,
+       width = 10.5, height = 6.8, dpi = 180, bg = "#FAFAFA")
+# Use a .svg filename for a vector export (requires svglite).
+```
+
+From a repository checkout, the same functions recreate all five documentation
+figures as PNG and SVG:
+
+```sh
+Rscript tools/visualization/render_showcase.R
+```
+
+## Complete ggplot source
+
+<details>
+<summary>Show the full rendering code, including projection and theme</summary>
+
+```{r full-rendering-source, eval = FALSE, code = readLines(system.file("examples", "showcase-figures.R", package = "scimagR"))}
+```
+
+</details>

@@ -54,6 +54,7 @@ requested step is reported as \code{"pending"} (step 2 as \code{"skipped"} unles
 \code{anonymize = TRUE}), whatever its state on disk. Run the function named
 in each row to perform the step, and use \code{\link[=sci_pipeline_status]{sci_pipeline_status()}} to see
 which outputs exist.
+For actual execution with checked checkpoints, use \code{\link[=sci_process_images]{sci_process_images()}}.
 }
 \examples{
 proj <- file.path(tempdir(), "pipeline-study")

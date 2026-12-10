@@ -20,8 +20,10 @@
 #'   phase = classify_phase(rep(c(5, 40, 400), each = 10)),
 #'   mscc = c(rnorm(10, 30, 8), rnorm(10, 22, 6), rnorm(10, 15, 5))
 #' )
-#' plot_violin_box(df, x = "phase", y = "mscc", fill = "phase",
-#'                 ylab = "MSCC (%)")
+#' plot_violin_box(df,
+#'   x = "phase", y = "mscc", fill = "phase",
+#'   ylab = "MSCC (%)"
+#' )
 plot_violin_box <- function(df, x, y, fill = x, title = NULL, ylab = y) {
   rlang::check_required(df)
   rlang::check_required(x)
@@ -63,8 +65,10 @@ plot_violin_box <- function(df, x, y, fill = x, title = NULL, ylab = y) {
 #'   csa = c(72, 68, 65, 70, 69, 66, 75, 70, 64),
 #'   phase = rep(c("acute", "subacute", "intermediate"), times = 3)
 #' )
-#' plot_spaghetti(df, x = "days_post_trauma", y = "csa",
-#'                group = "pat_id", colour = "phase", smoother = FALSE)
+#' plot_spaghetti(df,
+#'   x = "days_post_trauma", y = "csa",
+#'   group = "pat_id", colour = "phase", smoother = FALSE
+#' )
 plot_spaghetti <- function(df, x, y, group, colour = NULL,
                            smoother = TRUE, title = NULL) {
   rlang::check_required(df)
@@ -104,7 +108,8 @@ plot_spaghetti <- function(df, x, y, group, colour = NULL,
 #' intervals. Useful for sensitivity analysis comparisons.
 #'
 #' @param estimates_df Data frame with columns: `model`, `estimate`,
-#'   `ci_lower`, `ci_upper`.
+#'   `ci_lower`, `ci_upper`. Model labels must be unique and nonmissing;
+#'   estimates and interval bounds must be finite, with lower <= upper.
 #' @param xlab Character. X-axis label. Default `"Estimate"`.
 #' @param title Character. Plot title. Default `NULL`.
 #' @param vline Numeric. Position of reference line. Default `0`.
@@ -126,6 +131,23 @@ plot_forest <- function(estimates_df, xlab = "Estimate", title = NULL,
   missing_cols <- setdiff(required_cols, names(estimates_df))
   if (length(missing_cols) > 0) {
     cli::cli_abort("estimates_df missing columns: {.field {missing_cols}}")
+  }
+  labels <- as.character(estimates_df$model)
+  if (!length(labels) || anyNA(labels) || any(!nzchar(trimws(labels))) ||
+    anyDuplicated(labels)) {
+    cli::cli_abort("Model labels must be unique, nonempty and nonmissing.")
+  }
+  for (name in c("estimate", "ci_lower", "ci_upper")) {
+    value <- estimates_df[[name]]
+    if (!is.numeric(value) || any(!is.finite(value))) {
+      cli::cli_abort("{.field {name}} must contain finite numeric values.")
+    }
+  }
+  if (any(estimates_df$ci_lower > estimates_df$ci_upper)) {
+    cli::cli_abort("Confidence interval lower bounds must not exceed upper bounds.")
+  }
+  if (!is.numeric(vline) || length(vline) != 1L || !is.finite(vline)) {
+    cli::cli_abort("{.arg vline} must be one finite numeric value.")
   }
 
   estimates_df$model <- factor(

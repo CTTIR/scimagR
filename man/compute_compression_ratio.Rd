@@ -20,6 +20,7 @@ Calculates the anteroposterior compression ratio of the spinal cord, the
 ratio of its anterior-posterior (sagittal) diameter to its transverse
 diameter (Ogino et al. 1983). Vectorised over both arguments; an
 argument of length 1 is recycled, other length mismatches are an error.
+Observed measurements must be finite and nonnegative; invalid values error.
 }
 \examples{
 compute_compression_ratio(ap = 6.5, transverse = 12.0)

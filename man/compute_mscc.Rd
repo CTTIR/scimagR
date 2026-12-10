@@ -27,6 +27,8 @@ All arguments are vectorised, so the function can be used inside
 \code{\link[dplyr:mutate]{dplyr::mutate()}} on registry columns. An argument of length 1 is
 recycled to the length of the others; any other mismatch of lengths is
 an error.
+Observed measurements must be finite and nonnegative; invalid values are
+rejected. Missing values propagate. Values are not clipped to 0--100 percent.
 }
 \examples{
 compute_mscc(di = 5.2, da = 8.1, db = 8.5)

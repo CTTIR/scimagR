@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='756.00pt' height='381.60pt' viewBox='0 0 756.00 381.60'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FAFAFA;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3NTYuMDB8MC4wMHwzODEuNjA='>
+    <rect x='0.00' y='0.00' width='756.00' height='381.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3NTYuMDB8MC4wMHwzODEuNjA=)'>
+<rect x='0.00' y='0.00' width='756.00' height='381.60' style='stroke-width: 1.16; stroke: none; fill: #FAFAFA;' />
+</g>
+<defs>
+  <clipPath id='cpMTEuOTZ8NzQ0LjA0fDU2LjMxfDM0OC4yNg=='>
+    <rect x='11.96' y='56.31' width='732.09' height='291.95' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTEuOTZ8NzQ0LjA0fDU2LjMxfDM0OC4yNg==)'>
+<rect x='11.96' y='56.31' width='732.09' height='291.95' style='stroke-width: 1.16; stroke: none; fill: #FAFAFA;' />
+<line x1='212.41' y1='173.09' x2='282.13' y2='121.19' style='stroke-width: 1.16; stroke: #555555; stroke-linecap: butt;' />
+<polyline points='279.89,126.39 282.13,121.19 276.50,121.85 ' style='stroke-width: 1.16; stroke: #555555; stroke-linecap: butt;' />
+<line x1='212.41' y1='199.04' x2='282.13' y2='250.94' style='stroke-width: 1.16; stroke: #555555; stroke-linecap: butt;' />
+<polyline points='276.50,250.28 282.13,250.94 279.89,245.74 ' style='stroke-width: 1.16; stroke: #555555; stroke-linecap: butt;' />
+<line x1='473.87' y1='237.97' x2='543.59' y2='153.63' style='stroke-width: 1.16; stroke: #555555; stroke-linecap: butt;' />
+<polyline points='542.65,159.22 543.59,153.63 538.28,155.61 ' style='stroke-width: 1.16; stroke: #555555; stroke-linecap: butt;' />
+<line x1='473.87' y1='263.92' x2='543.59' y2='302.84' style='stroke-width: 1.16; stroke: #555555; stroke-linecap: butt;' />
+<polyline points='537.92,302.93 543.59,302.84 540.69,297.98 ' style='stroke-width: 1.16; stroke: #555555; stroke-linecap: butt;' />
+<rect x='20.67' y='153.63' width='191.74' height='64.88' style='stroke-width: 1.28; stroke: #555555; stroke-linecap: butt; stroke-linejoin: miter; fill: #E9E9E9;' />
+<rect x='282.13' y='88.75' width='191.74' height='64.88' style='stroke-width: 1.28; stroke: #1565C0; stroke-linecap: butt; stroke-linejoin: miter; fill: #E9E9E9;' />
+<rect x='282.13' y='218.50' width='191.74' height='64.88' style='stroke-width: 1.28; stroke: #1565C0; stroke-linecap: butt; stroke-linejoin: miter; fill: #E9E9E9;' />
+<rect x='543.59' y='121.19' width='191.74' height='64.88' style='stroke-width: 1.28; stroke: #1565C0; stroke-linecap: butt; stroke-linejoin: miter; fill: #E9E9E9;' />
+<rect x='543.59' y='270.41' width='191.74' height='64.88' style='stroke-width: 1.28; stroke: #D55E00; stroke-linecap: butt; stroke-linejoin: miter; fill: #E9E9E9;' />
+<text x='116.54' y='175.62' text-anchor='middle' style='font-size: 10.53px; font-weight: bold; font-family: "Inter";' textLength='90.59px' lengthAdjust='spacingAndGlyphs'>Check the receipt</text>
+<text x='378.00' y='110.74' text-anchor='middle' style='font-size: 10.53px; font-weight: bold; font-family: "Inter";' textLength='93.08px' lengthAdjust='spacingAndGlyphs'>Reuse the outputs</text>
+<text x='378.00' y='240.50' text-anchor='middle' style='font-size: 10.53px; font-weight: bold; font-family: "Inter";' textLength='95.08px' lengthAdjust='spacingAndGlyphs'>Run a new attempt</text>
+<text x='639.46' y='143.18' text-anchor='middle' style='font-size: 10.53px; font-weight: bold; font-family: "Inter";' textLength='85.25px' lengthAdjust='spacingAndGlyphs'>Publish a receipt</text>
+<text x='639.46' y='292.40' text-anchor='middle' style='font-size: 10.53px; font-weight: bold; font-family: "Inter";' textLength='104.55px' lengthAdjust='spacingAndGlyphs'>Keep the prior result</text>
+<text x='116.54' y='192.55' text-anchor='middle' style='font-size: 9.10px; font-family: "Inter";' textLength='108.30px' lengthAdjust='spacingAndGlyphs'>Inputs, settings, software</text>
+<text x='116.54' y='205.66' text-anchor='middle' style='font-size: 9.10px; font-family: "Inter";' textLength='79.62px' lengthAdjust='spacingAndGlyphs'>and output hashes</text>
+<text x='378.00' y='134.23' text-anchor='middle' style='font-size: 9.10px; font-family: "Inter";' textLength='100.27px' lengthAdjust='spacingAndGlyphs'>Return cached artifacts</text>
+<text x='378.00' y='257.43' text-anchor='middle' style='font-size: 9.10px; font-family: "Inter";' textLength='92.30px' lengthAdjust='spacingAndGlyphs'>Write files and logs in</text>
+<text x='378.00' y='270.54' text-anchor='middle' style='font-size: 9.10px; font-family: "Inter";' textLength='102.00px' lengthAdjust='spacingAndGlyphs'>a new attempt directory</text>
+<text x='639.46' y='160.11' text-anchor='middle' style='font-size: 9.10px; font-family: "Inter";' textLength='112.03px' lengthAdjust='spacingAndGlyphs'>Validated outputs become</text>
+<text x='639.46' y='173.22' text-anchor='middle' style='font-size: 9.10px; font-family: "Inter";' textLength='97.39px' lengthAdjust='spacingAndGlyphs'>the current checkpoint</text>
+<text x='639.46' y='315.88' text-anchor='middle' style='font-size: 9.10px; font-family: "Inter";' textLength='108.16px' lengthAdjust='spacingAndGlyphs'>Record the failed attempt</text>
+<text x='378.00' y='82.12' text-anchor='middle' style='font-size: 8.54px;fill: #1565C0; font-family: "Inter";' textLength='30.70px' lengthAdjust='spacingAndGlyphs'>MATCH</text>
+<text x='378.00' y='211.88' text-anchor='middle' style='font-size: 8.54px;fill: #1565C0; font-family: "Inter";' textLength='95.36px' lengthAdjust='spacingAndGlyphs'>MISSING OR CHANGED</text>
+<text x='639.46' y='114.56' text-anchor='middle' style='font-size: 8.54px;fill: #1565C0; font-family: "Inter";' textLength='68.02px' lengthAdjust='spacingAndGlyphs'>VALID OUTPUTS</text>
+<text x='639.46' y='263.78' text-anchor='middle' style='font-size: 8.54px;fill: #D55E00; font-family: "Inter";' textLength='81.05px' lengthAdjust='spacingAndGlyphs'>FAILED VALIDATION</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3NTYuMDB8MC4wMHwzODEuNjA=)'>
+<text x='11.96' y='41.76' style='font-size: 12.00px;fill: #555555; font-family: "Inter";' textLength='456.38px' lengthAdjust='spacingAndGlyphs'>Each image and task retains its attempts, artifact checks and completion receipt.</text>
+<text x='11.96' y='23.60' style='font-size: 16.00px; font-weight: bold;fill: #212121; font-family: "Inter";' textLength='226.97px' lengthAdjust='spacingAndGlyphs'>How a workflow run resumes</text>
+<text x='11.96' y='367.48' style='font-size: 10.00px;fill: #555555; font-family: "Inter";' textLength='397.38px' lengthAdjust='spacingAndGlyphs'>A generated QC report records an artifact. Anatomical review is a separate decision.</text>
+</g>
+</g>
+</svg>

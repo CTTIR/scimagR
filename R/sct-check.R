@@ -14,18 +14,10 @@
 #' check_sct(verbose = FALSE)$available
 check_sct <- function(verbose = TRUE) {
   exe <- sct_find_executable("sct_version")
-  available <- nzchar(exe)
-
-  version <- NA_character_
-  if (available) {
-    res <- suppressWarnings(tryCatch(
-      system2(exe, stdout = TRUE, stderr = TRUE),
-      error = function(e) NA_character_
-    ))
-    if (!anyNA(res)) {
-      version <- paste(res, collapse = " ")
-    }
-  }
+  probe <- sct_probe(exe)
+  versions <- grep("^(git-|[0-9]+\\.[0-9]+)", trimws(probe$output), value = TRUE)
+  available <- probe$ok && length(versions) == 1L
+  version <- if (available) versions[[1L]] else NA_character_
 
   if (verbose) {
     if (available) {
@@ -56,19 +48,11 @@ check_sct <- function(verbose = TRUE) {
 #' check_dcm2niix(verbose = FALSE)$available
 check_dcm2niix <- function(verbose = TRUE) {
   exe <- unname(Sys.which("dcm2niix"))
-  available <- nzchar(exe)
-
-
-  version <- NA_character_
-  if (available) {
-    res <- suppressWarnings(tryCatch(
-      system2(exe, args = "-v", stdout = TRUE, stderr = TRUE),
-      error = function(e) NA_character_
-    ))
-    if (!anyNA(res)) {
-      version <- paste(res, collapse = " ")
-    }
-  }
+  probe <- sct_probe(exe, args = "--version", success = c(0L, 3L))
+  available <- probe$ok && any(grepl("dcm2niix|dcm2niiX|v1\\.0\\.", probe$output,
+    ignore.case = TRUE
+  ))
+  version <- if (available) paste(probe$output, collapse = " ") else NA_character_
 
   if (verbose) {
     if (available) {
@@ -106,25 +90,12 @@ check_dcm2niix <- function(verbose = TRUE) {
 #' }
 check_pydicom <- function(python = Sys.getenv("PYTHON_BIN", "python3"),
                           verbose = TRUE) {
+  check_single_path(python)
   exe <- unname(Sys.which(python))
-  available <- nzchar(exe)
-
-  version <- NA_character_
-  if (available) {
-    res <- suppressWarnings(tryCatch(
-      system2(
-        exe,
-        args = c("-c", shQuote("import pydicom; print(pydicom.__version__)")),
-        stdout = TRUE, stderr = TRUE
-      ),
-      error = function(e) NA_character_
-    ))
-    if (!anyNA(res) && length(res) > 0 && !grepl("Error|Traceback", res[1])) {
-      version <- res[1]
-    } else {
-      available <- FALSE
-    }
-  }
+  probe <- sct_probe(exe, args = c("-c", shQuote("import pydicom; print(pydicom.__version__)")))
+  versions <- grep("^[0-9]+\\.[0-9]+", trimws(probe$output), value = TRUE)
+  available <- probe$ok && length(versions) == 1L
+  version <- if (available) versions[[1L]] else NA_character_
 
   if (verbose) {
     if (available) {

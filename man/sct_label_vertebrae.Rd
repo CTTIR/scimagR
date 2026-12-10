@@ -10,7 +10,11 @@ sct_label_vertebrae(
   contrast = "t2",
   output_dir = NULL,
   overwrite = FALSE,
-  verbose = TRUE
+  verbose = TRUE,
+  initcenter = NULL,
+  initz = NULL,
+  initlabel = NULL,
+  discfile = NULL
 )
 }
 \arguments{
@@ -27,6 +31,16 @@ the directory of \code{input}.}
 \item{overwrite}{Logical. Re-run if output exists? Default \code{FALSE}.}
 
 \item{verbose}{Logical. Print progress. Default \code{TRUE}.}
+
+\item{initcenter}{Integer. Known vertebral level at the centre slice.}
+
+\item{initz}{Numeric length two. Zero-based superior-inferior slice index
+and its vertebral level in SCT's RPI orientation.}
+
+\item{initlabel}{Character. NIfTI containing an initialization disc label.}
+
+\item{discfile}{Character. Manual disc-label NIfTI for all levels.
+The four initialization controls are mutually exclusive.}
 }
 \value{
 Character. Path to the labelled segmentation
@@ -42,13 +56,19 @@ set to its vertebral level) and \verb{<segmentation>_labeled_discs.nii.gz}
 is the vertebral level file that \code{\link[=sct_process_segmentation]{sct_process_segmentation()}} expects.
 }
 \examples{
-# Without the Spinal Cord Toolbox: an existing labelled segmentation is
-# returned as is (here an empty placeholder file).
+# Existing labelled masks must be readable and match the input geometry.
 dir <- file.path(tempdir(), "sct-label-example")
 dir.create(dir, showWarnings = FALSE)
 t2w <- file.path(dir, "sub-01_T2w.nii.gz")
 seg <- file.path(dir, "sub-01_T2w_seg.nii.gz")
-file.create(t2w, seg, file.path(dir, "sub-01_T2w_seg_labeled.nii.gz"))
+image <- RNifti::asNifti(array(1, c(5, 6, 7)))
+RNifti::pixunits(image) <- "mm"
+for (f in c(t2w, seg, file.path(
+  dir,
+  c("sub-01_T2w_seg_labeled.nii.gz", "sub-01_T2w_seg_labeled_discs.nii.gz")
+))) {
+  RNifti::writeNifti(image, f)
+}
 sct_label_vertebrae(t2w, seg)
 unlink(dir, recursive = TRUE)
 
@@ -56,8 +76,10 @@ unlink(dir, recursive = TRUE)
 # With SCT installed: label the PAM50 template (takes about a minute).
 sct <- check_sct(verbose = FALSE)
 if (sct$available && interactive()) {
-  pam50 <- file.path(dirname(dirname(sct$path)), "data", "PAM50",
-                     "template")
+  pam50 <- file.path(
+    dirname(dirname(sct$path)), "data", "PAM50",
+    "template"
+  )
   t2w <- file.path(pam50, "PAM50_t2.nii.gz")
   seg <- file.path(pam50, "PAM50_cord.nii.gz")
   if (file.exists(t2w) && file.exists(seg)) {

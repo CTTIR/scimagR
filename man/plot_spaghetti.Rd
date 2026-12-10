@@ -35,6 +35,8 @@ df <- data.frame(
   csa = c(72, 68, 65, 70, 69, 66, 75, 70, 64),
   phase = rep(c("acute", "subacute", "intermediate"), times = 3)
 )
-plot_spaghetti(df, x = "days_post_trauma", y = "csa",
-               group = "pat_id", colour = "phase", smoother = FALSE)
+plot_spaghetti(df,
+  x = "days_post_trauma", y = "csa",
+  group = "pat_id", colour = "phase", smoother = FALSE
+)
 }

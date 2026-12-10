@@ -6,7 +6,7 @@
 \usage{
 sct_process_segmentation(
   sc_seg,
-  vert_labels,
+  vert_labels = NULL,
   output_dir = NULL,
   perslice = FALSE,
   verbose = TRUE,
@@ -18,7 +18,8 @@ sct_process_segmentation(
 \item{sc_seg}{Character. Path to spinal cord segmentation NIfTI.}
 
 \item{vert_labels}{Character. Path to the vertebral level file, i.e. the
-labelled segmentation returned by \code{\link[=sct_label_vertebrae]{sct_label_vertebrae()}}.}
+labelled segmentation returned by \code{\link[=sct_label_vertebrae]{sct_label_vertebrae()}}. Default
+\code{NULL} for whole-cord or per-slice metrics without level assignment.}
 
 \item{output_dir}{Character. Directory for CSV output. Defaults to the
 directory of \code{sc_seg}.}
@@ -49,20 +50,26 @@ lists them), \code{perlevel = TRUE} to get one row per level, or
 }
 \examples{
 # Inputs are checked before SCT is called:
-try(sct_process_segmentation("missing_seg.nii.gz",
-                             "missing_seg_labeled.nii.gz"))
+try(sct_process_segmentation(
+  "missing_seg.nii.gz",
+  "missing_seg_labeled.nii.gz"
+))
 
 \donttest{
 # With SCT installed: CSA per vertebral level of the PAM50 template cord.
 sct <- check_sct(verbose = FALSE)
 if (sct$available) {
-  pam50 <- file.path(dirname(dirname(sct$path)), "data", "PAM50",
-                     "template")
+  pam50 <- file.path(
+    dirname(dirname(sct$path)), "data", "PAM50",
+    "template"
+  )
   cord <- file.path(pam50, "PAM50_cord.nii.gz")
   levels <- file.path(pam50, "PAM50_levels.nii.gz")
   if (file.exists(cord) && file.exists(levels)) {
-    csv <- sct_process_segmentation(cord, levels, output_dir = tempdir(),
-                                    vert = 2:4, perlevel = TRUE)
+    csv <- sct_process_segmentation(cord, levels,
+      output_dir = tempdir(),
+      vert = 2:4, perlevel = TRUE
+    )
     if (!is.na(csv)) utils::read.csv(csv, check.names = FALSE)
   }
 }

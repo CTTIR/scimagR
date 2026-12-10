@@ -36,7 +36,7 @@ try(sct_analyze_lesion("missing_lesion_seg.nii.gz", "missing_seg.nii.gz"))
 lesion <- "sub-01_T2w_lesion_seg.nii.gz"
 cord <- "sub-01_T2w_sc_seg.nii.gz"
 if (check_sct(verbose = FALSE)$available &&
-    file.exists(lesion) && file.exists(cord)) {
+  file.exists(lesion) && file.exists(cord)) {
   sct_analyze_lesion(lesion, cord, output_dir = tempdir())
 }
 }

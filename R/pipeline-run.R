@@ -19,6 +19,7 @@
 #' `anonymize = TRUE`), whatever its state on disk. Run the function named
 #' in each row to perform the step, and use [sci_pipeline_status()] to see
 #' which outputs exist.
+#' For actual execution with checked checkpoints, use [sci_process_images()].
 #'
 #' @param project_dir Character. Path to workflowr project root.
 #' @param steps Integer vector. Which steps (1--8) to include in the plan.
@@ -43,6 +44,14 @@ sci_run_pipeline <- function(project_dir,
                              overwrite = FALSE,
                              verbose = TRUE) {
   rlang::check_required(project_dir)
+  check_single_path(project_dir)
+  if (!is.numeric(steps)) cli::cli_abort("{.arg steps} must be a numeric vector.")
+  for (arg in c("anonymize", "overwrite", "verbose")) {
+    value <- get(arg)
+    if (!is.logical(value) || length(value) != 1L || is.na(value)) {
+      cli::cli_abort("{.arg {arg}} must be TRUE or FALSE.")
+    }
+  }
 
   if (!dir.exists(project_dir)) {
     cli::cli_abort("Project directory not found: {.path {project_dir}}")
@@ -51,8 +60,9 @@ sci_run_pipeline <- function(project_dir,
   config_file <- file.path(project_dir, "code", "00-config.R")
   if (!file.exists(config_file)) {
     cli::cli_abort(
-      "Config file not found: {.path {config_file}}. ",
-      "Did you create this project with {.fn sci_create_project}?"
+      c("Config file not found: {.path {config_file}}.",
+        "i" = "Did you create this project with {.fn sci_create_project}?"
+      )
     )
   }
 
@@ -86,7 +96,7 @@ sci_run_pipeline <- function(project_dir,
   )
 
   for (s in steps) {
-    if (s < 1 || s > 8) {
+    if (is.na(s) || !is.finite(s) || s != trunc(s) || s < 1 || s > 8) {
       cli::cli_warn("Skipping invalid step: {s}")
       next
     }
@@ -141,16 +151,18 @@ sci_run_pipeline <- function(project_dir,
 #' Get Pipeline Status
 #'
 #' Scans `data/nifti/<pat_id>/<session>/` of the project and reports which
-#' processing outputs exist for each patient and session. A step counts as
-#' done when its file is present:
-#' * `converted`: any `.nii` or `.nii.gz` file;
+#' readable processing outputs exist for each patient and session. These
+#' observations do not establish provenance or human approval. For validated
+#' resumable execution, use [sci_process_images()]. Empty or corrupt files are
+#' not counted:
+#' * `converted`: a readable `.nii` or `.nii.gz` image other than known masks;
 #' * `sc_seg`: a spinal cord mask, `*_seg.nii(.gz)` other than a lesion mask;
 #' * `lesion_seg`: a lesion mask, `*_lesion_seg.nii(.gz)`;
 #' * `vert_labels`: vertebral labels from [sct_label_vertebrae()],
 #'   `*_labeled.nii(.gz)` or `*_labeled_discs.nii(.gz)` (the earlier
 #'   naming `*_labels-disc.nii(.gz)` is also recognised);
-#' * `qc_done`: a `qc/` folder in the session folder;
-#' * `params_extracted`: a `.csv` file or an `*_analysis.xls(x)`
+#' * `qc_done`: a nonempty `qc/index.html` report in the session folder;
+#' * `params_extracted`: a readable `*_csa.csv` with area measurements or an `*_analysis.xls(x)`
 #'   spreadsheet from [sct_analyze_lesion()].
 #'
 #' @param project_dir Character. Path to workflowr project root.
@@ -190,19 +202,40 @@ sci_pipeline_status <- function(project_dir) {
       ses_dir <- file.path(nifti_root, pid, ses)
       files <- list.files(ses_dir)
       nii_files <- grep("\\.nii(\\.gz)?$", files, value = TRUE)
+      nii_files <- nii_files[vapply(
+        file.path(ses_dir, nii_files),
+        function(path) sct_validate_image(path, allow_empty = TRUE, warn = FALSE), logical(1)
+      )]
       seg_files <- grep("_seg\\.nii(\\.gz)?$", nii_files, value = TRUE)
+      cord_files <- seg_files[!grepl("_lesion_seg\\.nii", seg_files)]
+      cord_files <- cord_files[vapply(
+        file.path(ses_dir, cord_files),
+        function(path) sct_validate_image(path, mask = TRUE, warn = FALSE), logical(1)
+      )]
+      raw_files <- nii_files[!grepl(
+        "(_seg|_labeled|_labeled_discs|_labels-disc)\\.nii(\\.gz)?$", nii_files
+      )]
+      csvs <- grep("_csa\\.csv$", files, value = TRUE)
+      spreadsheets <- grep("_analysis\\.xlsx?$", files, value = TRUE)
 
       results[[length(results) + 1L]] <- tibble::tibble(
         pat_id = pid,
         session = ses,
-        converted = length(nii_files) > 0,
-        sc_seg = any(!grepl("_lesion_seg\\.nii", seg_files)),
+        converted = length(raw_files) > 0,
+        sc_seg = length(cord_files) > 0,
         lesion_seg = any(grepl("_lesion_seg\\.nii", seg_files)),
         vert_labels = any(grepl(
           "(_labeled|_labeled_discs|_labels-disc)\\.nii(\\.gz)?$", nii_files
         )),
-        qc_done = dir.exists(file.path(ses_dir, "qc")),
-        params_extracted = any(grepl("(\\.csv|_analysis\\.xlsx?)$", files))
+        qc_done = pipeline_output_valid(file.path(ses_dir, "qc", "index.html"), "qc", NULL),
+        params_extracted = any(vapply(
+          file.path(ses_dir, csvs),
+          function(path) pipeline_output_valid(path, "morphometry", NULL), logical(1)
+        )) ||
+          any(vapply(
+            file.path(ses_dir, spreadsheets),
+            function(path) pipeline_output_valid(path, "analyze_lesion", NULL), logical(1)
+          ))
       )
     }
   }

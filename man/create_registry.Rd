@@ -33,6 +33,8 @@ Trauma and surgery dates are matched to the patients by name, comparing
 \code{pat_id} as text, so numeric patient IDs (e.g. folders named \code{1}, \code{2},
 ...) get their own dates. A CSV is read with \code{pat_id} and \code{session} as
 text.
+Date maps must have unique, nonempty patient names. Dates must be \code{Date}
+values or valid ISO \code{YYYY-MM-DD} strings; missing dates remain missing.
 }
 \examples{
 # Metadata as returned by extract_dicom_metadata() (synthetic values).

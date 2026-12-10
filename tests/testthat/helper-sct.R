@@ -3,6 +3,11 @@
 # real SCT command would write (see the SCT sources of versions 6.4 and 7.3).
 
 # Value following a flag in an argument vector.
+real_rscript <- function() {
+  exe <- if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript"
+  normalizePath(file.path(R.home("bin"), exe), winslash = "/", mustWork = FALSE)
+}
+
 arg_value <- function(args, flag) {
   i <- match(flag, args)
   if (is.na(i)) NA_character_ else args[[i + 1L]]
@@ -51,12 +56,23 @@ local_fake_sct <- function(exit_code = 0L, write = TRUE, major = 7L,
       rec$calls[[length(rec$calls) + 1L]] <- list(cmd = cmd, args = args)
       if (exit_code == 0L && write) {
         for (f in sct_outputs(cmd, args)) {
-          dir.create(dirname(f), recursive = TRUE, showWarnings = FALSE)
-          file.create(f)
+          touch(f)
+          if (grepl("\\.nii(\\.gz)?$", f)) {
+            writeLines(
+              '{"GeneratedBy":[{"Name":"spinalcordtoolbox"}]}',
+              paste0(sub("\\.nii(\\.gz)?$", "", f), ".json")
+            )
+          }
+        }
+        qc <- arg_value(args, "-qc")
+        if (!is.na(qc)) {
+          fake_sct_qc(qc)
         }
       }
-      list(exit_code = exit_code, stdout = character(), stderr = character(),
-           cmd = cmd)
+      list(
+        exit_code = exit_code, stdout = character(), stderr = character(),
+        cmd = cmd
+      )
     },
     sct_major_version = function() major,
     .env = env
@@ -64,12 +80,54 @@ local_fake_sct <- function(exit_code = 0L, write = TRUE, major = 7L,
   rec
 }
 
-# Create empty placeholder files and return their paths.
+# Create readable synthetic artifacts and return their paths.
+write_sct_nifti <- function(image, path, units = "mm") {
+  image <- RNifti::asNifti(image)
+  RNifti::pixunits(image) <- units
+  RNifti::writeNifti(image, path)
+}
+
 touch <- function(...) {
   paths <- c(...)
   for (p in paths) {
     dir.create(dirname(p), recursive = TRUE, showWarnings = FALSE)
-    file.create(p)
+    if (grepl("\\.nii(\\.gz)?$", p)) {
+      write_sct_nifti(array(1, c(5, 6, 7)), p)
+    } else if (grepl("\\.xlsx$", p)) {
+      writexl::write_xlsx(list(measures = data.frame(
+        `volume [mm3]` = 1,
+        check.names = FALSE
+      )), p)
+    } else if (grepl("\\.xls$", p)) {
+      file.copy(readxl::readxl_example("datasets.xls"), p)
+    } else if (grepl("\\.csv$", p)) {
+      utils::write.csv(data.frame(`MEAN(area)` = 1, check.names = FALSE),
+        p,
+        row.names = FALSE
+      )
+    } else {
+      file.create(p)
+    }
   }
   invisible(paths)
+}
+
+fake_sct_qc <- function(path) {
+  dir.create(file.path(path, "_json"), recursive = TRUE, showWarnings = FALSE)
+  writeLines(
+    "<!DOCTYPE html><html><body>QC</body></html>",
+    file.path(path, "index.html")
+  )
+  writeLines(
+    '{"backgroundImage":"background.png","overlayImage":"overlay.png"}',
+    tempfile("qc_", tmpdir = file.path(path, "_json"), fileext = ".json")
+  )
+  writeBin(
+    as.raw(c(137, 80, 78, 71, 13, 10, 26, 10)),
+    file.path(path, "background.png")
+  )
+  file.copy(file.path(path, "background.png"), file.path(path, "overlay.png"),
+    overwrite = TRUE
+  )
+  invisible(path)
 }

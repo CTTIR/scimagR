@@ -10,6 +10,7 @@
 #'
 #' @param days Numeric vector. Days since trauma. Negative values (an
 #'   imaging date before the trauma date) give `NA` with a warning.
+#'   Infinite observed values are rejected.
 #' @return Ordered factor with 5 levels: hyperacute < acute < subacute <
 #'   intermediate < chronic.
 #' @export
@@ -17,6 +18,11 @@
 #' classify_phase(c(0, 5, 30, 200, 400))
 classify_phase <- function(days) {
   check_metric_inputs(days = days)
+  if (any(!is.na(days) & !is.finite(days))) {
+    cli::cli_abort("{.arg days} must contain finite values or NA.",
+      class = "scimagR_error_input"
+    )
+  }
 
   negative <- !is.na(days) & days < 0
   if (any(negative)) {
@@ -29,12 +35,12 @@ classify_phase <- function(days) {
   levels <- c("hyperacute", "acute", "subacute", "intermediate", "chronic")
 
   phase <- dplyr::case_when(
-    is.na(days)  ~ NA_character_,
-    days <= 1    ~ "hyperacute",
-    days <= 14   ~ "acute",
-    days <= 90   ~ "subacute",
-    days <= 365  ~ "intermediate",
-    TRUE         ~ "chronic"
+    is.na(days) ~ NA_character_,
+    days <= 1 ~ "hyperacute",
+    days <= 14 ~ "acute",
+    days <= 90 ~ "subacute",
+    days <= 365 ~ "intermediate",
+    TRUE ~ "chronic"
   )
 
   factor(phase, levels = levels, ordered = TRUE)

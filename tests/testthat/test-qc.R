@@ -3,8 +3,10 @@
 test_that("create_qc_log returns empty tibble with correct columns", {
   qc <- create_qc_log()
   expect_equal(nrow(qc), 0)
-  expect_true(all(c("pat_id", "session", "rater", "date", "seg_type",
-                    "quality", "notes") %in% names(qc)))
+  expect_true(all(c(
+    "pat_id", "session", "rater", "date", "seg_type",
+    "quality", "notes"
+  ) %in% names(qc)))
 })
 
 test_that("update_qc_log appends entries", {
@@ -23,12 +25,12 @@ test_that("validate_qc_log detects missing columns", {
   expect_error(validate_qc_log(bad_df), "missing columns")
 })
 
-test_that("validate_qc_log warns on invalid quality values", {
+test_that("validate_qc_log rejects invalid quality values", {
   qc <- data.frame(
     pat_id = "A", session = "s1",
     seg_type = "sc", quality = "excellent"
   )
-  expect_warning(validate_qc_log(qc), "Invalid quality")
+  expect_error(validate_qc_log(qc), "Invalid quality")
 })
 
 test_that("filter_evaluable filters by artifact grade", {
@@ -45,8 +47,10 @@ test_that("filter_evaluable filters by modality", {
     artifact_grade = rep(0, 3),
     modality = c("MRT", "CT", "CT+MRT")
   )
-  result <- filter_evaluable(df, modalities = c("MRT", "CT+MRT"),
-                             verbose = FALSE)
+  result <- filter_evaluable(df,
+    modalities = c("MRT", "CT+MRT"),
+    verbose = FALSE
+  )
   expect_equal(nrow(result), 2)
 })
 
@@ -98,8 +102,10 @@ test_that("validate_qc_log reads from a CSV path", {
 })
 
 test_that("validate_qc_log passes silently-ish on valid data", {
-  ok <- data.frame(pat_id = "A", session = "s1", seg_type = "sc",
-                   quality = "acceptable")
+  ok <- data.frame(
+    pat_id = "A", session = "s1", seg_type = "sc",
+    quality = "acceptable"
+  )
   expect_message(validate_qc_log(ok), "validation passed")
 })
 
@@ -108,9 +114,12 @@ test_that("filter_evaluable reports exclusion counts when verbose", {
   expect_message(filter_evaluable(df, max_artifact = 2), "Filtered")
 })
 
-test_that("filter_evaluable keeps NA artifact grades", {
+test_that("filter_evaluable includes NA grades only with explicit policy", {
   df <- data.frame(artifact_grade = c(NA, 4), modality = c("MRT", "MRT"))
-  res <- filter_evaluable(df, max_artifact = 2, verbose = FALSE)
+  res <- filter_evaluable(df,
+    max_artifact = 2, verbose = FALSE,
+    missing_artifact = "include"
+  )
   expect_equal(nrow(res), 1)
   expect_true(is.na(res$artifact_grade))
 })

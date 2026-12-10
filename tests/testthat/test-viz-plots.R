@@ -16,8 +16,10 @@ test_that("plot_violin_box builds a layered ggplot", {
 })
 
 test_that("plot_violin_box applies title and ylab", {
-  p <- plot_violin_box(vb_df, x = "phase", y = "mscc",
-                       title = "My title", ylab = "MSCC (%)")
+  p <- plot_violin_box(vb_df,
+    x = "phase", y = "mscc",
+    title = "My title", ylab = "MSCC (%)"
+  )
   expect_equal(p$labels$title, "My title")
   expect_equal(p$labels$y, "MSCC (%)")
 })
@@ -30,23 +32,29 @@ sp_df <- data.frame(
 )
 
 test_that("plot_spaghetti without smoother has no smooth layer", {
-  p <- plot_spaghetti(sp_df, x = "days", y = "csa", group = "pat_id",
-                      smoother = FALSE)
+  p <- plot_spaghetti(sp_df,
+    x = "days", y = "csa", group = "pat_id",
+    smoother = FALSE
+  )
   geoms <- vapply(p$layers, function(l) class(l$geom)[1], character(1))
   expect_true("GeomLine" %in% geoms)
   expect_false("GeomSmooth" %in% geoms)
 })
 
 test_that("plot_spaghetti with smoother adds a smooth layer", {
-  p <- plot_spaghetti(sp_df, x = "days", y = "csa", group = "pat_id",
-                      smoother = TRUE)
+  p <- plot_spaghetti(sp_df,
+    x = "days", y = "csa", group = "pat_id",
+    smoother = TRUE
+  )
   geoms <- vapply(p$layers, function(l) class(l$geom)[1], character(1))
   expect_true("GeomSmooth" %in% geoms)
 })
 
 test_that("plot_spaghetti accepts an optional colour aesthetic", {
-  p <- plot_spaghetti(sp_df, x = "days", y = "csa", group = "pat_id",
-                      colour = "phase", smoother = FALSE)
+  p <- plot_spaghetti(sp_df,
+    x = "days", y = "csa", group = "pat_id",
+    colour = "phase", smoother = FALSE
+  )
   expect_true("colour" %in% names(p$mapping))
 })
 
@@ -75,8 +83,10 @@ test_that("plot_forest reverses the model factor ordering", {
 })
 
 test_that("plot_forest errors when required columns are missing", {
-  expect_error(plot_forest(data.frame(model = "A", estimate = 1)),
-               "missing columns")
+  expect_error(
+    plot_forest(data.frame(model = "A", estimate = 1)),
+    "missing columns"
+  )
 })
 
 test_that("plot_forest honours xlab and vline", {
@@ -87,4 +97,17 @@ test_that("plot_forest honours xlab and vline", {
 test_that("plot_forest builds without deprecation warnings", {
   expect_no_warning(ggplot2::ggplot_build(plot_forest(est_df)))
   expect_no_message(ggplot2::ggplot_build(plot_forest(est_df)))
+})
+
+test_that("forest plots reject ambiguous labels and invalid intervals", {
+  duplicate <- est_df
+  duplicate$model[2] <- duplicate$model[1]
+  expect_error(plot_forest(duplicate), "unique")
+  invalid <- est_df
+  invalid$ci_lower[1] <- invalid$ci_upper[1] + 1
+  expect_error(plot_forest(invalid), "lower.*upper")
+  invalid <- est_df
+  invalid$estimate[1] <- Inf
+  expect_error(plot_forest(invalid), "finite")
+  expect_error(plot_forest(est_df, vline = NA_real_), "vline")
 })

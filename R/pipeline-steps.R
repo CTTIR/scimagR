@@ -30,12 +30,19 @@ pipeline_step_anonymize <- function(config, verbose = TRUE) {
 
 #' @keywords internal
 pipeline_step_convert <- function(config, registry, verbose = TRUE) {
-  convert_batch(
+  result <- convert_batch(
     registry = registry,
     dicom_root = config$dicom_root,
     nifti_root = config$nifti_root,
     verbose = verbose
   )
+  if (!is.data.frame(result) || !nrow(result)) {
+    return("skipped")
+  }
+  if (!("status" %in% names(result)) || anyNA(result$status) ||
+    any(result$status != "success")) {
+    return("failed")
+  }
   "complete"
 }
 
