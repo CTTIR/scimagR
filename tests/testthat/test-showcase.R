@@ -64,4 +64,6 @@ test_that("interactive surfaces share the static figure palette and physical asp
   expect_identical(vapply(widget$data, `[[`, character(1), "color"), c("#1565C0", "#D55E00"))
   expect_identical(widget$layout$scene$aspectmode, "data")
   expect_identical(widget$layout$paper_bgcolor, "#FAFAFA")
+  expect_true(widget$config$displayModeBar)
+  expect_false(widget$config$scrollZoom)
 })

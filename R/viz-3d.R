@@ -269,5 +269,17 @@ plot_spinal_3d <- function(cord, lesion = NULL, level = 0.5, max_voxels = 5e7, m
     aspectmode = "data", dragmode = "orbit", camera = list(eye = eye), xaxis = list(title = "R (mm)", nticks = 3L),
     yaxis = list(title = "A (mm)", nticks = 3L), zaxis = list(title = "S (mm)", nticks = 5L)
   ))
-  plotly::config(p, modeBarButtonsToRemove = list("resetCameraDefault3d"))
+  p <- plotly::config(p, displayModeBar = TRUE, scrollZoom = FALSE,
+    modeBarButtonsToRemove = list("resetCameraDefault3d")
+  )
+  # The 3D canvas consumes wheel events even when scrollZoom is disabled.
+  # Stop them before its listener while retaining the browser's native scroll.
+  htmlwidgets::onRender(p, "function(el) {
+    if (!el.scimagRPageScroll) {
+      el.addEventListener('wheel', function(event) {
+        event.stopPropagation();
+      }, {capture: true, passive: true});
+      el.scimagRPageScroll = true;
+    }
+  }")
 }

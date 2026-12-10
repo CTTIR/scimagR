@@ -1,5 +1,9 @@
 # scimagR 0.3.0
 
+* Fit static figures and interactive canvases below the fixed navigation on
+  short screens. Keep the 3D zoom/reset toolbar visible and let the scroll wheel
+  move the page instead of trapping it inside the viewer.
+
 * Rebuilt the MRI annotation montage, static surface reconstruction and supporting
   documentation figures with ggplot2 and the CTTIR/themakR visual conventions.
   Added offline MRI crops, PNG/SVG exports and a guide containing the complete
