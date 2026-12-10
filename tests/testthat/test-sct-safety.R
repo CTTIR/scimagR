@@ -166,8 +166,11 @@ test_that("failed rollback retains recovery copies and destination mapping", {
     dir.create(backup)
     backup
   }
+  rollback_copies <- 0L
   env$file.copy <- function(from, to, ...) {
-    if (all(dirname(from) == backup)) {
+    if (all(normalizePath(dirname(from), winslash = "/", mustWork = TRUE) ==
+      normalizePath(backup, winslash = "/", mustWork = TRUE))) {
+      rollback_copies <<- rollback_copies + length(from)
       return(rep(FALSE, length(from)))
     }
     file.copy(from, to, ...)
@@ -181,6 +184,7 @@ test_that("failed rollback retains recovery copies and destination mapping", {
     file.copy(from, to, overwrite = TRUE)
   }
   expect_warning(expect_false(publish(from, to)), "recover|backup")
+  expect_identical(rollback_copies, 2L)
   expect_true(all(file.exists(file.path(backup, c("1", "2", "destinations.csv")))))
 })
 

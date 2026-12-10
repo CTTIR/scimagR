@@ -212,6 +212,7 @@ pipeline_task_directory <- function(root, components) {
 pipeline_execute_task <- function(task, row, state, task_dir, verbose) {
   attempt <- tempfile("attempt-", tmpdir = task_dir)
   dir.create(attempt)
+  attempt <- normalizePath(attempt, winslash = "/", mustWork = TRUE)
   old_options <- options(scimagR.command_log = file.path(attempt, "commands.jsonl"))
   on.exit(options(old_options), add = TRUE)
   messages <- character()
@@ -259,7 +260,7 @@ pipeline_execute_task <- function(task, row, state, task_dir, verbose) {
   if (!valid && !length(messages)) messages <- "Tool did not produce a valid expected output."
   result <- list(
     status = if (valid) "complete" else "failed",
-    output = if (valid) output else NA_character_,
+    output = if (valid) normalizePath(output, winslash = "/", mustWork = TRUE) else NA_character_,
     message = paste(messages, collapse = "\n"), attempt = attempt
   )
   jsonlite::write_json(result, file.path(attempt, "attempt.json"),

@@ -9,3 +9,4 @@
 .Rproj.user
 *.Rcheck/
 _coverage/
+_site/

@@ -156,12 +156,12 @@ The 10 December 2026 campaign also verified:
 
 | Evidence | Observed result |
 |---|---|
-| Final cord/level/morphometry/QC workflow | 18 MRI scans, 72 completed tasks and 72 fresh-process cache hits |
+| Recorded cord/level/morphometry/QC campaign | 18 MRI scans, 72 completed tasks and 72 fresh-process cache hits |
 | Reproducible image products | All 54 final cord, level and disc images byte-identical to their evaluated earlier outputs |
 | Real postoperative SCI workflow | Three T2 scans, nine completed tasks; no manual lesion truth available |
 | Real DICOM conversion | 140 CT slices; all 36,700,160 stored/rescaled pixel values and spatial positions matched |
-| Package checks | 801 R assertions and 19 Python checks passed; `R CMD check --as-cran`: zero errors and zero warnings; notes are documented in the validation report |
-| R test coverage | 92.88% with tools and 92.82% with optional tools disabled |
+| Package checks | 808 R assertions and 19 Python checks passed; `R CMD check --as-cran`: zero errors and zero warnings; notes are documented in the validation report |
+| R test coverage | 92.89% with tools and 92.82% with optional tools disabled |
 
 **Anatomical review changed the interpretation.** One Philips T2 scan's automatic
 vertebral labels were displaced by up to 64.71 mm. A single manual initialization

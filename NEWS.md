@@ -1,5 +1,9 @@
 # scimagR 0.3.0
 
+* Canonicalise task and output paths before checkpoint serialization so valid
+  Windows results can be reused without weakening receipt validation. Keep
+  generated site files separate from the versioned audit documents.
+
 * Added optional physical-coordinate surface reconstruction and interactive
   cord/lesion exploration, with explicit affine selection, preserved components
   and physical aspect ratio. The guides include a real attributed surface pair,

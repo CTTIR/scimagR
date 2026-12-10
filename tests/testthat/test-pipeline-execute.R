@@ -92,6 +92,27 @@ test_that("unchanged valid work is reused and corrupt work is repaired", {
   expect_silent(RNifti::readNifti(repaired$output[[1]]))
 })
 
+test_that("equivalent wrapper path spellings produce canonical reusable outputs", {
+  f <- image_workflow_fixture()
+  mock_image_workflow()
+  calls <- 0L
+  testthat::local_mocked_bindings(sct_segment_sc = function(input, output_dir, ...) {
+    calls <<- calls + 1L
+    expect_identical(output_dir, normalizePath(output_dir, winslash = "/", mustWork = TRUE))
+    output <- file.path(output_dir, ".", "cord.nii.gz")
+    write_sct_nifti(array(1, c(8, 8, 8)), output)
+    output
+  })
+  first <- sci_process_images(f$manifest, f$output, tasks = "segment_sc", verbose = FALSE)
+  expected <- normalizePath(first$output, winslash = "/", mustWork = TRUE)
+  expect_identical(first$output, expected)
+  expect_identical(readRDS(first$receipt)$output, expected)
+  second <- sci_process_images(f$manifest, f$output, tasks = "segment_sc", verbose = FALSE)
+  expect_identical(second$status, "cached")
+  expect_identical(second$output, expected)
+  expect_identical(calls, 1L)
+})
+
 test_that("input and tool changes invalidate checkpoint identity", {
   f <- image_workflow_fixture()
   mock_image_workflow()

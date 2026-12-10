@@ -1,4 +1,5 @@
 url: https://cttir.github.io/scimagR/
+destination: _site
 
 template:
   includes:
