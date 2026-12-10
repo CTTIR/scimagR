@@ -1,6 +1,11 @@
 /* Match the standalone vignette layout in vignettes/showcase.css. */
 .html-widget { width: 100% !important; max-width: 100% !important; }
 .contents table { display: block; max-width: 100%; overflow-x: auto; }
+/* Use the active themakR colour mode in desktop and mobile contents panels. */
+#toc .nav .nav-link { color: var(--bs-body-color); }
+#toc .nav .nav-link.active,
+#toc .nav .nav-link:hover,
+#toc .nav .nav-link:focus-visible { color: var(--bs-link-color); }
 /* pkgdown supplies its own page logo; retain the README picture on GitHub. */
 .page-header .cttir-readme-logo { display: none; }
 /* A whole figure must fit below the fixed navigation, including short windows. */
