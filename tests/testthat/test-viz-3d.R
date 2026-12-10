@@ -53,7 +53,7 @@ test_that("overlays respect grids, empty lesions and explicit triangle indices",
   expect_length(paired$data, 2L)
   expect_true(paired$layout$showlegend)
   expect_identical(vapply(paired$data, "[[", logical(1), "showscale"), c(FALSE, FALSE))
-  expect_identical(vapply(paired$data, "[[", character(1), "color"), c("#159585", "#D85A24"))
+  expect_identical(vapply(paired$data, "[[", character(1), "color"), c("#1565C0", "#D55E00"))
   axes <- paired$layout$scene[c("xaxis", "yaxis", "zaxis")]
   expect_equal(unname(vapply(axes, "[[", integer(1), "nticks")), c(3L, 3L, 5L))
   expect_true("resetCameraDefault3d" %in% paired$config$modeBarButtonsToRemove)

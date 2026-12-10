@@ -8,6 +8,15 @@ These CSVs contain quantitative results from scimagR 0.3.0 with Spinal Cord Tool
 | `lesion-components.csv` | One predicted lesion component on a postoperative T2 scan | The dataset’s public subject identifier, SCT component ID within that scan, and volume in mm³ from SCT’s measures spreadsheet. |
 | `mri-sources.csv` | One postoperative T2 scan in the illustration | SHA-256 values for the N4-corrected T2 source, SCIsegV2 paired cord mask and lesion mask, in that order. |
 
+`mri-slices.rds` contains the six displayed native-resolution MRI crops and
+paired binary predictions (sagittal/axial for public subjects 15, 16 and 25),
+physical RAS millimetre coordinates, selected source indices, intensity windows,
+source hashes and attribution. These are CC BY 4.0 adaptations of the Sharafi
+and Koch dataset credited below, supplied for offline reproduction of the
+ggplot2 montage. No full MRI volume is included. The installed
+`examples/showcase-figures.R` renders the crops and the meshes; the repository's
+`tools/visualization/prepare_mri_slices.R` recreates the crops from verified inputs.
+
 ## Cord agreement
 
 The structural sample comprises 12 scans from five people. Six head-position scans of two people have historical manual cord annotations. Six further scans come from three Spine Generic participants, each scanned with two contrasts. Nine comparisons use equal physical voxel grids after lossless reorientation. Four of those nine historical masks have unspecified spatial units and were treated as millimetres after their source MRI’s grid was verified. The three secondary comparisons use nearest-neighbour reference resampling into the MRI grid. The postoperative sample comprises six scans of three further people, each with a T1 and T2 scan. Its reference cords are released cross-contrast, radial basis function fusion derivatives from SCT segmentations. SCIsegV2 lesion measurements use the three T2 scans from that same postoperative sample.

@@ -1,11 +1,14 @@
 ---
 title: "SCT Interface"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    css: showcase.css
 vignette: >
   %\VignetteIndexEntry{SCT Interface}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 resource_files:
+  - showcase.css
   - figures/logo.svg
   - figures/logo-dark.svg
 ---

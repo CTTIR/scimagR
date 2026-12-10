@@ -1,11 +1,14 @@
 ---
 title: "Pipeline Walkthrough"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    css: showcase.css
 vignette: >
   %\VignetteIndexEntry{Pipeline Walkthrough}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 resource_files:
+  - showcase.css
   - figures/logo.svg
   - figures/logo-dark.svg
 ---

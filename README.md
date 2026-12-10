@@ -23,7 +23,7 @@ pseudonymisation helpers support image preparation.
 with SCIsegV2 through scimagR. Overlays show model predictions, not clinically
 approved annotations. Images: Sharafi and Koch, [Instrumented Spinal Cord MRI,
 v1](https://doi.org/10.17632/sjpx7md7cf.1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified into annotated
-slices. [Figure sources and reproduction](https://github.com/CTTIR/scimagR/blob/main/tools/visualization/README.md).
+slices. [Reproduce this figure with ggplot2](https://cttir.github.io/scimagR/articles/figure-code.html#mri-annotations).
 
 | Start here | Go deeper |
 |---|---|
@@ -122,6 +122,9 @@ to inspect the two predicted layers, hover over physical coordinates and change
 the camera. The [getting-started guide](https://cttir.github.io/scimagR/articles/getting-started.html#explore-the-same-figure-interactively)
 also includes an interactive longitudinal plot. Static figures and data tables
 remain available alongside both widgets.
+
+[**Reproduce the static 3D figure with ggplot2**](https://cttir.github.io/scimagR/articles/figure-code.html#three-dimensional-reconstruction),
+including the complete R source and offline example data.
 
 The bundled mesh example runs without SCT or an MRI download. Install the
 optional `plotly` package, then:

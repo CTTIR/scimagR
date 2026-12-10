@@ -249,8 +249,8 @@ plot_spinal_3d <- function(cord, lesion = NULL, level = 0.5, max_voxels = 5e7, m
   p <- add_surface(plotly::plot_ly(), cord, "Cord", if (has_lesion) 0.30 else 0.85)
   if (has_lesion) p <- add_surface(p, lesion, "Lesion", 1)
   # Apply the mesh3d trace attribute after Plotly processes colour mappings.
-  p <- plotly::style(p, color = "#159585", traces = 1L)
-  if (has_lesion) p <- plotly::style(p, color = "#D85A24", traces = 2L)
+  p <- plotly::style(p, color = "#1565C0", traces = 1L)
+  if (has_lesion) p <- plotly::style(p, color = "#D55E00", traces = 2L)
   bounds <- apply(cord$vertices, 2, range)
   if (has_lesion) {
     lesion_bounds <- apply(lesion$vertices, 2, range)
@@ -263,7 +263,9 @@ plot_spinal_3d <- function(cord, lesion = NULL, level = 0.5, max_voxels = 5e7, m
   positive <- spans[spans > 0]
   distance <- max(1, 0.9 * max(positive) / exp(mean(log(positive))))
   eye <- list(x = 1.25 * distance, y = 1.25 * distance, z = 0.8 * distance)
-  p <- plotly::layout(p, showlegend = TRUE, scene = list(
+  p <- plotly::layout(p, showlegend = TRUE,
+    font = list(family = "Inter, sans-serif", color = "#212121"),
+    paper_bgcolor = "#FAFAFA", scene = list(bgcolor = "#FAFAFA",
     aspectmode = "data", dragmode = "orbit", camera = list(eye = eye), xaxis = list(title = "R (mm)", nticks = 3L),
     yaxis = list(title = "A (mm)", nticks = 3L), zaxis = list(title = "S (mm)", nticks = 5L)
   ))

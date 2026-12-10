@@ -4,7 +4,7 @@
 
 **Image licence: CC BY 4.0.** Source images by Azadeh Sharafi and Kevin Koch (2024), *Dataset of Instrumented Spinal Cord T1/T2-weighted MRI Scans*, Mendeley Data, V1. Three public T2-weighted MAVRIC acquisitions were reoriented to canonical axes, cropped and intensity-windowed. SCIsegV2 cord and lesion predictions were overlaid. The anatomy and model predictions are shown at the native voxel resolution. The MRI montage carries this Creative Commons licence separately from the package software. [Original dataset](https://doi.org/10.17632/sjpx7md7cf.1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-**Alt text.** Sagittal and axial T2 MRI crops for postoperative subjects 15, 16 and 25. Solid cyan outlines show the predicted cord. Dashed gold outlines and shading show the predicted lesion. The three scans have two, two and five predicted components respectively. Manual lesion masks were unavailable.
+**Alt text.** Sagittal and axial T2 MRI crops for postoperative subjects 15, 16 and 25. Solid blue outlines show the predicted cord. Dashed orange outlines and shading show the predicted lesion. The three scans have two, two and five predicted components respectively. Manual lesion masks were unavailable.
 
 ## Cord agreement
 
@@ -22,6 +22,6 @@
 
 **Image and derived mesh licence: CC BY 4.0.** The subject 15 SCIsegV2 cord and lesion predictions derive from the same Sharafi and Koch (2024) acquisition credited above. Marching cubes at level 0.5 reconstructs unsmoothed surfaces in physical RAS millimetres. The whole-cord view and two lesion detail views use separate, labelled scales. Field-of-view caps do not establish anatomical endpoints, and these predictions have no manual lesion reference.
 
-**Alt text.** A translucent cyan spinal cord surrounds two gold predicted lesion components. Two additional rotated detail views show the lesion shapes. The full cord spans 242.5 mm superior to inferior; the lesion detail spans 23.8 mm. The accompanying interactive view permits rotation, zoom and separate cord and lesion visibility.
+**Alt text.** A translucent blue spinal cord surrounds two orange predicted lesion components. Two additional rotated detail views show the lesion shapes. The full cord spans 242.5 mm superior to inferior; the lesion detail spans 23.8 mm. The accompanying interactive view permits rotation, zoom and separate cord and lesion visibility.
 
-The quantitative charts and workflow diagram are available as both PNGs and SVGs. Read their underlying measures and data credits alongside the package examples. [Showcase data](../../../inst/extdata/showcase/README.md) · [Rendering instructions](../../../tools/visualization/README.md)
+All five figures are rendered with ggplot2 and available as both PNGs and SVGs. The installed `examples/showcase-figures.R` contains their complete source; the figure-code article demonstrates the two imaging figures offline. Read their underlying measures and data credits alongside the package examples. [Showcase data](../../../inst/extdata/showcase/README.md) · [Rendering instructions](../../../tools/visualization/README.md)

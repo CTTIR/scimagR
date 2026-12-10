@@ -17,6 +17,7 @@ articles:
     contents:
       - getting-started
       - deep-dive
+      - figure-code
   - title: Workflows and interfaces
     navbar: Workflows
     contents:

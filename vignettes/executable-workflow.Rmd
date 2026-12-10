@@ -1,10 +1,14 @@
 ---
 title: "Execute and resume an MRI workflow"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    css: showcase.css
 vignette: >
   %\VignetteIndexEntry{Execute and resume an MRI workflow}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
+resource_files:
+  - showcase.css
 ---
 
 ```{r setup, include=FALSE}
