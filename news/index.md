@@ -2,6 +2,12 @@
 
 ## scimagR 0.3.0
 
+- Rebuilt the MRI annotation montage, static surface reconstruction and
+  supporting documentation figures with ggplot2 and the CTTIR/themakR
+  visual conventions. Added offline MRI crops, PNG/SVG exports and a
+  guide containing the complete rendering code, physical-scale
+  definitions and source attribution.
+
 - Inspect transaction owners without sending signals, preventing Windows
   liveness checks from terminating a running owner. Treat uncertain
   inspection as a live owner and retain recovery artifacts. Support the

@@ -6,6 +6,8 @@
   figure](https://cttir.github.io/scimagR/articles/getting-started.md):
 - [Deep dive: image workflows, recovery and scientific
   interpretation](https://cttir.github.io/scimagR/articles/deep-dive.md):
+- [Reproduce the MRI and 3D figures with
+  ggplot2](https://cttir.github.io/scimagR/articles/figure-code.md):
 
 ### Workflows and interfaces
 

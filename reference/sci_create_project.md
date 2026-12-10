@@ -58,7 +58,7 @@ sci_create_project(proj,
 #> ── Creating SCI project: Cervical SCI Longitudinal MRI Analysis ────────────────
 #> ✔ Directory structure created.
 #> ✔ Templates created.
-#> ✔ Project created at /tmp/RtmpXWYlor/my-sci-study
+#> ✔ Project created at /tmp/RtmpE0assm/my-sci-study
 #> ℹ Next steps:
 #>   1. Place DICOM files in data/raw/dicom/
 #>   2. Fill in data/metadata/imaging_registry.csv

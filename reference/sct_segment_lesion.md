@@ -88,8 +88,8 @@ RNifti::writeNifti(
   file.path(dir, "sub-01_T2w_sc_seg.nii.gz")
 )
 sct_segment_lesion(t2w)
-#> ℹ Output exists, validated: /tmp/RtmpXWYlor/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz
-#> [1] "/tmp/RtmpXWYlor/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz"
+#> ℹ Output exists, validated: /tmp/RtmpE0assm/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz
+#> [1] "/tmp/RtmpE0assm/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz"
 unlink(dir, recursive = TRUE)
 
 # \donttest{

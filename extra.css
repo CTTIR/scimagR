@@ -3,3 +3,9 @@
 .contents table { display: block; max-width: 100%; overflow-x: auto; }
 /* pkgdown supplies its own page logo; retain the README picture on GitHub. */
 .page-header .cttir-readme-logo { display: none; }
+/* Preserve the scientific colour mapping in light and dark site modes. */
+main img[src*="showcase/"] {
+  background: #fafafa;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.375rem;
+}

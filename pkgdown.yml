@@ -4,10 +4,11 @@ pkgdown_sha: ~
 articles:
   deep-dive: deep-dive.html
   executable-workflow: executable-workflow.html
+  figure-code: figure-code.html
   getting-started: getting-started.html
   pipeline-walkthrough: pipeline-walkthrough.html
   sct-interface: sct-interface.html
-last_built: 2026-12-10T15:00Z
+last_built: 2026-12-10T15:34Z
 urls:
   reference: https://cttir.github.io/scimagR/reference
   article: https://cttir.github.io/scimagR/articles

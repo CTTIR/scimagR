@@ -15,18 +15,22 @@ limits.
 ## Begin with an image, not a success flag
 
 ![Sagittal and axial postoperative T2 MRI panels for public subjects 15,
-16 and 25. Solid cyan outlines show predicted cord and dashed gold
+16 and 25. Solid blue outlines show predicted cord and dashed orange
 outlines with shading show predicted lesions. The scans contain two, two
 and five predicted components respectively. No manual lesion ground
 truth is available.](figures/showcase/postoperative-mri.png)
 
 Three postoperative T2 scans, one per public participant (15, 16 and
-25), with paired SCIsegV2 cord and lesion predictions. Cyan outlines
-indicate cord; gold indicates predicted lesion. MRI adapted from Azadeh
-Sharafi and Kevin Koch (2024), Dataset of Instrumented Spinal Cord
-T1/T2-weighted MRI Scans, Mendeley Data V1
+25), with paired SCIsegV2 cord and lesion predictions. Blue outlines
+indicate cord; orange indicates predicted lesion. MRI adapted from
+Azadeh Sharafi and Kevin Koch (2024), Dataset of Instrumented Spinal
+Cord T1/T2-weighted MRI Scans, Mendeley Data V1
 (<doi:10.17632/sjpx7md7cf.1>), CC BY 4.0. Images cropped, windowed and
 overlaid with predictions; these are not manual lesion annotations.
+
+[**Show the ggplot2 code for this MRI
+figure**](https://cttir.github.io/scimagR/articles/figure-code.html#mri-annotations).
+The bundled crops let you run it offline.
 
 The source MRI is shared by [Azadeh Sharafi and Kevin
 Koch](https://doi.org/10.17632/sjpx7md7cf.1) under [CC BY
@@ -405,6 +409,10 @@ contour level 0.5, in physical RAS millimetres. Whole-cord and close-up
 views are separately labelled. Source: Sharafi and Koch (2024), Mendeley
 Data V1, <doi:10.17632/sjpx7md7cf.1>, CC BY 4.0; adapted into
 model-derived surfaces.
+
+[**Show the ggplot2 code for this static
+reconstruction**](https://cttir.github.io/scimagR/articles/figure-code.html#three-dimensional-reconstruction).
+The guide explains the projection, shading and physical scale bars.
 
 The interactive view uses the same unsmoothed meshes and physical aspect
 ratio. Drag to rotate, use the scroll wheel or toolbar to zoom, and

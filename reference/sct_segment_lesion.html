@@ -40,6 +40,7 @@ mask next to it with the suffix _sc_seg (for the default output
     <li><h6 class="dropdown-header" data-toc-skip>Learn</h6></li>
     <li><a class="dropdown-item" href="../articles/getting-started.html">Getting started: from registry to a reproducible figure</a></li>
     <li><a class="dropdown-item" href="../articles/deep-dive.html">Deep dive: image workflows, recovery and scientific interpretation</a></li>
+    <li><a class="dropdown-item" href="../articles/figure-code.html">Reproduce the MRI and 3D figures with ggplot2</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Workflows</h6></li>
     <li><a class="dropdown-item" href="../articles/executable-workflow.html">Execute and resume an MRI workflow</a></li>
@@ -154,8 +155,8 @@ Lecture Notes in Computer Science, pp. 198–209.
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">dir</span>, <span class="st">"sub-01_T2w_sc_seg.nii.gz"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">sct_segment_lesion</span><span class="op">(</span><span class="va">t2w</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Output exists, validated: <span style="color: #0000BB;">/tmp/RtmpXWYlor/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpXWYlor/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz"</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Output exists, validated: <span style="color: #0000BB;">/tmp/RtmpE0assm/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpE0assm/sct-lesion-example/sub-01_T2w_lesion_seg.nii.gz"</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">dir</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>

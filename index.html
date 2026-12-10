@@ -62,6 +62,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Learn</h6></li>
     <li><a class="dropdown-item" href="articles/getting-started.html">Getting started: from registry to a reproducible figure</a></li>
     <li><a class="dropdown-item" href="articles/deep-dive.html">Deep dive: image workflows, recovery and scientific interpretation</a></li>
+    <li><a class="dropdown-item" href="articles/figure-code.html">Reproduce the MRI and 3D figures with ggplot2</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Workflows</h6></li>
     <li><a class="dropdown-item" href="articles/executable-workflow.html">Execute and resume an MRI workflow</a></li>
@@ -98,7 +99,7 @@
 <div class="float">
 <img src="articles/figures/showcase/postoperative-mri.png" alt="Three openly licensed postoperative T2 MRI examples, showing sagittal and axial views with spinal-cord and predicted lesion contours. The predictions have no independent manual lesion reference."><div class="figcaption">Three openly licensed postoperative T2 MRI examples, showing sagittal and axial views with spinal-cord and predicted lesion contours. The predictions have no independent manual lesion reference.</div>
 </div>
-<p><em>Real images, explicit limits.</em> These three postoperative scans were processed with SCIsegV2 through scimagR. Overlays show model predictions, not clinically approved annotations. Images: Sharafi and Koch, <a href="https://doi.org/10.17632/sjpx7md7cf.1" class="external-link">Instrumented Spinal Cord MRI, v1</a>, <a href="https://creativecommons.org/licenses/by/4.0/" class="external-link">CC BY 4.0</a>; modified into annotated slices. <a href="https://github.com/CTTIR/scimagR/blob/main/tools/visualization/README.md" class="external-link">Figure sources and reproduction</a>.</p>
+<p><em>Real images, explicit limits.</em> These three postoperative scans were processed with SCIsegV2 through scimagR. Overlays show model predictions, not clinically approved annotations. Images: Sharafi and Koch, <a href="https://doi.org/10.17632/sjpx7md7cf.1" class="external-link">Instrumented Spinal Cord MRI, v1</a>, <a href="https://creativecommons.org/licenses/by/4.0/" class="external-link">CC BY 4.0</a>; modified into annotated slices. <a href="https://cttir.github.io/scimagR/articles/figure-code.html#mri-annotations">Reproduce this figure with ggplot2</a>.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -205,6 +206,7 @@
 </h2>
 <p><a href="https://cttir.github.io/scimagR/articles/deep-dive.html#reconstruct-and-explore-in-three-dimensions"><img src="articles/figures/showcase/spinal-surfaces.png" alt="Physical-coordinate reconstruction of subject 15’s predicted cord and two predicted lesion components, with a whole-cord view and two rotated lesion views. These are model-derived surfaces without manual lesion truth."></a></p>
 <p><a href="https://cttir.github.io/scimagR/articles/deep-dive.html#reconstruct-and-explore-in-three-dimensions"><strong>Open the rotatable 3D view</strong></a> to inspect the two predicted layers, hover over physical coordinates and change the camera. The <a href="https://cttir.github.io/scimagR/articles/getting-started.html#explore-the-same-figure-interactively">getting-started guide</a> also includes an interactive longitudinal plot. Static figures and data tables remain available alongside both widgets.</p>
+<p><a href="https://cttir.github.io/scimagR/articles/figure-code.html#three-dimensional-reconstruction"><strong>Reproduce the static 3D figure with ggplot2</strong></a>, including the complete R source and offline example data.</p>
 <p>The bundled mesh example runs without SCT or an MRI download. Install the optional <code>plotly</code> package, then:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("plotly")</span></span>

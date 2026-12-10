@@ -32,6 +32,7 @@
     <li><h6 class="dropdown-header" data-toc-skip>Learn</h6></li>
     <li><a class="dropdown-item" href="../articles/getting-started.html">Getting started: from registry to a reproducible figure</a></li>
     <li><a class="dropdown-item" href="../articles/deep-dive.html">Deep dive: image workflows, recovery and scientific interpretation</a></li>
+    <li><a class="dropdown-item" href="../articles/figure-code.html">Reproduce the MRI and 3D figures with ggplot2</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Workflows</h6></li>
     <li><a class="dropdown-item" href="../articles/executable-workflow.html">Execute and resume an MRI workflow</a></li>
@@ -59,7 +60,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="scimagr-030">scimagR 0.3.0<a class="anchor" aria-label="anchor" href="#scimagr-030"></a></h2>
-<ul><li><p>Inspect transaction owners without sending signals, preventing Windows liveness checks from terminating a running owner. Treat uncertain inspection as a live owner and retain recovery artifacts. Support the observed Linux and macOS headless Tcl/Tk startup warnings during surface reconstruction.</p></li>
+<ul><li><p>Rebuilt the MRI annotation montage, static surface reconstruction and supporting documentation figures with ggplot2 and the CTTIR/themakR visual conventions. Added offline MRI crops, PNG/SVG exports and a guide containing the complete rendering code, physical-scale definitions and source attribution.</p></li>
+<li><p>Inspect transaction owners without sending signals, preventing Windows liveness checks from terminating a running owner. Treat uncertain inspection as a live owner and retain recovery artifacts. Support the observed Linux and macOS headless Tcl/Tk startup warnings during surface reconstruction.</p></li>
 <li><p>Canonicalise task and output paths before checkpoint serialization so valid Windows results can be reused without weakening receipt validation. Keep generated site files separate from the versioned audit documents.</p></li>
 <li><p>Added optional physical-coordinate surface reconstruction and interactive cord/lesion exploration, with explicit affine selection, preserved components and physical aspect ratio. The guides include a real attributed surface pair, static fallbacks and an interactive synthetic longitudinal example.</p></li>
 <li><p>Added a runnable visual getting-started guide and a deep-dive vignette with real MRI overlays, separated validation cohorts, lesion component summaries and an explicit workflow/recovery diagram. Published figure inputs and regeneration scripts retain source attribution and interpretation limits.</p></li>
