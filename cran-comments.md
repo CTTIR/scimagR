@@ -4,10 +4,10 @@ This is a new submission of `scimagR` (version 0.3.0).
 
 ## Test environments
 
-* Local: Linux (x86_64-pc-linux-gnu), R 4.6.1, 10 December 2026:
-  full `R CMD check --as-cran` on the built source tarball, including
-  PDF manual compilation with TeX Live 2026 and HTML manual validation.
-  Optional external imaging tools were disabled for this check.
+* Local: Ubuntu 26.04.1 LTS (x86_64), R 4.6.2, 17 December 2026:
+  full `R CMD check --as-cran` on the built source archive, including
+  examples, tests, vignettes and PDF/HTML manuals, with `NOT_CRAN` unset.
+  The tests pass 853 assertions with six expected CRAN-mode skips.
 * GitHub Actions provides a separate platform matrix. Its run for the
   published commit is the evidence for those platforms; the local check
   does not establish their results.
@@ -18,16 +18,13 @@ This is a new submission of `scimagR` (version 0.3.0).
 
 * checking CRAN incoming feasibility ... NOTE
   New submission
-* The earlier pre-publication check identified seven URLs for new guides and
-  source files. All seven now resolve, and the final check's incoming NOTE
-  contains only "New submission".
 
 ## Notes for CRAN
 
 * The image-processing wrappers call external software that is declared in
   SystemRequirements and is optional: the Spinal Cord Toolbox, 'dcm2niix'
-  and Python 3 with 'pydicom'. None of these is called during examples,
-  tests or vignettes on CRAN: tests replace the external calls with mocks
+  and Python 3 with 'pydicom'. These tools are not required to check the
+  package. Tests replace external calls with mocks
   (tests that run 'pydicom' or 'dcm2niix' are skipped on CRAN), the
   vignette code that needs them is not evaluated, and the examples that
   call them are in `\donttest{}` and only run when `check_sct()`,

@@ -18,6 +18,9 @@ Description: An end-to-end pipeline for longitudinal magnetic resonance
     All external tools are optional; the metrics, registry, quality-control
     and plotting functions work without them.
 License: MIT + file LICENSE
+Copyright: The bundled MRI crops and derived surfaces retain their
+    CC BY 4.0 licence; see inst/extdata/showcase/README.md for source
+    attribution and the licences of the other showcase data.
 URL: https://github.com/CTTIR/scimagR, https://cttir.github.io/scimagR/
 BugReports: https://github.com/CTTIR/scimagR/issues
 Encoding: UTF-8
