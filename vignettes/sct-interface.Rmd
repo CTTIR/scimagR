@@ -53,8 +53,8 @@ knitr::opts_chunk$set(
 ## Overview
 
 scimagR provides R wrappers for the Spinal Cord Toolbox (SCT) command-line
-tools. The code in this vignette is not run when the vignette is built,
-because it needs SCT and your own images. The wrappers handle:
+tools. Execution of the code requires SCT and the user's own images. It is
+therefore not run during the vignette build. The wrappers handle:
 
 - Path resolution (respects the `SCT_DIR` environment variable)
 - The command syntax of the installed SCT version: SCT 7.0 replaced
@@ -70,7 +70,7 @@ because it needs SCT and your own images. The wrappers handle:
 
 ## Configuration
 
-Set the `SCT_DIR` environment variable if SCT is not on your PATH:
+If SCT is absent from the PATH, set the `SCT_DIR` environment variable:
 
 ```{r sct-dir}
 Sys.setenv(SCT_DIR = "/path/to/sct")
