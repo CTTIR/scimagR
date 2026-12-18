@@ -1,11 +1,10 @@
 # Getting started: from registry to a reproducible figure
 
-This walkthrough turns the bundled synthetic registry into an
-eligibility table, spinal cord measurements, a longitudinal figure and a
-saved quality control record. Every example runs offline using R alone.
-The eight sessions belong to three fictional participants; the
-measurements below are invented for teaching and describe no clinical
-cohort.
+The supplied synthetic registry is used to derive an eligibility table,
+spinal cord measurements, a longitudinal figure and a saved quality
+control record. Every example runs offline using R alone. The eight
+sessions belong to three fictional participants; the measurements below
+are invented for teaching and describe no clinical cohort.
 
 ## Start with a validated registry
 
@@ -201,9 +200,8 @@ uncertainty interval is shown.
 
 The static plot above remains the printable reference. With the optional
 `plotly` package installed, the same observations can be inspected with
-hover, zoom and legend controls. No data are uploaded: the widget runs
-locally in your browser, using the synthetic table already created in
-this guide.
+hover, zoom and legend controls. The widget runs locally in the browser
+using the synthetic table created previously. No data are uploaded.
 
 ``` r
 
@@ -250,9 +248,9 @@ all(file.exists(saved))
 ```
 
 A QC log captures an actual review decision with its author and date.
-The entry below is a **fictional training entry**, not evidence that an
-image was reviewed. For real data, assign a quality value only after
-inspection; do not use `acceptable` as a placeholder for pending review.
+The **fictional training entry** below does not document an actual image
+review. For real data, assign a quality value only after inspection; do
+not use `acceptable` as a placeholder for pending review.
 
 ``` r
 

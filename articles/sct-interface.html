@@ -123,8 +123,8 @@
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
 <p>scimagR provides R wrappers for the Spinal Cord Toolbox (SCT)
-command-line tools. The code in this vignette is not run when the
-vignette is built, because it needs SCT and your own images. The
+command-line tools. Execution of the code requires SCT and the user’s
+own images. It is therefore not run during the vignette build. The
 wrappers handle:</p>
 <ul>
 <li>Path resolution (respects the <code>SCT_DIR</code> environment
@@ -146,8 +146,8 @@ file</li>
 <div class="section level2">
 <h2 id="configuration">Configuration<a class="anchor" aria-label="anchor" href="#configuration"></a>
 </h2>
-<p>Set the <code>SCT_DIR</code> environment variable if SCT is not on
-your PATH:</p>
+<p>If SCT is absent from the PATH, set the <code>SCT_DIR</code>
+environment variable:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span>SCT_DIR <span class="op">=</span> <span class="st">"/path/to/sct"</span><span class="op">)</span></span></code></pre></div>
 <p>Or add it to your <code>.Renviron</code>:</p>

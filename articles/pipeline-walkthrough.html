@@ -122,10 +122,10 @@
 <div class="section level2">
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p>The SCI imaging workflow has 8 sequential steps, each performed by
-its own function (Spinal Cord Toolbox, ‘dcm2niix’ and ‘pydicom’
-wrappers). <code><a href="../reference/sci_run_pipeline.html">sci_run_pipeline()</a></code> checks the project and
-returns this plan, naming the function to run for every requested
+<p>The SCI imaging workflow comprises 8 sequential steps, each
+implemented as a separate function (Spinal Cord Toolbox, ‘dcm2niix’ and
+‘pydicom’ wrappers). <code><a href="../reference/sci_run_pipeline.html">sci_run_pipeline()</a></code> checks the project
+and returns this plan, naming the function to run for every requested
 step.</p>
 <p>For explicit image execution and validated resume, see
 <code><a href="../articles/executable-workflow.html">vignette("executable-workflow", package = "scimagR")</a></code> and
@@ -141,8 +141,8 @@ requested step is <code>"pending"</code> (step 2 is
 <code><a href="../reference/sci_pipeline_status.html">sci_pipeline_status()</a></code> is the function that reports what
 exists on disk.</li>
 </ul>
-<p>The code in this vignette runs on a temporary project and the
-synthetic example registry; nothing here needs the external tools.</p>
+<p>The code is executed in a temporary project using the synthetic
+example registry. No external tools are required for these steps.</p>
 </div>
 <div class="section level2">
 <h2 id="pipeline-steps">Pipeline Steps<a class="anchor" aria-label="anchor" href="#pipeline-steps"></a>
@@ -380,7 +380,7 @@ for example in <code>data/qc/</code>
 </h2>
 <p><code><a href="../reference/sci_pipeline_status.html">sci_pipeline_status()</a></code> scans
 <code>data/nifti/&lt;pat_id&gt;/&lt;session&gt;/</code> for the files
-the steps write. Here two sessions are mocked with empty files:</p>
+the steps write. Empty files are used to simulate two sessions:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ses1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">proj</span>, <span class="st">"data"</span>, <span class="st">"nifti"</span>, <span class="st">"SCI001"</span>, <span class="st">"ses-01"</span><span class="op">)</span></span>
 <span><span class="va">ses2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">proj</span>, <span class="st">"data"</span>, <span class="st">"nifti"</span>, <span class="st">"SCI001"</span>, <span class="st">"ses-02"</span><span class="op">)</span></span>

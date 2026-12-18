@@ -101,7 +101,7 @@
 <p><code><a href="../reference/sci_process_images.html">sci_process_images()</a></code> executes SCT on an explicit table
 of NIfTI images. It complements <code><a href="../reference/sci_run_pipeline.html">sci_run_pipeline()</a></code>, which
 remains a project planner for compatibility. External commands are
-deliberately not run while building this vignette.</p>
+deliberately excluded from execution during the vignette build.</p>
 <div class="section level2">
 <h2 id="prepare-inputs-and-tools">Prepare inputs and tools<a class="anchor" aria-label="anchor" href="#prepare-inputs-and-tools"></a>
 </h2>
@@ -164,8 +164,8 @@ readable JSON companion. Inspect <code>output</code> and
 human decision about image quality, anatomy, segmentation or suitability
 for an analysis. Automatic vertebral labelling may fail on unusual
 anatomy or a limited field of view. The standalone
-<code><a href="../reference/sct_label_vertebrae.html">sct_label_vertebrae()</a></code> wrapper provides explicit manual
-initialization controls; retain that assistance in the analysis
+<code><a href="../reference/sct_label_vertebrae.html">sct_label_vertebrae()</a></code> wrapper provides explicit controls
+for manual initialization. Document this assistance in the analysis
 record.</p>
 </div>
 <div class="section level2">
@@ -219,10 +219,10 @@ masks when their generation tasks are omitted.</p>
 <p>Keep manual references separate from inferred masks during
 validation. Record dataset licence/version, annotation method, model
 training overlap, thresholds and failed cases. Synthetic lesions test
-software behavior; they do not establish clinical performance. SCT model
-sidecars and the workflow receipts identify the models used, including
-automatic model downloads that can change independently of the SCT
-version.</p>
+software behavior; they do not establish clinical performance. The
+models used are identified in the SCT model sidecars and the workflow
+receipts. This includes models downloaded automatically, which can
+change independently of the SCT version.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

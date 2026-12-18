@@ -1,7 +1,7 @@
 # Reproduce the MRI and 3D figures with ggplot2
 
-Both the annotated MRI montage and the static three-dimensional
-reconstruction are drawn with **ggplot2** and assembled with
+The annotated MRI montage and the static three-dimensional
+reconstruction are both prepared with **ggplot2** and assembled with
 **patchwork**. The six displayed MRI crops, paired masks and
 physical-coordinate meshes are bundled with scimagR, so these examples
 run offline without downloading MRI volumes or installing SCT.
@@ -57,7 +57,7 @@ preserves physical proportions using millimetre coordinates. The axial
 slice contains the most predicted lesion voxels; the sagittal slice
 passes through the lesion voxel nearest its axial centroid. Each crop is
 windowed to its own 1st–99th intensity percentiles. No interpolation,
-smoothing or new inference is performed here.
+smoothing or additional inference is performed at this stage.
 
 These are SCIsegV2 predictions, with no independent manual lesion
 reference. The source is Azadeh Sharafi and Kevin Koch (2024), *Dataset

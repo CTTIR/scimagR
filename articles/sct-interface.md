@@ -14,8 +14,8 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 ## Overview
 
 scimagR provides R wrappers for the Spinal Cord Toolbox (SCT)
-command-line tools. The code in this vignette is not run when the
-vignette is built, because it needs SCT and your own images. The
+command-line tools. Execution of the code requires SCT and the user’s
+own images. It is therefore not run during the vignette build. The
 wrappers handle:
 
 - Path resolution (respects the `SCT_DIR` environment variable)
@@ -32,7 +32,7 @@ wrappers handle:
 
 ## Configuration
 
-Set the `SCT_DIR` environment variable if SCT is not on your PATH:
+If SCT is absent from the PATH, set the `SCT_DIR` environment variable:
 
 ``` r
 

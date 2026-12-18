@@ -4,7 +4,7 @@
 executes SCT on an explicit table of NIfTI images. It complements
 [`sci_run_pipeline()`](https://cttir.github.io/scimagR/reference/sci_run_pipeline.md),
 which remains a project planner for compatibility. External commands are
-deliberately not run while building this vignette.
+deliberately excluded from execution during the vignette build.
 
 ## Prepare inputs and tools
 
@@ -79,8 +79,8 @@ decision about image quality, anatomy, segmentation or suitability for
 an analysis. Automatic vertebral labelling may fail on unusual anatomy
 or a limited field of view. The standalone
 [`sct_label_vertebrae()`](https://cttir.github.io/scimagR/reference/sct_label_vertebrae.md)
-wrapper provides explicit manual initialization controls; retain that
-assistance in the analysis record.
+wrapper provides explicit controls for manual initialization. Document
+this assistance in the analysis record.
 
 ## Resume safely
 
@@ -142,6 +142,7 @@ area_status <- sci_process_images(manual, "derived-manual", tasks = "morphometry
 Keep manual references separate from inferred masks during validation.
 Record dataset licence/version, annotation method, model training
 overlap, thresholds and failed cases. Synthetic lesions test software
-behavior; they do not establish clinical performance. SCT model sidecars
-and the workflow receipts identify the models used, including automatic
-model downloads that can change independently of the SCT version.
+behavior; they do not establish clinical performance. The models used
+are identified in the SCT model sidecars and the workflow receipts. This
+includes models downloaded automatically, which can change independently
+of the SCT version.

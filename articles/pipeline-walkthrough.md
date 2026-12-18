@@ -13,8 +13,9 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 
 ## Overview
 
-The SCI imaging workflow has 8 sequential steps, each performed by its
-own function (Spinal Cord Toolbox, ‘dcm2niix’ and ‘pydicom’ wrappers).
+The SCI imaging workflow comprises 8 sequential steps, each implemented
+as a separate function (Spinal Cord Toolbox, ‘dcm2niix’ and ‘pydicom’
+wrappers).
 [`sci_run_pipeline()`](https://cttir.github.io/scimagR/reference/sci_run_pipeline.md)
 checks the project and returns this plan, naming the function to run for
 every requested step.
@@ -34,8 +35,8 @@ is a planner, not a runner:
 - [`sci_pipeline_status()`](https://cttir.github.io/scimagR/reference/sci_pipeline_status.md)
   is the function that reports what exists on disk.
 
-The code in this vignette runs on a temporary project and the synthetic
-example registry; nothing here needs the external tools.
+The code is executed in a temporary project using the synthetic example
+registry. No external tools are required for these steps.
 
 ## Pipeline Steps
 
@@ -204,7 +205,7 @@ During the QC pause:
 
 [`sci_pipeline_status()`](https://cttir.github.io/scimagR/reference/sci_pipeline_status.md)
 scans `data/nifti/<pat_id>/<session>/` for the files the steps write.
-Here two sessions are mocked with empty files:
+Empty files are used to simulate two sessions:
 
 ``` r
 

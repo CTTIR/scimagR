@@ -1,11 +1,11 @@
 # Deep dive: image workflows, recovery and scientific interpretation
 
-scimagR connects a study registry to explicit Spinal Cord Toolbox (SCT)
-processing, review records and analysis outputs. This article follows
-that path through a real audit and explains what its results establish.
-All ordinary chunks run offline from bundled tables and figures. Code
-that needs your images or SCT is marked `eval = FALSE`: it runs only
-when you choose to execute it.
+In scimagR, the study registry is linked to the explicitly defined
+Spinal Cord Toolbox (SCT) processing steps, review records and results
+of the analysis. This article follows that path through a real audit and
+explains what its results establish. All ordinary chunks run offline
+from bundled tables and figures. Code that needs your images or SCT is
+marked `eval = FALSE`: it runs only when you choose to execute it.
 
 The examples refer to scimagR 0.3.0 and SCT 7.4. The [validation
 report](https://github.com/CTTIR/scimagR/blob/main/docs/validation/2026-12-10.md)
@@ -36,7 +36,7 @@ The source MRI is shared by [Azadeh Sharafi and Kevin
 Koch](https://doi.org/10.17632/sjpx7md7cf.1) under [CC BY
 4.0](https://creativecommons.org/licenses/by/4.0/). The montage uses
 SCIsegV2’s paired cord and lesion model. The cord agreement experiment
-below uses SCT’s contrast-agnostic cord model; its results must not be
+uses SCT’s contrast-agnostic cord model. Its results must not be
 attributed to the illustrated model.
 
 A completed command establishes that processing produced validated
@@ -48,10 +48,10 @@ Inspect the images and document those judgements separately.
 
 The manifest has one row per participant and session, with a unique
 `pat_id`/`session` pair, an existing image path and a supported
-contrast. Use a separate session identifier for each acquisition you
-want to process. This example expects a T2 image in a study directory in
-your home folder; replace that path with an actual image before running
-the chunk.
+contrast. Assign a separate session identifier to each acquisition
+selected for processing. This example expects a T2 image in a study
+directory in your home folder; replace that path with an actual image
+before running the chunk.
 
 ``` r
 
@@ -128,9 +128,9 @@ table(resumed$status)
 
 Each successful task has an RDS receipt and a readable JSON companion at
 `paste0(segment_row$receipt, ".json")`. Keep these records with the
-derived outputs. A conservative cache miss after a changed runtime or
-development installation is expected; it does not mean the raw image
-changed.
+derived outputs. Following a change to the runtime or a development
+installation, a conservative cache miss is expected. This finding alone
+does not indicate a change in the raw image.
 
 ![Workflow diagram: an input and requested task enter receipt checks. A
 matching receipt reuses validated outputs. Missing or changed evidence
@@ -239,9 +239,9 @@ accuracy.
 Automatic disc labelling on one Philips T2 scan had a maximum landmark
 error of **64.71 mm** despite successful execution. A single reviewed
 C2–C3 seed improved the result, but held-out landmarks still had errors
-of roughly 16–20 mm. Supplying all eight reviewed disc landmarks
-propagated the intended labels; because every landmark was supplied,
-that result has no held-out landmark accuracy denominator.
+of roughly 16–20 mm. The intended labels were propagated when all eight
+reviewed disc landmarks were supplied. As no landmarks were held out,
+there is no denominator for an assessment of held-out landmark accuracy.
 
 Use separate output locations for automatic and manually assisted
 results. These are alternative interventions, not settings to combine in
