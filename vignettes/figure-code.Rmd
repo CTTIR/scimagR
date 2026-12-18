@@ -12,10 +12,11 @@ resource_files:
   - showcase.css
 ---
 
-Both the annotated MRI montage and the static three-dimensional reconstruction
-are drawn with **ggplot2** and assembled with **patchwork**. The six displayed
-MRI crops, paired masks and physical-coordinate meshes are bundled with scimagR,
-so these examples run offline without downloading MRI volumes or installing SCT.
+The annotated MRI montage and the static three-dimensional reconstruction are
+both prepared with **ggplot2** and assembled with **patchwork**. The six
+displayed MRI crops, paired masks and physical-coordinate meshes are bundled
+with scimagR, so these examples run offline without downloading MRI volumes or
+installing SCT.
 
 The figures use `theme_sci()` with the [themakR](https://cttir.github.io/themakR/)
 page colour (`#FAFAFA`), text (`#212121`), blue (`#1565C0`) and the CTTIR clinical
@@ -52,12 +53,13 @@ mri_figure <- plot_mri_showcase(slices, font = font)
 mri_figure
 ```
 
-`geom_raster()` draws the original pixels, `geom_tile()` shades predicted lesion
-voxels, and `geom_contour()` draws masks at 0.5. `coord_equal()` preserves physical
-proportions using millimetre coordinates. The axial slice contains the most
-predicted lesion voxels; the sagittal slice passes through the lesion voxel
-nearest its axial centroid. Each crop is windowed to its own 1st–99th intensity
-percentiles. No interpolation, smoothing or new inference is performed here.
+`geom_raster()` draws the original pixels, `geom_tile()` shades predicted
+lesion voxels, and `geom_contour()` draws masks at 0.5. `coord_equal()`
+preserves physical proportions using millimetre coordinates. The axial slice
+contains the most predicted lesion voxels; the sagittal slice passes through
+the lesion voxel nearest its axial centroid. Each crop is windowed to its own
+1st–99th intensity percentiles. No interpolation, smoothing or additional
+inference is performed at this stage.
 
 These are SCIsegV2 predictions, with no independent manual lesion reference.
 The source is Azadeh Sharafi and Kevin Koch (2024), *Dataset of Instrumented Spinal

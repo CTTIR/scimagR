@@ -16,10 +16,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(scimagR)
 ```
 
-`sci_process_images()` executes SCT on an explicit table of NIfTI images.
-It complements `sci_run_pipeline()`, which remains a project planner for
-compatibility. External commands are deliberately not run while building
-this vignette.
+`sci_process_images()` executes SCT on an explicit table of NIfTI images. It
+complements `sci_run_pipeline()`, which remains a project planner for
+compatibility. External commands are deliberately excluded from execution
+during the vignette build.
 
 ## Prepare inputs and tools
 
@@ -81,9 +81,9 @@ have an RDS checkpoint and readable JSON companion. Inspect `output` and
 A generated QC report still needs inspection. It does not record a human
 decision about image quality, anatomy, segmentation or suitability for an
 analysis. Automatic vertebral labelling may fail on unusual anatomy or a
-limited field of view. The standalone `sct_label_vertebrae()` wrapper
-provides explicit manual initialization controls; retain that assistance
-in the analysis record.
+limited field of view. The standalone `sct_label_vertebrae()` wrapper provides
+explicit controls for manual initialization. Document this assistance in the
+analysis record.
 
 ## Resume safely
 
@@ -136,9 +136,9 @@ manual$vert_labels <- "manual/sub-001_levels.nii.gz"
 area_status <- sci_process_images(manual, "derived-manual", tasks = "morphometry")
 ```
 
-Keep manual references separate from inferred masks during validation.
-Record dataset licence/version, annotation method, model training overlap,
-thresholds and failed cases. Synthetic lesions test software behavior;
-they do not establish clinical performance. SCT model sidecars and the
-workflow receipts identify the models used, including automatic model
-downloads that can change independently of the SCT version.
+Keep manual references separate from inferred masks during validation. Record
+dataset licence/version, annotation method, model training overlap, thresholds
+and failed cases. Synthetic lesions test software behavior; they do not
+establish clinical performance. The models used are identified in the SCT
+model sidecars and the workflow receipts. This includes models downloaded
+automatically, which can change independently of the SCT version.
