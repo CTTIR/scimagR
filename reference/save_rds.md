@@ -30,7 +30,7 @@ Character. Full path to saved file (invisible).
 
 ``` r
 out <- save_rds(mtcars, "cars.rds", tempdir())
-#> ✔ RDS saved: /tmp/RtmpLGQIij/cars.rds
+#> ✔ RDS saved: /tmp/RtmpXFS5aO/cars.rds
 identical(readRDS(out), mtcars)
 #> [1] TRUE
 unlink(out)

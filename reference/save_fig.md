@@ -48,7 +48,7 @@ out <- save_fig(p, "test_plot.png", tempdir(),
   width = 3, height = 2,
   dpi = 72
 )
-#> ✔ Figure saved: /tmp/RtmpLGQIij/test_plot.png
+#> ✔ Figure saved: /tmp/RtmpXFS5aO/test_plot.png
 file.exists(out)
 #> [1] TRUE
 unlink(out)
