@@ -1,5 +1,6 @@
 ---
 title: "Execute and resume an MRI workflow"
+author: "R. Heller ([ORCID 0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742))"
 output:
   rmarkdown::html_vignette:
     css: showcase.css
@@ -10,6 +11,8 @@ vignette: >
 resource_files:
   - showcase.css
 ---
+
+The Zenodo DOI `10.5281/zenodo.21889958` is reserved for `scimagR` and will resolve after publication.
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
