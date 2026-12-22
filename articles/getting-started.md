@@ -1,5 +1,8 @@
 # Getting started: from registry to a reproducible figure
 
+The Zenodo DOI `10.5281/zenodo.21889958` is reserved for `scimagR` and
+will resolve after publication.
+
 The supplied synthetic registry is used to derive an eligibility table,
 spinal cord measurements, a longitudinal figure and a saved quality
 control record. Every example runs offline using R alone. The eight

@@ -1,5 +1,8 @@
 # Deep dive: image workflows, recovery and scientific interpretation
 
+The Zenodo DOI `10.5281/zenodo.21889958` is reserved for `scimagR` and
+will resolve after publication.
+
 In scimagR, the study registry is linked to the explicitly defined
 Spinal Cord Toolbox (SCT) processing steps, review records and results
 of the analysis. This article follows that path through a real audit and

@@ -1,5 +1,8 @@
 # Reproduce the MRI and 3D figures with ggplot2
 
+The Zenodo DOI `10.5281/zenodo.21889958` is reserved for `scimagR` and
+will resolve after publication.
+
 The annotated MRI montage and the static three-dimensional
 reconstruction are both prepared with **ggplot2** and assembled with
 **patchwork**. The six displayed MRI crops, paired masks and

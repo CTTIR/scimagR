@@ -2,6 +2,9 @@
 
 ![scimagR logo](figures/logo.svg)![scimagR logo](figures/logo-dark.svg)
 
+The Zenodo DOI `10.5281/zenodo.21889958` is reserved for `scimagR` and
+will resolve after publication.
+
 [![R-CMD-check](https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/CTTIR/scimagR/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/CTTIR/scimagR/actions/workflows/pkgdown.yaml/badge.svg)](https://cttir.github.io/scimagR/)
 [![Codecov test

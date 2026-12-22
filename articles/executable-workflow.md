@@ -1,5 +1,8 @@
 # Execute and resume an MRI workflow
 
+The Zenodo DOI `10.5281/zenodo.21889958` is reserved for `scimagR` and
+will resolve after publication.
+
 [`sci_process_images()`](https://cttir.github.io/scimagR/reference/sci_process_images.md)
 executes SCT on an explicit table of NIfTI images. It complements
 [`sci_run_pipeline()`](https://cttir.github.io/scimagR/reference/sci_run_pipeline.md),
